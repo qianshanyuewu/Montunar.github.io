@@ -33,7 +33,8 @@ import { ClientRouter } from 'astro:transitions';
       const next = event.newDocument;
       const current = sectionView(document);
       visited.set(event.from.pathname, current);
-      const saved = visited.get(event.to.pathname);
+      const saved =
+        event.navigationType === 'traverse' ? visited.get(event.to.pathname) : undefined;
       const target = saved ?? sectionView(next);
 
       swapFunctions.deselectScripts(next);
@@ -41,10 +42,9 @@ import { ClientRouter } from 'astro:transitions';
       document.body.className = next.body.className;
       document.querySelector('.astro-route-announcer')?.remove();
       document.querySelector('.back-link')!.replaceWith(next.querySelector('.back-link')!);
-      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')) {
-        if (link.pathname === event.to.pathname) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
-      }
+      document
+        .querySelector('.site-header nav')!
+        .replaceWith(next.querySelector('.site-header nav')!);
       for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog[open]')) {
         dialog.close();
       }

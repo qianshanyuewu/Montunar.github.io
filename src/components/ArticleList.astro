@@ -1,6 +1,6 @@
 ---
 import type { Post } from '../lib/blog';
-import { postUrl, url, categories } from '../lib/blog';
+import { postUrl, url, postCategoryLabel } from '../lib/blog';
 import Icon from './Icon.astro';
 interface Props {
   posts: Post[];
@@ -23,7 +23,7 @@ const { posts } = Astro.props;
         </div>
         <div class="article-meta">
           <time datetime={post.data.date}>{post.data.date}</time>
-          <span>{categories[post.data.category].title}</span>
+          <span>{postCategoryLabel(post)}</span>
         </div>
         <p class="article-excerpt">{post.data.description || '点击展开阅读完整内容'}</p>
       </summary>

@@ -136,30 +136,28 @@ const structuredData = article
     <a class="skip-link" href="#main">
       跳到正文
     </a>
-    {!home && (
-      <>
-        <canvas id="background-canvas" aria-hidden="true"></canvas>
-        <header class="site-header">
-          <a class="back-link" href={url(back)}>
-            <Icon name="arrow" size={17} />
-            {backLabel}
+    {!home && <canvas id="background-canvas" aria-hidden="true"></canvas>}
+    <header class="site-header">
+      {!home && (
+        <a class="back-link" href={url(back)}>
+          <Icon name="arrow" size={17} />
+          {backLabel}
+        </a>
+      )}
+      <nav aria-label="主导航">
+        {sections.map((section) => (
+          <a
+            href={section.path}
+            lang={section.lang}
+            data-section-link={sectionNavigation || undefined}
+            data-astro-prefetch={sectionNavigation ? 'hover' : undefined}
+            aria-current={Astro.url.pathname === section.path ? 'page' : undefined}
+          >
+            {section.label}
           </a>
-          <nav aria-label="主导航">
-            {sections.map((section) => (
-              <a
-                href={section.path}
-                lang={section.lang}
-                data-section-link={sectionNavigation || undefined}
-                data-astro-prefetch={sectionNavigation ? 'hover' : undefined}
-                aria-current={Astro.url.pathname === section.path ? 'page' : undefined}
-              >
-                {section.label}
-              </a>
-            ))}
-          </nav>
-        </header>
-      </>
-    )}
+        ))}
+      </nav>
+    </header>
     <main id="main" class:list={['page-content', home && 'home-content']}>
       <slot />
     </main>

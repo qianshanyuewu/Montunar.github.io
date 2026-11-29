@@ -1,43 +1,6 @@
 .is-technical #background-canvas {
   opacity: 0.1;
 }
-.technical-intro {
-  padding: 2rem 0 3.5rem;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 2.5rem;
-}
-.technical-intro h1 {
-  margin: 0.7rem 0 1rem;
-  letter-spacing: 0.04em;
-}
-.technical-intro p {
-  color: var(--muted);
-  line-height: 1.9;
-  margin: 0;
-}
-.technical-index {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 210px;
-  gap: 5rem;
-}
-.technical-list-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 1rem;
-}
-.technical-list-heading h2 {
-  margin: 0;
-  font-size: 1rem;
-}
-.technical-list-heading > span {
-  font-size: 0.85rem;
-}
-.technical-entry {
-  border-top: 1px solid var(--line);
-  padding: 1.8rem 0 2rem;
-}
 .technical-entry-meta {
   display: flex;
   flex-wrap: wrap;
@@ -45,29 +8,6 @@
   gap: 0.9rem;
   font-size: 0.8rem;
   color: var(--muted);
-}
-.technical-entry h2 {
-  font-size: 1.5rem;
-  margin: 0.7rem 0;
-}
-.technical-entry h2 a {
-  display: flex;
-  gap: 1.5rem;
-  justify-content: space-between;
-  align-items: baseline;
-}
-.technical-entry h2 a:hover {
-  text-decoration: underline;
-  text-underline-offset: 6px;
-}
-.technical-entry h2 span {
-  font-size: 1rem;
-  color: var(--muted);
-}
-.technical-entry > p {
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.9;
 }
 .technical-tags {
   display: flex;
@@ -83,32 +23,6 @@
   background: var(--surface);
   color: var(--muted);
   font-size: 0.75rem;
-}
-.technical-index-aside h2 {
-  margin: 0 0 1.2rem;
-  font-size: 0.9rem;
-}
-.technical-index-aside section + section {
-  margin-top: 2.5rem;
-}
-.technical-topics {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-.technical-topics li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.55rem 0;
-  border-bottom: 1px solid var(--soft-line);
-}
-.technical-about p {
-  color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.9;
 }
 .technical-article.with-toc {
   max-width: none;
@@ -223,14 +137,6 @@
   background-color: var(--shiki-dark-bg) !important;
 }
 @media (max-width: 800px) {
-  .technical-index {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-  }
-  .technical-index-aside {
-    border-top: 1px solid var(--line);
-    padding-top: 1.5rem;
-  }
   .technical-reading-layout {
     display: flex;
     flex-direction: column;
@@ -257,11 +163,5 @@
   }
   .article-toc details[open] summary::after {
     content: '−';
-  }
-}
-@media (max-width: 650px) {
-  .technical-intro {
-    padding: 1rem 0 2rem;
-    margin-bottom: 1.8rem;
   }
 }

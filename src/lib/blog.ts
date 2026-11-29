@@ -5,7 +5,6 @@ export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const url = (path = '') => `${base}/${path.replace(/^\//, '')}`;
 export const categories = {
   thinking: { title: '思考与探索', subtitle: 'Thinking & Exploration', parent: 'talking/' },
-  technology: { title: '科技与未来', subtitle: 'Technology & Future', parent: 'talking/' },
   art: { title: '艺术与创意', subtitle: 'Art & Creativity', parent: 'talking/' },
   updates: { title: '干了啥', subtitle: '更新记录', parent: 'journal/' },
   exam: { title: '考研100天记录', subtitle: '每一天，都算数', parent: 'journal/' },
@@ -25,6 +24,11 @@ export const technicalKinds = {
   research: '研究记录',
   troubleshooting: '问题排查',
 };
+export function postCategoryLabel(post: Post) {
+  return post.data.category === 'technology'
+    ? technicalKinds[post.data.kind]
+    : categories[post.data.category].title;
+}
 export function plainText(markdown: string) {
   return decodeHTML(
     markdown

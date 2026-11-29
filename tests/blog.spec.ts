@@ -2,15 +2,45 @@ import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { load } from 'cheerio';
 const base = '/Montunar.github.io/';
-test('main navigation leads to the resume and keeps the two notebooks', async ({ page }) => {
-  await page.goto('journal/');
+test('the cover links directly to Who i am and the notebooks before visiting updates', async ({
+  page,
+}) => {
+  await page.goto('./');
   const navigation = page.getByRole('navigation', { name: '主导航' });
-  await expect(navigation.getByRole('link')).toHaveText(['慢慢谈说', '干了啥', 'Who i am', '关于']);
-  await expect(page.getByRole('contentinfo')).toHaveCount(0);
+  const links = ['慢慢谈说', '干了啥', 'Who i am', '关于'];
+  await expect(navigation.getByRole('link')).toHaveText(links);
   await navigation.getByRole('link', { name: 'Who i am' }).click();
   await expect(page.locator('main h2')).toHaveText(['Projects', 'Technical Skills']);
   await navigation.getByRole('link', { name: '慢慢谈说' }).click();
   await expect(page.locator('.notebook-label')).toHaveText(['艺术与创意', '思考与探索']);
+  await expect(navigation.getByRole('link')).toHaveText(links);
+  await expect(page.getByRole('contentinfo')).toHaveCount(0);
+});
+
+test('section changes restore the destination menu without outlining the reading area', async ({
+  page,
+}) => {
+  await page.goto('journal/');
+  const navigation = page.getByRole('navigation', { name: '主导航' });
+  // A tab with older navigation must pick up the menu from the incoming page.
+  await navigation.getByRole('link', { name: 'Who i am' }).evaluate((link) => link.remove());
+  await navigation.getByRole('link', { name: '慢慢谈说' }).click();
+  const resume = navigation.getByRole('link', { name: 'Who i am' });
+  await expect(resume).toBeVisible();
+  const main = page.getByRole('main');
+  await expect(main).toBeFocused();
+  await expect(main).toHaveCSS('outline-style', 'none');
+
+  await page.keyboard.press('Shift+Tab');
+  const about = navigation.getByRole('link', { name: '关于' });
+  await expect(about).toBeFocused();
+  await expect(about).toHaveCSS('outline-style', 'solid');
+  await page.keyboard.press('Shift+Tab');
+  await expect(resume).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main h2')).toHaveText(['Projects', 'Technical Skills']);
+  await expect(main).toBeFocused();
+  await expect(main).toHaveCSS('outline-style', 'none');
 });
 
 test('section switches keep the document, playback and reading position', async ({ page }) => {
@@ -57,13 +87,20 @@ test('section switches keep the document, playback and reading position', async 
   expect(errors).toEqual([]);
 });
 
-test('archived technology links retain their article metadata', async ({ page }) => {
-  await page.goto('categories/technology/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('技术笔记');
-  await expect(page.locator('.technical-entry')).toHaveCount(1);
+test('the retired technology category is gone and its article remains searchable', async ({
+  page,
+  request,
+}) => {
+  expect((await request.get('categories/technology/')).status()).toBe(404);
+  const sitemap = await (await request.get('sitemap-0.xml')).text();
+  expect(sitemap).not.toContain('/categories/technology/');
+  const index = await (await request.get('search-index.json')).json();
+  expect(index.map((item: { category: string }) => item.category)).not.toContain('科技与未来');
+  await page.goto('posts/technology-2025-05-23/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('智慧控制理论简谈');
+  await expect(page.locator('.article-header .eyebrow')).toHaveAttribute('href', base + 'talking/');
   await expect(page.locator('.technical-entry-meta')).toContainText('研究记录');
-  await expect(page.locator('.technical-entry .technical-tags')).toContainText('智能控制');
-  await page.getByRole('link', { name: /智慧控制理论简谈/ }).click();
+  await expect(page.locator('.technical-tags')).toContainText('智能控制');
   await expect(page.locator('.article-toc')).toHaveCount(0);
   await expect(page.getByRole('link', { name: '点击查看完整研究报告 (PDF)' })).toHaveAttribute(
     'href',

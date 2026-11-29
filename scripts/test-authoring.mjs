@@ -18,15 +18,14 @@ try {
   await writeFile(file, source, { flag: 'wx' });
   created = true;
   build();
-  const [page, list, sitemap, index] = await Promise.all([
+  const [page, sitemap, index] = await Promise.all([
     readFile(`dist/posts/${slug}/index.html`, 'utf8'),
-    readFile('dist/categories/technology/index.html', 'utf8'),
     readFile('dist/sitemap-0.xml', 'utf8'),
     readFile('dist/search-index.json', 'utf8').then(JSON.parse),
   ]);
   if (
     !page.includes('writing-flow-proof') ||
-    !list.includes('写作流程验证') ||
+    sitemap.includes('/categories/technology/') ||
     !sitemap.includes(`/posts/${slug}/`) ||
     !index.some((x) => x.body.includes('writing-flow-proof')) ||
     !page.includes('本文目录') ||
@@ -40,7 +39,7 @@ try {
     passed: true,
     articleCountBefore: before,
     articleCountDuringTest: index.length,
-    generated: ['standalone page', 'category listing', 'sitemap', 'full-text search'],
+    generated: ['standalone page', 'sitemap', 'full-text search'],
     manualIndexChanges: false,
   };
 } finally {

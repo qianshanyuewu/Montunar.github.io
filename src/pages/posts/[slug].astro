@@ -9,7 +9,10 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
-const technical = post.data.category === 'technology';
+const category = post.data.category;
+const technical = category === 'technology';
+const backPath = technical ? 'talking/' : `categories/${category}/`;
+const backLabel = technical ? '慢慢谈说' : categories[category].title;
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const hasToc = technical && toc.length > 1;
 const siblings = (await allPosts())
@@ -26,8 +29,8 @@ const next = siblings[index + 1];
   article
   date={post.data.date}
   technical={technical}
-  back={`categories/${post.data.category}/`}
-  backLabel={technical ? '技术笔记' : categories[post.data.category].title}
+  back={backPath}
+  backLabel={backLabel}
 >
   <div
     id="reading-progress"
@@ -39,8 +42,8 @@ const next = siblings[index + 1];
   ></div>
   <article class:list={['article-page', technical && 'technical-article', hasToc && 'with-toc']}>
     <header class="article-header">
-      <a class="eyebrow" href={url(`categories/${post.data.category}/`)}>
-        {technical ? '技术笔记' : categories[post.data.category].title}
+      <a class="eyebrow" href={url(backPath)}>
+        {backLabel}
       </a>
       <h1>{post.data.title}</h1>
       <div class="technical-entry-meta">
@@ -80,8 +83,8 @@ const next = siblings[index + 1];
         </a>
       )}
     </nav>
-    <a class="subtle-link" href={url(`categories/${post.data.category}/`)}>
-      ← 返回{technical ? '技术笔记' : categories[post.data.category].title}
+    <a class="subtle-link" href={url(backPath)}>
+      ← 返回{backLabel}
     </a>
   </article>
 </Base>

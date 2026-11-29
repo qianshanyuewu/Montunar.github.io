@@ -169,6 +169,11 @@ p {
   background: var(--bg);
   box-shadow: var(--shadow);
 }
+.is-home .site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  justify-content: center;
+}
 .site-header nav {
   display: flex;
   gap: 1.6rem;
@@ -196,6 +201,10 @@ p {
   max-width: 1100px;
   margin: 0 auto;
   padding: 3.5rem 2rem 5rem;
+}
+/* Section changes move reading focus here. Interactive controls keep their own focus rings. */
+#main[tabindex='-1']:focus {
+  outline: none;
 }
 .section-heading {
   text-align: center;
