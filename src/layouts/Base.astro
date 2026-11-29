@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Toolbar from '../components/Toolbar.astro';
 import Icon from '../components/Icon.astro';
+import SectionRouter from '../components/SectionRouter.astro';
 import { url } from '../lib/blog';
 interface Props {
   title?: string;
@@ -12,6 +13,7 @@ interface Props {
   back?: string;
   backLabel?: string;
   date?: string;
+  technical?: boolean;
 }
 const {
   title = '一个小小的思考地方...',
@@ -22,7 +24,18 @@ const {
   back = 'journal/',
   backLabel = '返回',
   date,
+  technical = false,
 } = Astro.props;
+const useInterfaceFont = !article && !list && !technical;
+const sections = [
+  { path: url('talking/'), label: '慢慢谈说' },
+  { path: url('categories/updates/'), label: '干了啥' },
+  { path: url('who-i-am/'), label: 'Who i am', lang: 'en' },
+  { path: url('about/'), label: '关于' },
+];
+const sectionNavigation =
+  Astro.url.pathname === url('journal/') ||
+  sections.some((section) => section.path === Astro.url.pathname);
 const canonical = new URL(
   Astro.url.pathname.endsWith('/404/') ? url('404.html') : Astro.url.pathname,
   Astro.site,
@@ -61,6 +74,25 @@ const structuredData = article
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={url('favicon.ico')} />
     <link rel="sitemap" href={url('sitemap-index.xml')} />
+    {sectionNavigation ? <SectionRouter /> : (
+      <style is:inline>
+        @media (prefers-reduced-motion: no-preference) {
+          @view-transition {
+            navigation: auto;
+          }
+        }
+      </style>
+    )}
+    <script type="speculationrules" is:inline>
+      {
+        "prefetch": [{
+          "where": {
+            "selector_matches": ".site-header a:not([data-section-link]), .home-invitation, .notebook-cover, .category-tabs a, .article-pagination a"
+          },
+          "eagerness": "moderate"
+        }]
+      }
+    </script>
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content={title} />
@@ -93,7 +125,14 @@ const structuredData = article
       set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}
     />
   </head>
-  <body class:list={[home && 'is-home', article && 'is-article']}>
+  <body
+    class:list={[
+      home && 'is-home',
+      article && 'is-article',
+      technical && 'is-technical',
+      useInterfaceFont && 'interface-font',
+    ]}
+  >
     <a class="skip-link" href="#main">
       跳到正文
     </a>
@@ -106,24 +145,17 @@ const structuredData = article
             {backLabel}
           </a>
           <nav aria-label="主导航">
-            <a
-              href={url('talking/')}
-              aria-current={Astro.url.pathname.includes('/talking/') ? 'page' : undefined}
-            >
-              慢慢谈说
-            </a>
-            <a
-              href={url('categories/updates/')}
-              aria-current={Astro.url.pathname.includes('/updates/') ? 'page' : undefined}
-            >
-              干了啥
-            </a>
-            <a
-              href={url('about/')}
-              aria-current={Astro.url.pathname.includes('/about/') ? 'page' : undefined}
-            >
-              关于
-            </a>
+            {sections.map((section) => (
+              <a
+                href={section.path}
+                lang={section.lang}
+                data-section-link={sectionNavigation || undefined}
+                data-astro-prefetch={sectionNavigation ? 'hover' : undefined}
+                aria-current={Astro.url.pathname === section.path ? 'page' : undefined}
+              >
+                {section.label}
+              </a>
+            ))}
           </nav>
         </header>
       </>
@@ -131,12 +163,6 @@ const structuredData = article
     <main id="main" class:list={['page-content', home && 'home-content']}>
       <slot />
     </main>
-    {!home && (
-      <footer class="site-footer">
-        <a href={url('')}>一个小小的思考地方...</a>
-        <span>慢慢写，慢慢读。</span>
-      </footer>
-    )}
     <Toolbar article={article} list={list} />
     <script>
       import '../scripts/app';

@@ -8,6 +8,8 @@ export const postSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   pinned: z.boolean().default(false),
   description: z.string(),
+  tags: z.array(z.string().trim().min(1)).default([]),
+  kind: z.enum(['note', 'practice', 'research', 'troubleshooting']).default('note'),
   source: z.string().optional(),
   legacyDate: z.string().optional(),
 });

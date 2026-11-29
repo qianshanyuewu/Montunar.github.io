@@ -5,6 +5,7 @@ type SearchEntry = {
   url: string;
   description: string;
   body: string;
+  tags?: string[];
 };
 function chineseNumber(n: number): string {
   if (!Number.isInteger(n) || n < 0 || n > 999) return String(n);
@@ -45,9 +46,10 @@ export function setupSearch() {
     const results = entries
       .map((entry) => {
         const title = entry.title.toLowerCase();
-        const haystack = `${title} ${entry.description} ${entry.body}`
-          .normalize('NFKC')
-          .toLowerCase();
+        const haystack =
+          `${title} ${entry.description} ${entry.body} ${(entry.tags || []).join(' ')}`
+            .normalize('NFKC')
+            .toLowerCase();
         const match =
           tokens.every((token) => haystack.includes(token)) ||
           (alternate && title.includes(alternate));

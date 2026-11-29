@@ -50,6 +50,9 @@ pinned: false
 全部由内容集合自动生成，无需编辑旧 JSON 或页面代码。
 普通内容更新也不需要重新制作字体子集：缺少的字形会使用系统字体。
 
+技术文章使用 `category: 'technology'`，可添加 `kind` 与 `tags`。
+写作方式、技术长文模板和研究生日常的栏目安排见 [技术写作指南](docs/TECHNICAL-WRITING.md)。
+
 ## 文件分工
 
 - `src/content/posts/`：当前文章与元数据，是内容的唯一维护入口。

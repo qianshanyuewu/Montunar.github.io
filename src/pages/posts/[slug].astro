@@ -1,13 +1,17 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { allPosts, categories, postUrl, url } from '../../lib/blog';
+import TechnicalReading from '../../components/TechnicalReading.astro';
+import { allPosts, categories, postUrl, url, technicalKinds } from '../../lib/blog';
 export async function getStaticPaths() {
   const posts = await allPosts();
   return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post } }));
 }
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const technical = post.data.category === 'technology';
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const hasToc = technical && toc.length > 1;
 const siblings = (await allPosts())
   .filter((p) => p.data.category === post.data.category)
   .sort((a, b) => a.data.date.localeCompare(b.data.date));
@@ -21,8 +25,9 @@ const next = siblings[index + 1];
   description={post.data.description}
   article
   date={post.data.date}
+  technical={technical}
   back={`categories/${post.data.category}/`}
-  backLabel={categories[post.data.category].title}
+  backLabel={technical ? '技术笔记' : categories[post.data.category].title}
 >
   <div
     id="reading-progress"
@@ -32,19 +37,33 @@ const next = siblings[index + 1];
     aria-valuemax="100"
     aria-valuenow="0"
   ></div>
-  <article class="article-page">
+  <article class:list={['article-page', technical && 'technical-article', hasToc && 'with-toc']}>
     <header class="article-header">
       <a class="eyebrow" href={url(`categories/${post.data.category}/`)}>
-        {categories[post.data.category].title}
+        {technical ? '技术笔记' : categories[post.data.category].title}
       </a>
       <h1>{post.data.title}</h1>
-      <time class="muted" datetime={post.data.date}>
-        {post.data.date}
-      </time>
+      <div class="technical-entry-meta">
+        <time class="muted" datetime={post.data.date}>
+          {post.data.date}
+        </time>
+        {technical && <span>{technicalKinds[post.data.kind]}</span>}
+      </div>
+      {technical && post.data.tags.length > 0 && (
+        <ul class="technical-tags" aria-label="文章主题">
+          {post.data.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      )}
     </header>
-    <div id="article-prose" class="prose">
-      <Content />
+    <div class:list={[hasToc && 'technical-reading-layout']}>
+      {hasToc && <TechnicalReading headings={toc} />}
+      <div id="article-prose" class="prose">
+        <Content />
+      </div>
     </div>
+    {technical && !hasToc && <TechnicalReading headings={[]} />}
     <nav class="article-pagination" aria-label="相邻文章">
       {previous ? (
         <a href={postUrl(previous)}>
@@ -62,7 +81,7 @@ const next = siblings[index + 1];
       )}
     </nav>
     <a class="subtle-link" href={url(`categories/${post.data.category}/`)}>
-      ← 返回{categories[post.data.category].title}
+      ← 返回{technical ? '技术笔记' : categories[post.data.category].title}
     </a>
   </article>
 </Base>

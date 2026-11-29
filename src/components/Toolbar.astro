@@ -50,12 +50,14 @@ const { article = false, list = false } = Astro.props;
     <button id="animation-toggle" aria-pressed="false">
       切换页面动效
     </button>
-    {list && (
-      <button id="expand-all-articles" aria-pressed="false">
-        展开全部文章
-      </button>
-    )}
-    {article && <button data-immersive-page>进入沉浸阅读</button>}
+    <div id="page-reading-controls" style="display: contents">
+      {list && (
+        <button id="expand-all-articles" aria-pressed="false">
+          展开全部文章
+        </button>
+      )}
+      {article && <button data-immersive-page>进入沉浸阅读</button>}
+    </div>
   </div>
   <button id="back-to-top" class="tool-button" aria-label="返回顶部" title="返回顶部" hidden>
     <Icon name="up" />

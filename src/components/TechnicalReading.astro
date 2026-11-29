@@ -1,0 +1,29 @@
+---
+import '../styles/technical.css';
+import 'katex/dist/katex.min.css';
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { headings } = Astro.props;
+---
+
+{headings.length > 1 && (
+  <aside class="article-toc" aria-label="文章目录">
+    <details open>
+      <summary>本文目录</summary>
+      <nav aria-label="本文目录">
+        <ol>
+          {headings.map((heading) => (
+            <li class:list={[heading.depth === 3 && 'toc-subheading']}>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </details>
+  </aside>
+)}
+<script>
+  import { setupTechnicalReading } from '../scripts/technical-reading';
+  setupTechnicalReading();
+</script>

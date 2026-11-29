@@ -63,7 +63,8 @@ export function setupReading() {
     card.querySelector('[data-immersive-card]')?.addEventListener('click', async () => {
       await ensure(card);
       const prose = card.querySelector<HTMLElement>('.prose');
-      if (prose) show(prose, card.querySelector('.article-title')!.textContent || '文章');
+      if (prose && card.isConnected)
+        show(prose, card.querySelector('.article-title')!.textContent || '文章');
     });
   });
   const expandAll = document.querySelector<HTMLButtonElement>('#expand-all-articles');

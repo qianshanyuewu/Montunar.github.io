@@ -1,0 +1,60 @@
+---
+import { ClientRouter } from 'astro:transitions';
+---
+
+<ClientRouter fallback="swap" />
+<script>
+  import { swapFunctions } from 'astro:transitions/client';
+  import { setupReading } from '../scripts/reading';
+
+  // Keep the live section and its controls together so Back can restore expanded articles.
+  function sectionView(doc: Document) {
+    return {
+      main: doc.getElementById('main')!,
+      controls: doc.getElementById('page-reading-controls')!,
+    };
+  }
+  const visited = new Map<string, ReturnType<typeof sectionView>>();
+
+  document.addEventListener('astro:before-preparation', (event) => {
+    if (
+      event.navigationType !== 'traverse' &&
+      !event.sourceElement?.matches('[data-section-link]')
+    ) {
+      event.preventDefault();
+    }
+  });
+
+  document.addEventListener('astro:before-swap', (event) => {
+    // Skipping the screenshot animation rejects ready, but still commits the DOM swap.
+    void event.viewTransition.ready.catch(() => {});
+    event.viewTransition.skipTransition();
+    event.swap = () => {
+      const next = event.newDocument;
+      const current = sectionView(document);
+      visited.set(event.from.pathname, current);
+      const saved = visited.get(event.to.pathname);
+      const target = saved ?? sectionView(next);
+
+      swapFunctions.deselectScripts(next);
+      swapFunctions.swapHeadElements(next);
+      document.body.className = next.body.className;
+      document.querySelector('.astro-route-announcer')?.remove();
+      document.querySelector('.back-link')!.replaceWith(next.querySelector('.back-link')!);
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')) {
+        if (link.pathname === event.to.pathname) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+      for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog[open]')) {
+        dialog.close();
+      }
+      document.getElementById('reading-settings')!.hidden = true;
+      document.getElementById('settings-toggle')!.setAttribute('aria-expanded', 'false');
+      current.main.replaceWith(target.main);
+      current.controls.replaceWith(target.controls);
+      if (!saved) setupReading();
+      target.main.tabIndex = -1;
+      target.main.focus({ preventScroll: true });
+    };
+  });
+</script>

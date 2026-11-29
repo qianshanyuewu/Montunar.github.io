@@ -8,14 +8,14 @@ import { categories, url } from '../lib/blog';
     <h1>碎碎念</h1>
   </section>
   <div class="notebook-stack">
-    {(['art', 'technology', 'thinking'] as const).map((key, i) => (
-      <a class:list={['notebook-cover', `notebook-${i}`]} href={url(`categories/${key}/`)}>
+    {(['art', 'thinking'] as const).map((key) => (
+      <a class="notebook-cover" href={url(`categories/${key}/`)}>
         <span class="notebook-pages" aria-hidden="true"></span>
         <span class="notebook-front">
           <span class="notebook-label">{categories[key].title}</span>
           <span class="notebook-subtitle">{categories[key].subtitle}</span>
           <span class="notebook-mark" aria-hidden="true">
-            {['✧', '⌘', '◌'][i]}
+            {key === 'art' ? '✧' : '◌'}
           </span>
         </span>
       </a>

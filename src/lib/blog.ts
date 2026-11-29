@@ -19,6 +19,12 @@ export async function allPosts() {
   );
 }
 export const postUrl = (post: Post) => url(`posts/${post.data.slug}/`);
+export const technicalKinds = {
+  note: '学习笔记',
+  practice: '工程实践',
+  research: '研究记录',
+  troubleshooting: '问题排查',
+};
 export function plainText(markdown: string) {
   return decodeHTML(
     markdown

@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Who i am">
+  <article class="resume" lang="en">
+    <h1 class="sr-only">Who i am</h1>
+    <section>
+      <h2>Projects</h2>
+    </section>
+    <section>
+      <h2>Technical Skills</h2>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .resume {
+    max-width: 45rem;
+    margin-inline: auto;
+    font-family: 'Latin Modern Roman', 'STIX Two Text', 'Times New Roman', serif;
+  }
+  .resume section + section {
+    margin-top: 2.5rem;
+  }
+  .resume h2 {
+    margin: 0;
+    padding-bottom: 0.12em;
+    border-bottom: 1px solid currentColor;
+    font-size: 1.25rem;
+    font-variant-caps: small-caps;
+    line-height: 1.2;
+  }
+</style>

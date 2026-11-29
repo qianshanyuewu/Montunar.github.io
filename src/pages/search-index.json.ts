@@ -9,6 +9,7 @@ export const GET: APIRoute = async () =>
         url: postUrl(post),
         description: post.data.description,
         body: plainText(post.body || ''),
+        tags: post.data.tags,
       })),
     ),
     { headers: { 'Content-Type': 'application/json; charset=utf-8' } },

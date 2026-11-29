@@ -2,6 +2,82 @@ import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { load } from 'cheerio';
 const base = '/Montunar.github.io/';
+test('main navigation leads to the resume and keeps the two notebooks', async ({ page }) => {
+  await page.goto('journal/');
+  const navigation = page.getByRole('navigation', { name: '主导航' });
+  await expect(navigation.getByRole('link')).toHaveText(['慢慢谈说', '干了啥', 'Who i am', '关于']);
+  await expect(page.getByRole('contentinfo')).toHaveCount(0);
+  await navigation.getByRole('link', { name: 'Who i am' }).click();
+  await expect(page.locator('main h2')).toHaveText(['Projects', 'Technical Skills']);
+  await navigation.getByRole('link', { name: '慢慢谈说' }).click();
+  await expect(page.locator('.notebook-label')).toHaveText(['艺术与创意', '思考与探索']);
+});
+
+test('section switches keep the document, playback and reading position', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('who-i-am/');
+  const documentRequests: string[] = [];
+  page.on('request', (request) => {
+    if (request.isNavigationRequest()) documentRequests.push(request.url());
+  });
+  const navigation = page.getByRole('navigation', { name: '主导航' });
+  const player = await page.locator('audio').elementHandle();
+  await page.locator('#music-toggle').click();
+  await expect(page.locator('#music-toggle')).toHaveAttribute('aria-pressed', 'true');
+  await navigation.getByRole('link', { name: '干了啥' }).click();
+  const card = page.locator('details[data-article]').first();
+  await card.locator('summary').click();
+  await expect(card.locator('.prose')).toBeVisible();
+  const position = await page.evaluate(() => {
+    window.scrollTo(0, 420);
+    return window.scrollY;
+  });
+  expect(position).toBeGreaterThan(0);
+  // Activate the link without the test driver scrolling the header back into view.
+  await navigation
+    .getByRole('link', { name: '关于' })
+    .evaluate((link) => (link as HTMLElement).click());
+  await expect(page.getByRole('heading', { name: '关于', exact: true })).toBeVisible();
+  await expect(page).toHaveTitle(/^关于/);
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', /\/about\/$/);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await page.goBack();
+  await expect(card.locator('.prose')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(position);
+  await page.goForward();
+  await expect(navigation.getByRole('link', { name: '关于' })).toHaveAttribute('aria-current', 'page');
+  await navigation.getByRole('link', { name: '慢慢谈说' }).click();
+  await expect(page.locator('.notebook-cover')).toHaveCount(2);
+  await expect(page.locator('#music-toggle')).toHaveAttribute('aria-pressed', 'true');
+  expect(
+    await player!.evaluate((audio) => audio === document.querySelector('audio') && !audio.paused),
+  ).toBe(true);
+  expect(documentRequests).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('archived technology links retain their article metadata', async ({ page }) => {
+  await page.goto('categories/technology/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('技术笔记');
+  await expect(page.locator('.technical-entry')).toHaveCount(1);
+  await expect(page.locator('.technical-entry-meta')).toContainText('研究记录');
+  await expect(page.locator('.technical-entry .technical-tags')).toContainText('智能控制');
+  await page.getByRole('link', { name: /智慧控制理论简谈/ }).click();
+  await expect(page.locator('.article-toc')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: '点击查看完整研究报告 (PDF)' })).toHaveAttribute(
+    'href',
+    base + 'assets/documents/research_report.pdf',
+  );
+  await page.locator('#search-toggle').click();
+  await page.locator('#search-input').fill('控制理论');
+  await expect(
+    page.locator('#search-results').getByRole('heading', { name: '智慧控制理论简谈' }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  ).toBeTruthy();
+});
 test('home is light, has real navigation, and loads no music or original photography', async ({
   page,
 }) => {
@@ -20,7 +96,7 @@ test('home is light, has real navigation, and loads no music or original photogr
   await page.getByRole('link', { name: /进入博客/ }).click();
   await expect(page).toHaveURL(/\/journal\/$/);
   await page.getByRole('link', { name: '慢慢谈说', exact: true }).click();
-  await expect(page.locator('.notebook-cover')).toHaveCount(3);
+  await expect(page.locator('.notebook-cover')).toHaveCount(2);
   await page.getByRole('link', { name: /思考与探索/ }).click();
   await expect(page).toHaveURL(/\/categories\/thinking\/$/);
   await page.goBack();
