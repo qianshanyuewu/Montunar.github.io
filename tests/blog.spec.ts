@@ -46,6 +46,44 @@ test('section changes restore the destination menu without outlining the reading
   await expect(main).toHaveCSS('outline-style', 'none');
 });
 
+test('About keeps its layout on direct entry and across a cached page with a missing stylesheet', async ({
+  page,
+  request,
+}) => {
+  for (const file of ['Base.BsOCHANE.css', 'Base.SNl5_Mcb.css', 'Base.jnesQTg_.css']) {
+    const response = await request.get(`_astro/${file}`);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('text/css');
+    expect(await response.text()).toContain('.about-card');
+  }
+  await page.route('**/*.css', (route) => route.abort());
+  const author = page.getByRole('heading', { name: '关于作者' });
+  const checkLayout = async () => {
+    await expect(author).toBeInViewport();
+    await expect(page.locator('#background-canvas')).toHaveCSS('position', 'fixed');
+    await expect(page.locator('.skip-link')).not.toBeInViewport();
+    await expect(page.getByRole('navigation', { name: '主导航' })).toBeInViewport();
+  };
+  await page.goto('about/');
+  await checkLayout();
+
+  await page.goto('who-i-am/');
+  await page.route('**/about/', async (route) => {
+    const response = await route.fetch();
+    const $ = load(await response.text());
+    $('style[data-site-styles]').replaceWith('<link rel="stylesheet" href="retired.css">');
+    await route.fulfill({ response, body: $.html() });
+  });
+  const link = page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: '关于' });
+  await link.click();
+  await expect(link).toHaveAttribute('aria-current', 'page');
+  await checkLayout();
+  await page.goBack();
+  await expect(page.locator('main h2')).toHaveText(['Projects', 'Technical Skills']);
+  await page.goForward();
+  await checkLayout();
+});
+
 test('section switches keep the document, playback and reading position', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));

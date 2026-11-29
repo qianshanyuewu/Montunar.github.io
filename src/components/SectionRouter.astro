@@ -37,6 +37,11 @@ import { ClientRouter } from 'astro:transitions';
         event.navigationType === 'traverse' ? visited.get(event.to.pathname) : undefined;
       const target = saved ?? sectionView(next);
 
+      // Older cached HTML references a separate stylesheet that Pages may have retired.
+      const siteStyles = document.head.querySelector('style[data-site-styles]');
+      if (siteStyles && !next.head.querySelector('style[data-site-styles]')) {
+        next.head.prepend(siteStyles.cloneNode(true));
+      }
       swapFunctions.deselectScripts(next);
       swapFunctions.swapHeadElements(next);
       document.body.className = next.body.className;

@@ -1,5 +1,5 @@
 ---
-import '../styles/global.css';
+import siteStyles from '../styles/global.css?inline';
 import Toolbar from '../components/Toolbar.astro';
 import Icon from '../components/Icon.astro';
 import SectionRouter from '../components/SectionRouter.astro';
@@ -68,6 +68,7 @@ const structuredData = article
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style is:inline data-site-styles set:html={siteStyles} />
     <meta name="color-scheme" content="light dark" />
     <title>{home ? siteName : `${title} · ${siteName}`}</title>
     <meta name="description" content={description} />
