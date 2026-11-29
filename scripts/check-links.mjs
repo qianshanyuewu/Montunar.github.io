@@ -1,8 +1,9 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, join, extname } from 'node:path';
 import * as cheerio from 'cheerio';
+import { site } from './site.mjs';
 const root = resolve('dist'),
-  base = '/Montunar.github.io/';
+  base = `${site.base}/`;
 const files = [];
 async function walk(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -25,12 +26,24 @@ async function targetFile(pathname) {
     return null;
   }
 }
+async function checkCssAssets(css, from) {
+  for (const [, doubleQuoted, singleQuoted, bare] of css.matchAll(
+    /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi,
+  )) {
+    const value = doubleQuoted ?? singleQuoted ?? bare.trim();
+    if (!value || value.startsWith('#')) continue;
+    const target = new URL(value, from);
+    if (target.origin !== from.origin) continue;
+    if (!target.pathname.startsWith(base) || !(await targetFile(target.pathname)))
+      errors.push(`${from.pathname}: missing CSS asset ${value}`);
+  }
+}
 for (const file of pages) {
   const html = await readFile(file, 'utf8');
   const $ = cheerio.load(html);
   htmlByFile.set(file, $);
   const relative = file.slice(root.length + 1).replace(/index\.html$/, '');
-  const from = new URL(base + relative, 'https://qianshanyuewu.github.io');
+  const from = new URL(base + relative, site.origin);
   const candidates = [];
   $('[href],[src],[data-endpoint],[data-src]').each((_, el) => {
     for (const attr of ['href', 'src', 'data-endpoint', 'data-src'])
@@ -70,6 +83,10 @@ for (const file of pages) {
         errors.push(`${relative}: missing anchor ${value}`);
     }
   }
+  for (const element of $('style, [style]')) {
+    const css = $(element).is('style') ? $(element).text() : $(element).attr('style');
+    await checkCssAssets(css, from);
+  }
   if (
     !file.endsWith('/404.html') &&
     (!$('link[rel=canonical]').length || !$('meta[name=description]').attr('content'))
@@ -78,13 +95,7 @@ for (const file of pages) {
 }
 for (const file of files.filter((f) => f.endsWith('.css'))) {
   const css = await readFile(file, 'utf8');
-  for (const match of css.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
-    if (/^(data:|https?:)/.test(match[1])) continue;
-    const from = new URL(base + file.slice(root.length + 1), 'https://qianshanyuewu.github.io');
-    const target = new URL(match[1], from);
-    if (!target.pathname.startsWith(base) || !(await targetFile(target.pathname)))
-      errors.push(`${file}: missing CSS asset ${match[1]}`);
-  }
+  await checkCssAssets(css, new URL(base + file.slice(root.length + 1), site.origin));
 }
 const index = JSON.parse(await readFile(join(root, 'search-index.json'), 'utf8'));
 for (const entry of index)
@@ -94,5 +105,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `Checked ${pages.length} HTML pages, CSS assets and ${index.length} search destinations: no broken internal links.`,
+  `Checked ${pages.length} HTML pages, inline and external CSS assets, and ${index.length} search destinations: no broken internal links.`,
 );

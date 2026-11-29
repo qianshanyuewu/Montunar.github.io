@@ -14,7 +14,15 @@ import { ClientRouter } from 'astro:transitions';
       controls: doc.getElementById('page-reading-controls')!,
     };
   }
-  const visited = new Map<string, ReturnType<typeof sectionView>>();
+  const visited = new Map<number, ReturnType<typeof sectionView>>();
+  // Astro stores a distinct index for each of its history entries.
+  const historyIndex = () => history.state?.index as number | undefined;
+  let visibleIndex = historyIndex();
+
+  document.addEventListener('astro:after-swap', () => {
+    visibleIndex = historyIndex();
+    if (visibleIndex !== undefined) visited.delete(visibleIndex);
+  });
 
   document.addEventListener('astro:before-preparation', (event) => {
     if (
@@ -32,15 +40,32 @@ import { ClientRouter } from 'astro:transitions';
     event.swap = () => {
       const next = event.newDocument;
       const current = sectionView(document);
-      visited.set(event.from.pathname, current);
+      const destinationIndex = historyIndex();
       const saved =
-        event.navigationType === 'traverse' ? visited.get(event.to.pathname) : undefined;
+        event.navigationType === 'traverse' && destinationIndex !== undefined
+          ? visited.get(destinationIndex)
+          : undefined;
+      if (visibleIndex !== undefined) {
+        if (event.navigationType === 'push' && event.to.href !== event.from.href) {
+          // A new click from an earlier entry discards the forward history.
+          for (const index of visited.keys()) {
+            if (index > visibleIndex) visited.delete(index);
+          }
+        }
+        visited.set(visibleIndex, current);
+      }
       const target = saved ?? sectionView(next);
 
       // Older cached HTML references a separate stylesheet that Pages may have retired.
       const siteStyles = document.head.querySelector('style[data-site-styles]');
       if (siteStyles && !next.head.querySelector('style[data-site-styles]')) {
         next.head.prepend(siteStyles.cloneNode(true));
+      }
+      // The active router owns this document. Cached pages may name retired router modules.
+      for (const script of next.head.querySelectorAll(
+        'script[src*="/ClientRouter.astro"], script[src*="/SectionRouter.astro"]',
+      )) {
+        script.remove();
       }
       swapFunctions.deselectScripts(next);
       swapFunctions.swapHeadElements(next);

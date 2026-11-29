@@ -46,11 +46,16 @@ test('section changes restore the destination menu without outlining the reading
   await expect(main).toHaveCSS('outline-style', 'none');
 });
 
-test('About keeps its layout on direct entry and across a cached page with a missing stylesheet', async ({
+test('About keeps its layout on direct entry and when a cached page references retired assets', async ({
   page,
   request,
 }) => {
-  for (const file of ['Base.BsOCHANE.css', 'Base.SNl5_Mcb.css', 'Base.jnesQTg_.css']) {
+  for (const file of [
+    'Base.BsOCHANE.css',
+    'Base.PlhS-_lW.css',
+    'Base.SNl5_Mcb.css',
+    'Base.jnesQTg_.css',
+  ]) {
     const response = await request.get(`_astro/${file}`);
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toContain('text/css');
@@ -68,10 +73,16 @@ test('About keeps its layout on direct entry and across a cached page with a mis
   await checkLayout();
 
   await page.goto('who-i-am/');
+  const staleModule = `${base}_astro/SectionRouter.astro.retired.js`;
+  const staleRequests: string[] = [];
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname === staleModule) staleRequests.push(request.url());
+  });
   await page.route('**/about/', async (route) => {
     const response = await route.fetch();
     const $ = load(await response.text());
     $('style[data-site-styles]').replaceWith('<link rel="stylesheet" href="retired.css">');
+    $('head script[src*="/SectionRouter.astro"]').attr('src', staleModule);
     await route.fulfill({ response, body: $.html() });
   });
   const link = page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: '关于' });
@@ -82,6 +93,7 @@ test('About keeps its layout on direct entry and across a cached page with a mis
   await expect(page.locator('main h2')).toHaveText(['Projects', 'Technical Skills']);
   await page.goForward();
   await checkLayout();
+  expect(staleRequests).toEqual([]);
 });
 
 test('section switches keep the document, playback and reading position', async ({ page }) => {
@@ -117,7 +129,10 @@ test('section switches keep the document, playback and reading position', async 
   await expect(card.locator('.prose')).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(position);
   await page.goForward();
-  await expect(navigation.getByRole('link', { name: '关于' })).toHaveAttribute('aria-current', 'page');
+  await expect(navigation.getByRole('link', { name: '关于' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
   await navigation.getByRole('link', { name: '慢慢谈说' }).click();
   await expect(page.locator('.notebook-cover')).toHaveCount(2);
   await expect(page.locator('#music-toggle')).toHaveAttribute('aria-pressed', 'true');
@@ -126,6 +141,27 @@ test('section switches keep the document, playback and reading position', async 
   ).toBe(true);
   expect(documentRequests).toEqual([]);
   expect(errors).toEqual([]);
+});
+
+test('Back and Forward restore each visit to the same section independently', async ({ page }) => {
+  await page.goto('categories/updates/');
+  const navigation = page.getByRole('navigation', { name: '主导航' });
+  const card = page.locator('details[data-article]').first();
+  await card.locator('summary').click();
+  await expect(card.locator('.prose')).toBeVisible();
+  await navigation.getByRole('link', { name: '关于' }).click();
+  await expect(page).toHaveTitle(/^关于/);
+  await navigation.getByRole('link', { name: '干了啥' }).click();
+  await expect(card).not.toHaveAttribute('open');
+
+  await page.goBack();
+  await expect(page).toHaveTitle(/^关于/);
+  await page.goBack();
+  await expect(card.locator('.prose')).toBeVisible();
+  await page.goForward();
+  await expect(page).toHaveTitle(/^关于/);
+  await page.goForward();
+  await expect(card).not.toHaveAttribute('open');
 });
 
 test('the retired technology category is gone and its article remains searchable', async ({
@@ -331,6 +367,10 @@ test('full-text search updates after slow loading, navigates directly, and escap
   await expect(
     page.locator('#search-results').getByRole('heading', { name: '第九十九天', exact: true }),
   ).toBeVisible();
+  for (const query of ['90', '第 ９０ 天']) {
+    await page.locator('#search-input').fill(query);
+    await expect(page.locator('#search-results h3').first()).toHaveText('第九十天');
+  }
 });
 
 test('failed search indexing can be retried', async ({ page }) => {

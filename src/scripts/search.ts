@@ -43,24 +43,20 @@ export function setupSearch() {
       digits.length <= 3 ? chineseNumber(Number(digits)) : digits,
     );
     const alternate = converted !== query ? converted : null;
+    const day = query.match(/^(?:第\s*)?(\d{1,3})(?:\s*天)?$/)?.[1];
+    const dayTitle = day === undefined ? null : `第${chineseNumber(Number(day))}天`;
     const results = entries
       .map((entry) => {
-        const title = entry.title.toLowerCase();
+        const title = entry.title.normalize('NFKC').toLowerCase();
         const haystack =
           `${title} ${entry.description} ${entry.body} ${(entry.tags || []).join(' ')}`
             .normalize('NFKC')
             .toLowerCase();
-        const match =
-          tokens.every((token) => haystack.includes(token)) ||
-          (alternate && title.includes(alternate));
-        return {
-          entry,
-          score: match
-            ? title.includes(query) || (alternate && title.includes(alternate))
-              ? 2
-              : 1
-            : 0,
-        };
+        let score = 0;
+        if (dayTitle && title.includes(dayTitle)) score = 3;
+        else if (title.includes(query) || (alternate && title.includes(alternate))) score = 2;
+        else if (tokens.every((token) => haystack.includes(token))) score = 1;
+        return { entry, score };
       })
       .filter((result) => result.score)
       .sort((a, b) => b.score - a.score);

@@ -1,6 +1,7 @@
 import { fetchJson, invalidateJson } from './network';
 type ArticlePayload = { title: string; html: string };
 const tasks = new WeakMap<HTMLDetailsElement, Promise<void>>();
+let immersiveSource: HTMLElement | undefined;
 
 export function setupReading() {
   const cards = Array.from(document.querySelectorAll<HTMLDetailsElement>('details[data-article]'));
@@ -15,6 +16,10 @@ export function setupReading() {
       .querySelectorAll<HTMLAnchorElement>('a[href^="#"]')
       .forEach((a) => (a.hash = `immersive-${a.hash.slice(1)}`));
     dialog.showModal();
+    if (immersiveSource !== prose) {
+      dialog.scrollTop = 0;
+      immersiveSource = prose;
+    }
     document.documentElement.style.overflow = 'hidden';
   };
   async function ensure(card: HTMLDetailsElement) {
@@ -106,9 +111,9 @@ export function setupReading() {
   if (article && progress) {
     let ticking = false;
     const update = () => {
-      const top = article.getBoundingClientRect().top + scrollY;
-      const distance = Math.max(1, article.offsetHeight - innerHeight);
-      const value = Math.min(100, Math.max(0, ((scrollY - top) / distance) * 100));
+      const { top, height } = article.getBoundingClientRect();
+      const progressThroughArticle = (innerHeight - top) / Math.max(1, height);
+      const value = Math.min(100, Math.max(0, progressThroughArticle * 100));
       progress.style.transform = `scaleX(${value / 100})`;
       progress.setAttribute('aria-valuenow', String(Math.round(value)));
       ticking = false;
@@ -124,6 +129,7 @@ export function setupReading() {
       { passive: true },
     );
     addEventListener('resize', update);
+    new ResizeObserver(update).observe(article);
     update();
   }
 }

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
-    "build": "node scripts/prepare-assets.mjs && node scripts/validate-content.mjs && astro build && node scripts/check-links.mjs",
+    "build": "node scripts/prepare-assets.mjs && node scripts/validate-content.mjs && astro build && node scripts/restore-legacy-app.mjs && node scripts/check-links.mjs",
     "preview": "astro preview --host 127.0.0.1",
     "check": "astro check",
     "test": "playwright test",
