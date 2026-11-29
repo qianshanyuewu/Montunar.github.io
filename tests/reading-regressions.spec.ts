@@ -1,5 +1,28 @@
 import { test, expect } from '@playwright/test';
 
+test('an article opened before the app loads starts loading when the app is ready', async ({
+  page,
+}) => {
+  const { promise, resolve } = Promise.withResolvers<void>();
+  await page.route('**/Base.astro_astro_type_script_index_0_lang.*.js', async (route) => {
+    await promise;
+    await route.continue();
+  });
+  const card = page.locator('details[data-article]').first();
+  try {
+    await page.goto('categories/updates/', { waitUntil: 'commit' });
+    await card.evaluate((article) => {
+      article.addEventListener('toggle', () => (article.dataset.toggled = 'true'), { once: true });
+    });
+    await card.locator('summary').click();
+    await expect(card).toHaveAttribute('open', '');
+    await expect(card).toHaveAttribute('data-toggled', 'true');
+  } finally {
+    resolve();
+  }
+  await expect(card.locator('.prose')).toBeVisible();
+});
+
 test('reading progress reaches the end of both short and long articles', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   const progress = page.getByRole('progressbar', { name: '阅读进度' });

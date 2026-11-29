@@ -65,6 +65,7 @@ export function setupReading() {
     card.addEventListener('toggle', () => {
       if (card.open) void ensure(card);
     });
+    if (card.open) void ensure(card);
     card.querySelector('[data-immersive-card]')?.addEventListener('click', async () => {
       await ensure(card);
       const prose = card.querySelector<HTMLElement>('.prose');

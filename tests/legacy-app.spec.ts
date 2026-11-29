@@ -14,7 +14,7 @@ function useLegacyModule($: ReturnType<typeof load>, component: string, hash: st
 test('a cached homepage still initializes the toolbar from its older app URL', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  for (const hash of ['CBCfftZi', 'CoC6AqVE', 'CcmrGv-a']) {
+  for (const hash of ['CBCfftZi', 'CoC6AqVE', 'CcmrGv-a', 'DWmBzEqv']) {
     await page.route(/\?cached-app$/, async (route) => {
       const response = await route.fetch();
       const $ = load(await response.text());
@@ -40,7 +40,7 @@ test('a cached About page keeps its toolbar and section navigation with older mo
 }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  for (const hash of ['BF_GsXzy', 'Ces7WOlP', 'CBnQ3owV']) {
+  for (const hash of ['BF_GsXzy', 'Ces7WOlP', 'CBnQ3owV', 'BdrikKgr']) {
     await page.route(/\?cached-section$/, async (route) => {
       const response = await route.fetch();
       const $ = load(await response.text());

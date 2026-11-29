@@ -11,8 +11,8 @@ const modules = $('script[type="module"][src]')
 
 // Cached Pages and preview HTML can still use older module URLs.
 for (const [component, hashes] of [
-  ['Base', ['CBCfftZi', 'CoC6AqVE', 'CcmrGv-a']],
-  ['SectionRouter', ['BF_GsXzy', 'Ces7WOlP', 'CBnQ3owV']],
+  ['Base', ['CBCfftZi', 'CoC6AqVE', 'CcmrGv-a', 'DWmBzEqv']],
+  ['SectionRouter', ['BF_GsXzy', 'Ces7WOlP', 'CBnQ3owV', 'BdrikKgr']],
 ]) {
   const entry = `${component}.astro_astro_type_script_index_0_lang.`;
   const prefix = `${site.base}/_astro/${entry}`;
