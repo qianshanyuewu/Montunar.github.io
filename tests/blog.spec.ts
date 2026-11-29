@@ -5,6 +5,8 @@ const base = '/Montunar.github.io/';
 test('the cover links directly to Who i am and the notebooks before visiting updates', async ({
   page,
 }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('./');
   const navigation = page.getByRole('navigation', { name: '主导航' });
   const links = ['慢慢谈说', '干了啥', 'Who i am', '关于'];
@@ -15,6 +17,7 @@ test('the cover links directly to Who i am and the notebooks before visiting upd
   await expect(page.locator('.notebook-label')).toHaveText(['艺术与创意', '思考与探索']);
   await expect(navigation.getByRole('link')).toHaveText(links);
   await expect(page.getByRole('contentinfo')).toHaveCount(0);
+  expect(errors).toEqual([]);
 });
 
 test('section changes restore the destination menu without outlining the reading area', async ({

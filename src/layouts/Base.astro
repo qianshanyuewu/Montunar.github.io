@@ -74,7 +74,7 @@ const structuredData = article
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={url('favicon.ico')} />
     <link rel="sitemap" href={url('sitemap-index.xml')} />
-    {sectionNavigation ? <SectionRouter /> : (
+    {sectionNavigation ? <SectionRouter /> : !home && (
       <style is:inline>
         @media (prefers-reduced-motion: no-preference) {
           @view-transition {
