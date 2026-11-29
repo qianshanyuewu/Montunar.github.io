@@ -18,29 +18,35 @@ async function expectCentered(locator: Locator) {
   expect(offset).toBeLessThan(1);
 }
 
-test('the header stays centered where its width reaches the desktop limit', async ({ page }) => {
+test('the cover title and inner header stay centered at the desktop width limit', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1300, height: 805 });
-  for (const path of ['./', 'about/']) {
-    await page.goto(path);
-    await expectCentered(page.locator('.site-header'));
-  }
+  await page.goto('./');
+  await expectCentered(page.getByRole('heading', { level: 1 }));
+  await page.goto('about/');
+  await expectCentered(page.locator('.site-header'));
 });
 
 classicTest.describe('with classic scrollbars', () => {
   classicTest.use({ isMobile: false });
 
   classicTest(
-    'the header and cover title stay centered with a wide scrollbar gutter',
+    'the cover title and inner header stay centered with a wide scrollbar gutter',
     async ({ page }) => {
       await page.setViewportSize({ width: 1400, height: 805 });
-      await page.goto('./');
-      await page.addStyleTag({ content: '::-webkit-scrollbar { width: 54px; }' });
-      const reservedWidth = await page
-        .locator('body')
-        .evaluate((body) => innerWidth - body.clientWidth);
-      expect(reservedWidth).toBeGreaterThanOrEqual(54);
-      await expectCentered(page.locator('.site-header'));
-      await expectCentered(page.getByRole('heading', { level: 1 }));
+      for (const [path, target] of [
+        ['./', page.getByRole('heading', { level: 1 })],
+        ['about/', page.locator('.site-header')],
+      ] as const) {
+        await page.goto(path);
+        await page.addStyleTag({ content: '::-webkit-scrollbar { width: 54px; }' });
+        const reservedWidth = await page
+          .locator('body')
+          .evaluate((body) => innerWidth - body.clientWidth);
+        expect(reservedWidth).toBeGreaterThanOrEqual(54);
+        await expectCentered(target);
+      }
     },
   );
 });

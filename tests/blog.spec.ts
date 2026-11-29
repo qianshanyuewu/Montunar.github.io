@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { load } from 'cheerio';
 const base = '/Montunar.github.io/';
-test('the cover links directly to Who i am and the notebooks before visiting updates', async ({
+test('the cover has no navigation menu and opens the journal with all four section links', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -10,6 +10,10 @@ test('the cover links directly to Who i am and the notebooks before visiting upd
   await page.goto('./');
   const navigation = page.getByRole('navigation', { name: '主导航' });
   const links = ['慢慢谈说', '干了啥', 'Who i am', '关于'];
+  await expect(page.locator('.site-header')).toHaveCount(0);
+  await expect(navigation).toHaveCount(0);
+  await page.getByRole('link', { name: /进入博客/ }).click();
+  await expect(page).toHaveURL(/\/journal\/$/);
   await expect(navigation.getByRole('link')).toHaveText(links);
   await navigation.getByRole('link', { name: 'Who i am' }).click();
   await expect(page.locator('main h2')).toHaveText(['Projects', 'Technical Skills']);
@@ -192,7 +196,7 @@ test('the retired technology category is gone and its article remains searchable
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   ).toBeTruthy();
 });
-test('home is light, has real navigation, and loads no music or original photography', async ({
+test('the cover invitation works and the cover loads no music or original photography', async ({
   page,
 }) => {
   const requests: string[] = [];

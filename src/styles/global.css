@@ -169,10 +169,9 @@ p {
   background: var(--bg);
   box-shadow: var(--shadow);
 }
+/* Older cached cover HTML can still contain the header. */
 .is-home .site-header {
-  position: absolute;
-  inset: 0 0 auto;
-  justify-content: center;
+  display: none;
 }
 .site-header nav {
   display: flex;
