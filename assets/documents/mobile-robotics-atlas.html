@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>移动机器人研究方向与产业应用全景图谱（110 篇核验文献）</title>
+<style>
+  :root {
+    --bg: #F8F9FA;
+    --surface: #FFFFFF;
+    --surface-subtle: #F3F4F6;
+    --border: #E5E7EB;
+    --border-strong: #D1D5DB;
+    --text: #111827;
+    --text-secondary: #4B5563;
+    --text-muted: #6B7280;
+    --accent: #1D4ED8;
+    --accent-soft: #EFF6FF;
+    --accent-border: #BFDBFE;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .brand h1 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .brand p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: inline-flex;
+    background: var(--surface-subtle);
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 24px 64px;
+  }
+
+  /* Summary Metrics Bar */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+  }
+  .metric-val {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .metric-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* View Panels */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* View 1: Directions Layout */
+  .dir-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 84px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 8px;
+  }
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    padding: 4px 10px 8px;
+  }
+  .side-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    line-height: 1.4;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .side-link:hover {
+    background: var(--surface-subtle);
+    color: var(--text);
+  }
+  .side-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .side-actions {
+    margin-top: 10px;
+    padding: 10px 10px 2px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .btn-ghost {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.12s ease;
+  }
+  .btn-ghost:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+    background: var(--surface-subtle);
+  }
+
+  /* Direction Cards */
+  .dir-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .dir-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    scroll-margin-top: 86px;
+  }
+  .dir-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .dir-head-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .dir-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .dir-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .dir-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .dir-en {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+  .count-pill {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .filter-jump-btn {
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 3px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.12s ease;
+  }
+  .filter-jump-btn:hover { background: #DBEAFE; }
+
+  .dir-desc {
+    margin-top: 14px;
+    color: var(--text-secondary);
+    font-size: 13.5px;
+  }
+  .dir-problem {
+    margin-top: 8px;
+    padding: 9px 12px;
+    background: var(--bg);
+    border-left: 3px solid var(--border-strong);
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .dir-problem strong { color: var(--text); font-weight: 600; }
+
+  /* 3-Column Overview Strip */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1.1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .ov-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .ov-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+  .pill-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    transition: all 0.12s ease;
+  }
+  .pill-clickable {
+    cursor: pointer;
+  }
+  .pill-clickable:hover {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  a.comp-link {
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--border-strong);
+    transition: color 0.12s ease, border-color 0.12s ease;
+  }
+  a.comp-link:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .comp-arrow {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-left: 1px;
+  }
+  .comp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12.5px;
+  }
+  .comp-list li { color: var(--text-secondary); }
+  .comp-name { color: var(--text); font-weight: 500; }
+  .app-list {
+    list-style: disc;
+    padding-left: 16px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* Expandable Papers Section inside Direction Card */
+  .papers-toggle-bar {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .toggle-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.12s ease;
+  }
+  .toggle-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-subtle);
+  }
+  .papers-wrap {
+    margin-top: 12px;
+    overflow-x: auto;
+  }
+  .papers-wrap.collapsed { display: none; }
+
+  /* Minimalist Data Table */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.data-table th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 8px 10px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  table.data-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text-secondary);
+  }
+  table.data-table tbody tr.paper-row {
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  table.data-table tbody tr.paper-row:hover {
+    background: #F9FAFB;
+  }
+  table.data-table tbody tr.paper-row.flash {
+    background: #EFF6FF;
+  }
+  .p-short {
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .p-meta {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .badge-classic {
+    background: #FEF3C7;
+    border-color: #FDE68A;
+    color: #92400E;
+  }
+  .badge-survey {
+    background: #ECFDF5;
+    border-color: #A7F3D0;
+    color: #065F46;
+  }
+  .badge-landmark {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    margin-left: 4px;
+  }
+  .link-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  a.ext-link {
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  a.ext-link:hover { text-decoration: underline; }
+  a.ext-link-muted {
+    color: var(--text-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 11.5px;
+  }
+  a.ext-link-muted:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  /* Inline Expandable Paper Detail Row */
+  tr.detail-row { display: none; background: #FAFBFD; }
+  tr.detail-row.open { display: table-row; }
+  .detail-box {
+    padding: 14px 16px;
+    border-left: 3px solid var(--accent);
+    font-size: 12.5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+  }
+  .detail-full { grid-column: 1 / -1; }
+  .detail-title {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 13.5px;
+  }
+  .detail-k {
+    font-weight: 600;
+    color: var(--text);
+    margin-right: 4px;
+  }
+  .detail-links {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+  .action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    transition: all 0.12s ease;
+  }
+  .action-link:hover {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .action-link.primary {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .action-link.primary:hover {
+    background: #DBEAFE;
+  }
+
+  /* View 2: Industries Grid */
+  .ind-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .ind-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ind-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .ind-head h3 { font-size: 16px; font-weight: 600; color: var(--text); }
+  .ind-head .en { font-size: 12px; color: var(--text-muted); }
+  .ind-scale { font-size: 13px; color: var(--text-secondary); }
+  .dir-jump {
+    display: inline-block;
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .dir-jump:hover { background: #DBEAFE; }
+
+  /* View 3: Full 110-Paper Database */
+  .filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1 1 260px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+  .filter-select {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12.5px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+  .db-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .db-status {
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .db-scroll { overflow-x: auto; }
+
+  @media (max-width: 1024px) {
+    .dir-layout { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { position: static; }
+    .overview-grid, .ind-grid { grid-template-columns: minmax(0, 1fr); }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .topbar { position: static; }
+    .topbar-inner, .container { padding-inline: 12px; }
+    .topbar-inner { gap: 10px; }
+    .tabs { width: 100%; }
+    .tab-btn { flex: 1; padding: 6px 4px; }
+    .dir-card, .ind-card { padding: 14px; overflow-wrap: anywhere; }
+    .dir-head { flex-wrap: wrap; }
+    .filter-select, .search-input { min-width: 0; max-width: 100%; }
+  }
+</style>
+<meta name="description" content="从 10 个技术方向和 6 个应用行业探索移动机器人研究，按方向、年份和文献类型检索 110 篇论文。" />
+<link rel="canonical" href="https://qianshanyuewu.github.io/Montunar.github.io/posts/mobile-robotics-exploration/" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>移动机器人研究方向与产业应用全景图谱</h1>
+      <p>10 大技术方向 · 6 大应用行业 · 110 篇核验文献（标杆工作可定位、企业可直达官网、论文含原文 / PDF / 代码 / Scholar 入口）</p>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="directions">技术方向全景（10）</button>
+      <button class="tab-btn" data-tab="industries">应用行业反查（6）</button>
+      <button class="tab-btn" data-tab="database">110 篇文献总库</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="metrics" id="metricsBar"></section>
+
+  <!-- VIEW 1: 10 Technical Directions -->
+  <section class="view active" id="view-directions">
+    <div class="dir-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">技术方向目录</div>
+        <div id="sideNav"></div>
+        <div class="side-actions">
+          <button class="btn-ghost" id="btnExpandAll">展开全部方向论文</button>
+          <button class="btn-ghost" id="btnCollapseAll">收起全部方向论文</button>
+        </div>
+      </aside>
+      <div class="dir-list" id="dirList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: 6 Industries -->
+  <section class="view" id="view-industries">
+    <div class="ind-grid" id="indGrid"></div>
+  </section>
+
+  <!-- VIEW 3: 110 Papers Database -->
+  <section class="view" id="view-database">
+    <div class="filter-bar">
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索论文简称、细分方向、研究目的、企业、应用场景、作者或会议..." />
+      <select class="filter-select" id="filterDir"><option value="">全部技术方向</option></select>
+      <select class="filter-select" id="filterType">
+        <option value="">全部文献类型</option>
+        <option value="经典奠基">经典奠基</option>
+        <option value="代表研究">代表研究</option>
+        <option value="权威综述">权威综述</option>
+      </select>
+      <select class="filter-select" id="filterYear">
+        <option value="">全部年份</option>
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="older">2022 及以前</option>
+      </select>
+      <label class="check-label">
+        <input type="checkbox" id="filterLandmark" /> 仅看标杆工作
+      </label>
+      <button class="btn-ghost" style="width:auto;" id="btnResetFilters">重置</button>
+    </div>
+    <div class="db-card">
+      <div class="db-status">
+        <span id="dbCount">共 110 篇文献</span>
+        <span>提示：点击任意行展开研究目的、核心方法与「原文 / PDF / GitHub / Google Scholar」直达入口</span>
+      </div>
+      <div class="db-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:46px;">#</th>
+              <th style="width:150px;">工作简称 / 出处</th>
+              <th style="width:155px;">所属与细分方向</th>
+              <th>研究目的（解决什么问题）</th>
+              <th style="width:170px;">机构 / 关联企业</th>
+              <th style="width:170px;">实际应用场景</th>
+              <th style="width:94px;">直达链接</th>
+            </tr>
+          </thead>
+          <tbody id="dbBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DATA = {"directions": [{"id": "D1", "code": "01", "name": "自主导航、SLAM 与路径规划", "en": "Autonomous Navigation, SLAM & Motion Planning", "summary": "解决移动机器人在未知或动态环境中的定位建图、局部避障与跨本体通用导航问题，是各类轮式、足式移动平台的底层基础能力。", "core_problem": "在传感器受限、光照变化、长距离漂移与行人动态干扰下，实现实时、低 drift 的状态估计与安全轨迹规划。", "landmarks": ["ORB-SLAM3", "FAST-LIO2", "Nav2", "ViNT / NoMaD"], "companies": [{"name": "仙工智能 (SEER)", "region": "中国", "product": "SRC 系列控制器与 AMB 潜伏顶升底盘", "links": [{"label": "仙工智能 (SEER)", "url": "https://www.seer-group.com/"}]}, {"name": "极智嘉 (Geek+) / 海康机器人", "region": "中国", "product": "AMR 仓储拣选与潜伏搬运集群", "links": [{"label": "极智嘉 (Geek+)", "url": "https://www.geekplus.com/"}, {"label": "海康机器人", "url": "https://www.hikrobotics.com/"}]}, {"name": "擎朗智能 / 普渡机器人", "region": "中国", "product": "餐饮、酒店与商用清洁配送机器人", "links": [{"label": "擎朗智能", "url": "https://www.keenon.com/"}, {"label": "普渡机器人", "url": "https://www.pudurobotics.com/"}]}, {"name": "Amazon Robotics", "region": "美国", "product": "Proteus 自主移动仓储机器人", "links": [{"label": "Amazon Robotics", "url": "https://www.aboutamazon.com/news/operations/amazon-robotics"}]}, {"name": "Waymo / 宇树 / 波士顿动力", "region": "中美", "product": "多传感器融合定位与复杂地形自主导航", "links": [{"label": "Waymo", "url": "https://waymo.com/"}, {"label": "宇树", "url": "https://www.unitree.com/"}, {"label": "波士顿动力", "url": "https://bostondynamics.com/"}]}], "applications": ["仓储物流 AMR 集群调度", "商业楼宇与医院无人配送", "工业厂区跨车间物料转运", "户外与半结构化园区巡检"], "industries": ["I1", "I2", "I4", "I6"]}, {"id": "D2", "code": "02", "name": "视觉-语言导航（VLN）与空间智能", "en": "Vision-and-Language Navigation & Spatial Intelligence", "summary": "将多模态大模型（VLM）与 3D 场景图结合，使机器人能理解自然语言指令并在开放环境中完成语义建图、目标检索与长程导航。", "core_problem": "弥合高层自然语言指令与三维物理空间坐标之间的鸿沟，实现无需预建高精度地图的开放词汇导航与动态记忆更新。", "landmarks": ["SayCan", "VLMaps", "ConceptGraphs", "Mobility VLA"], "companies": [{"name": "Google DeepMind", "region": "美国", "product": "Mobility VLA 与长上下文 VLM 导航栈", "links": [{"label": "Google DeepMind", "url": "https://deepmind.google/discover/blog/?category=robotics"}]}, {"name": "Meta FAIR", "region": "美国", "product": "HomeRobot 与 Habitat 开放词汇导航基准", "links": [{"label": "Meta FAIR", "url": "https://ai.meta.com/research/"}]}, {"name": "Hello Robot", "region": "美国", "product": "Stretch 移动服务机器人（OK-Robot / DynaMem 真机平台）", "links": [{"label": "Hello Robot", "url": "https://hello-robot.com/"}]}, {"name": "银河通用 / 智元机器人", "region": "中国", "product": "零售与商超场景语义导购、巡检与取物", "links": [{"label": "银河通用", "url": "https://www.galbot.com/"}, {"label": "智元机器人", "url": "https://www.agibot.com/"}]}], "applications": ["家庭与办公环境自然语言寻物", "大型商超与园区开放词汇导引", "动态变化室内的长程语义记忆与重定位"], "industries": ["I3", "I4"]}, {"id": "D3", "code": "03", "name": "轮式移动操作与全身协调控制", "en": "Wheeled Mobile Manipulation & Whole-Body Control", "summary": "研究“移动底盘 + 机械臂”耦合系统的全身运动规划、停靠选站、边走边抓与长程多步操作，是复合机器人落地的核心技术线。", "core_problem": "协调非完整约束底盘与高自由度机械臂的动力学耦合，处理视野遮挡、基座定位误差与连续任务中的全身避障。", "landmarks": ["Mobile Robotic Chemist", "NEO / MotM", "Mobile ALOHA", "TidyBot++"], "companies": [{"name": "KUKA / 优傲 (UR) + MiR", "region": "德/丹麦", "product": "KMR iiwa 与工业复合移动操作单元", "links": [{"label": "KUKA", "url": "https://www.kuka.com/"}, {"label": "优傲 (UR) + MiR", "url": "https://www.mobile-industrial-robots.com/"}]}, {"name": "优艾智合 / 仙工智能 / 越疆", "region": "中国", "product": "半导体晶圆搬运与产线上下料复合机器人", "links": [{"label": "优艾智合", "url": "https://www.youibot.com/"}, {"label": "仙工智能", "url": "https://www.seer-group.com/"}, {"label": "越疆", "url": "https://www.dobot-robots.com/"}]}, {"name": "Toyota Research Institute (TRI)", "region": "美/日", "product": "家庭移动操作与全身协调控制系统", "links": [{"label": "Toyota Research Institute (TRI)", "url": "https://www.tri.global/"}]}, {"name": "Everyday Robots / Hello Robot", "region": "美国", "product": "办公与家庭环境轮式移动操作原型", "links": [{"label": "Everyday Robots", "url": "https://deepmind.google/"}, {"label": "Hello Robot", "url": "https://hello-robot.com/"}]}], "applications": ["化学与生物自动化实验室样本流转", "半导体与 3C 产线机床上下料", "家庭桌面整理、开关柜门与物品归位", "仓储货架移动拣选"], "industries": ["I1", "I2", "I3", "I5"]}, {"id": "D4", "code": "04", "name": "视觉-语言-动作（VLA）具身基础模型", "en": "Vision-Language-Action Foundation Models", "summary": "以预训练视觉语言模型（VLM）为底座，引入动作词元化或流匹配解码器，实现跨任务、跨本体的端到端通用控制策略。", "core_problem": "在保证推理实时性与高频连续控制精度的前提下，将互联网规模的语义与视觉知识有效迁移至物理世界动作空间。", "landmarks": ["RT-2", "OpenVLA", "π₀ / π₀.₅", "GR00T N1 / Gemini Robotics"], "companies": [{"name": "Physical Intelligence (π)", "region": "美国", "product": "π₀ / π₀.₅ 通用具身基础模型", "links": [{"label": "Physical Intelligence (π)", "url": "https://www.physicalintelligence.company/"}]}, {"name": "Google DeepMind", "region": "美国", "product": "RT-2 与 Gemini Robotics 具身模型族", "links": [{"label": "Google DeepMind", "url": "https://deepmind.google/discover/blog/?category=robotics"}]}, {"name": "NVIDIA", "region": "美国", "product": "Project GR00T N1 开源人形基础模型", "links": [{"label": "NVIDIA", "url": "https://www.nvidia.com/en-us/industries/robotics/"}]}, {"name": "Figure AI / Skild AI", "region": "美国", "product": "Helix 端到端双臂 VLA 与通用机器人大脑", "links": [{"label": "Figure AI", "url": "https://www.figure.ai/"}, {"label": "Skild AI", "url": "https://www.skild.ai/"}]}, {"name": "星海图 / 千寻智能 / 自变量", "region": "中国", "product": "端到端具身 VLA 大模型与商业化部署", "links": [{"label": "星海图", "url": "https://www.galaxea-ai.com/"}, {"label": "千寻智能", "url": "https://www.spirit-ai.com/"}, {"label": "自变量", "url": "https://x2robot.com/"}]}], "applications": ["开放家庭环境的多任务通用家务操作", "物流分拣与柔性产线的跨品类抓取", "自然语言驱动的多技能长程任务执行"], "industries": ["I1", "I2", "I3"]}, {"id": "D5", "code": "05", "name": "模仿学习、扩散策略与跨本体数据集", "en": "Imitation Learning, Diffusion Policy & Cross-Embodiment Datasets", "summary": "围绕多模态动作分布建模（如扩散策略、动作分块）以及低成本遥操作与百万级跨本体数据集构建，夯实机器人学习的数据与算法底座。", "core_problem": "解决人类示范中的多模态动作歧义、长程误差累积以及高质量真机操作数据采集成本高昂的问题。", "landmarks": ["Diffusion Policy", "ACT / ALOHA", "UMI", "Open X-Embodiment / AgiBot World"], "companies": [{"name": "Toyota Research Institute (TRI)", "region": "美国", "product": "Diffusion Policy 与大规模行为克隆管线", "links": [{"label": "Toyota Research Institute (TRI)", "url": "https://www.tri.global/"}]}, {"name": "智元机器人 (AgiBot)", "region": "中国", "product": "AgiBot World 百万级真机数据集与数采工厂", "links": [{"label": "智元机器人 (AgiBot)", "url": "https://www.agibot.com/"}]}, {"name": "斯坦福 / 伯克利 / 谷歌联合体", "region": "美国", "product": "OXE 与 DROID 开源跨本体数据集", "links": [{"label": "斯坦福", "url": "https://robotics.stanford.edu/"}, {"label": "伯克利", "url": "https://bair.berkeley.edu/"}, {"label": "谷歌联合体", "url": "https://robotics-transformer-x.github.io/"}]}, {"name": "Covariant / 梅卡曼德", "region": "美/中", "product": "基于大规模抓取与操作数据的工业 AI 模型", "links": [{"label": "Covariant", "url": "https://covariant.ai/"}, {"label": "梅卡曼德", "url": "https://www.mech-mind.com/"}]}], "applications": ["双臂精细装配、叠衣与柔性物体操作", "便携式手持数采设备（UMI）的跨场景技能迁移", "企业级真机数采中心与策略预训练底座"], "industries": ["I2", "I3", "I5"]}, {"id": "D6", "code": "06", "name": "3D 场景表征（3DGS/NeRF）与 Real-to-Sim 重建", "en": "3D Scene Representation & Real-to-Sim Reconstruction", "summary": "利用 3D 高斯泼溅（3DGS）与特征场重建高保真可微三维场景，将语义理解、物理动力学与渲染统一，支撑高逼真度 Real-to-Sim 迁移。", "core_problem": "克服传统网格重建耗时长、视觉真实感不足以及 2D 视觉特征难以直接对齐 3D 空间几何与物理交互的限制。", "landmarks": ["3DGS", "F3RM", "ManiGaussian", "SplatSim / RoboGSim"], "companies": [{"name": "NVIDIA", "region": "美国", "product": "Omniverse 神经重建与 3DGS 仿真渲染管线", "links": [{"label": "NVIDIA", "url": "https://www.nvidia.com/en-us/industries/robotics/"}]}, {"name": "光轮智能 (Lightwheel)", "region": "中国", "product": "高保真 Real-to-Sim 合成数据与 3D 资产平台", "links": [{"label": "光轮智能 (Lightwheel)", "url": "https://lightwheel.ai/"}]}, {"name": "群核科技 (SpatialVerse)", "region": "中国", "product": "大规模室内三维空间数据与具身训练场景", "links": [{"label": "群核科技 (SpatialVerse)", "url": "https://www.manycoretech.com/"}]}, {"name": "Wayve / Waabi", "region": "英/加", "product": "神经渲染闭环仿真评估系统", "links": [{"label": "Wayve", "url": "https://wayve.ai/"}, {"label": "Waabi", "url": "https://waabi.ai/"}]}], "applications": ["真实工厂与家庭场景的快速数字孪生重建", "零真机样本的视觉策略 Sim-to-Real 迁移", "开放词汇 3D 语义抓取与场景级编辑"], "industries": ["I2", "I3", "I4"]}, {"id": "D7", "code": "07", "name": "生成式 3D 仿真、物理引擎与合成数据", "en": "Generative 3D Simulation, Physics Engines & Synthetic Data", "summary": "结合 GPU 并行物理引擎与多模态大模型自动生成多样化三维环境、关节物体资产及任务课程，以低成本规模化产出机器人训练数据。", "core_problem": "解决手工搭建仿真场景与任务资产耗时费力、物理仿真吞吐量不足以及仿真环境多样性受限的问题。", "landmarks": ["MuJoCo", "Isaac Lab", "ManiSkill3", "RoboCasa / Holodeck"], "companies": [{"name": "NVIDIA", "region": "美国", "product": "Isaac Sim / Isaac Lab 与 Omniverse 物理仿真生态", "links": [{"label": "NVIDIA", "url": "https://www.nvidia.com/en-us/industries/robotics/"}]}, {"name": "Google DeepMind", "region": "美国", "product": "MuJoCo、MJX 与 MuJoCo Playground", "links": [{"label": "Google DeepMind", "url": "https://deepmind.google/discover/blog/?category=robotics"}]}, {"name": "Meta FAIR", "region": "美国", "product": "Habitat 3.0 人机协同室内仿真平台", "links": [{"label": "Meta FAIR", "url": "https://ai.meta.com/research/"}]}, {"name": "银河通用 / 群核科技 / Genesis 团队", "region": "中/美", "product": "大规模合成数据引擎与多物理场仿真平台", "links": [{"label": "银河通用", "url": "https://www.galbot.com/"}, {"label": "群核科技", "url": "https://www.manycoretech.com/"}, {"label": "Genesis 团队", "url": "https://genesis-embodied-ai.github.io/"}]}], "applications": ["大规模强化学习与模仿学习并行训练", "自动生成数千种家庭/仓储布局用于策略泛化评测", "关节物体（柜门、抽屉、家电）的自动物理建模"], "industries": ["I1", "I2", "I3", "I5"]}, {"id": "D8", "code": "08", "name": "具身世界模型与视频-动作预测", "en": "Embodied World Models & Video-Action Prediction", "summary": "通过预测动作条件下的未来视频帧或潜空间表征，构建可交互的物理世界模拟器，用于在线规划、策略评估与神经轨迹合成。", "core_problem": "学习符合真实物理规律（接触、遮挡、因果动力学）的长时序视觉演化模型，并高效映射为可执行的机器人动作。", "landmarks": ["DreamerV3", "UniSim", "NVIDIA Cosmos", "V-JEPA 2 / DreamGen"], "companies": [{"name": "NVIDIA", "region": "美国", "product": "Cosmos 物理 AI 世界基础模型平台", "links": [{"label": "NVIDIA", "url": "https://www.nvidia.com/en-us/industries/robotics/"}]}, {"name": "Google DeepMind", "region": "美国", "product": "UniSim、Dreamer 系列与 Genie 交互世界模型", "links": [{"label": "Google DeepMind", "url": "https://deepmind.google/discover/blog/?category=robotics"}]}, {"name": "Meta FAIR", "region": "美国", "product": "V-JEPA 2 自监督视频世界模型", "links": [{"label": "Meta FAIR", "url": "https://ai.meta.com/research/"}]}, {"name": "字节跳动 Seed / 1X Technologies", "region": "中/挪威", "product": "GR-2 视频-动作大模型与 1X World Model", "links": [{"label": "字节跳动 Seed", "url": "https://seed.bytedance.com/"}, {"label": "1X Technologies", "url": "https://www.1x.tech/"}]}], "applications": ["无需真实物理引擎的策略离线评测与推演", "基于互联网海量视频预训练的跨场景动作生成", "高样本效率的真机在线强化学习与规划"], "industries": ["I2", "I3", "I4"]}, {"id": "D9", "code": "09", "name": "足式与人形机器人运动-操作协同", "en": "Legged & Humanoid Locomotion-Manipulation", "summary": "打通四足与双足人形机器人的高动态地形通行、全身遥操作跟踪以及运动与双臂操作的统一控制，拓展非结构化环境的作业半径。", "core_problem": "在欠驱动、强非线性与频繁地面接触切换的条件下，实现高动态平衡控制、上下肢全身协同及 Sim-to-Real 动力学对齐。", "landmarks": ["ANYmal Perceptive", "Deep WBC", "H2O / OmniH2O", "ASAP / TWIST"], "companies": [{"name": "宇树科技 (Unitree)", "region": "中国", "product": "G1 / H1 人形与 Go2 / B2 四足平台（学术界主流载体）", "links": [{"label": "宇树科技 (Unitree)", "url": "https://www.unitree.com/"}]}, {"name": "Boston Dynamics / ANYbotics", "region": "美/瑞士", "product": "Spot、Atlas 与 ANYmal 工业巡检四足", "links": [{"label": "Boston Dynamics", "url": "https://bostondynamics.com/"}, {"label": "ANYbotics", "url": "https://www.anybotics.com/"}]}, {"name": "Tesla / Figure AI / Agility Robotics", "region": "美国", "product": "Optimus、Figure 02 与 Digit 工厂物流人形", "links": [{"label": "Tesla", "url": "https://www.tesla.com/AI"}, {"label": "Figure AI", "url": "https://www.figure.ai/"}, {"label": "Agility Robotics", "url": "https://agilityrobotics.com/"}]}, {"name": "优必选 / 智元 / 众擎 / 傅利叶", "region": "中国", "product": "Walker S 汽车产线实训与全尺寸通用人形", "links": [{"label": "优必选", "url": "https://www.ubtrobot.com/"}, {"label": "智元", "url": "https://www.agibot.com/"}, {"label": "众擎", "url": "https://www.engineai.com.cn/"}, {"label": "傅利叶", "url": "https://www.fftai.com/"}]}], "applications": ["电力、石化与矿山等复杂地形四足自主巡检", "汽车总装与物流料箱搬运场景人形作业", "应急救援与野外非结构化环境特种作业"], "industries": ["I1", "I2", "I6"]}, {"id": "D10", "code": "10", "name": "多指灵巧手、视触觉感知与安全迁移", "en": "Dexterous Manipulation, Visuotactile Sensing & Sim-to-Real Safety", "summary": "聚焦五指灵巧手高维手内操作、高分辨率视触觉传感器及物理安全护栏（如 CBF），解决接触密集型任务与人机共融安全验证。", "core_problem": "克服高维手指接触建模困难、纯视觉在抓取遮挡下的力感知缺失，以及学习型策略在真机部署中的形式化安全保证。", "landmarks": ["GelSight / DIGIT", "OpenAI In-Hand", "TacSL", "Control Barrier Functions"], "companies": [{"name": "Shadow Robot / Tesollo / 因时机器人", "region": "英/韩/中", "product": "多自由度灵巧手与仿生末端执行器硬件", "links": [{"label": "Shadow Robot", "url": "https://www.shadowrobot.com/"}, {"label": "Tesollo", "url": "https://www.tesollo.com/"}, {"label": "因时机器人", "url": "https://www.inspire-robots.com/"}]}, {"name": "GelSight Inc. / 他山科技 / 帕西尼", "region": "美/中", "product": "光学视触觉与多维触觉阵列传感器", "links": [{"label": "GelSight Inc.", "url": "https://www.gelsight.com/"}, {"label": "他山科技", "url": "https://www.tashan.tech/"}, {"label": "帕西尼", "url": "https://www.paxini.com/"}]}, {"name": "NVIDIA", "region": "美国", "product": "TacSL 视触觉仿真库与物理安全测试链", "links": [{"label": "NVIDIA", "url": "https://www.nvidia.com/en-us/industries/robotics/"}]}, {"name": "灵巧智能 / 傲意科技", "region": "中国", "product": "高自由度灵巧手与工业精细装配方案", "links": [{"label": "灵巧智能", "url": "https://www.linkerbot.cn/"}, {"label": "傲意科技", "url": "https://www.oymotion.com/"}]}], "applications": ["精密电子插接、线束整理与工具使用", "易碎品与柔性物体的力控柔顺抓取", "人机协作产线与公共空间的安全控制护栏"], "industries": ["I2", "I3", "I5"]}], "industries": [{"id": "I1", "name": "仓储物流与场内搬运", "en": "Warehousing & Intralogistics", "scale": "商业化最成熟，已形成数十万台级 AMR 部署规模，正从“货到人”向“移动拣选与拆码垛”演进。", "companies": ["Amazon Robotics", "极智嘉 (Geek+)", "海康机器人", "仙工智能 (SEER)", "Agility Robotics (Digit)", "Boston Dynamics (Stretch)"], "scenarios": ["货架潜伏顶升与跨楼层转运", "料箱拆码垛与多 SKU 混合拣选", "装卸货车厢内的自主搬运"], "tech_dirs": ["D1", "D3", "D4", "D7", "D9"], "company_links": [{"label": "Amazon Robotics", "url": "https://www.aboutamazon.com/news/operations/amazon-robotics"}, {"label": "极智嘉 (Geek+)", "url": "https://www.geekplus.com/"}, {"label": "海康机器人", "url": "https://www.hikrobotics.com/"}, {"label": "仙工智能 (SEER)", "url": "https://www.seer-group.com/"}, {"label": "Agility Robotics (Digit)", "url": "https://agilityrobotics.com/"}, {"label": "Boston Dynamics (Stretch)", "url": "https://bostondynamics.com/"}]}, {"id": "I2", "name": "工业制造与柔性产线", "en": "Industrial Manufacturing & Flexible Assembly", "scale": "高客单价刚需场景，重点覆盖半导体、3C、汽车总装的复合机器人上下料与柔性装配。", "companies": ["KUKA", "优艾智合", "仙工智能", "优必选 (Walker S)", "Figure AI", "Tesla Optimus", "梅卡曼德"], "scenarios": ["半导体晶圆盒（FOUP）洁净室自动转运与上下料", "CNC 机床集群无人值守换料", "汽车产线线束插接、分拣与质检"], "tech_dirs": ["D1", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10"], "company_links": [{"label": "KUKA", "url": "https://www.kuka.com/"}, {"label": "优艾智合", "url": "https://www.youibot.com/"}, {"label": "仙工智能", "url": "https://www.seer-group.com/"}, {"label": "优必选 (Walker S)", "url": "https://www.ubtrobot.com/"}, {"label": "Figure AI", "url": "https://www.figure.ai/"}, {"label": "Tesla Optimus", "url": "https://www.tesla.com/AI"}, {"label": "梅卡曼德", "url": "https://www.mech-mind.com/"}]}, {"id": "I3", "name": "家庭服务与日常整理", "en": "Home Service & Domestic Tidying", "scale": "长期最大增量市场，目前处于早期原型验证与通用基础模型（VLA/世界模型）攻关阶段。", "companies": ["Physical Intelligence", "1X Technologies", "Hello Robot", "Toyota Research Institute", "星海图", "自变量机器人"], "scenarios": ["开放式家居环境的物品归位与桌面整理", "叠衣、开关柜门与厨房辅助操作", "自然语言驱动的跨房间寻物与递送"], "tech_dirs": ["D2", "D3", "D4", "D5", "D6", "D7", "D8", "D10"], "company_links": [{"label": "Physical Intelligence", "url": "https://www.physicalintelligence.company/"}, {"label": "1X Technologies", "url": "https://www.1x.tech/"}, {"label": "Hello Robot", "url": "https://hello-robot.com/"}, {"label": "Toyota Research Institute", "url": "https://www.tri.global/"}, {"label": "星海图", "url": "https://www.galaxea-ai.com/"}, {"label": "自变量机器人", "url": "https://x2robot.com/"}]}, {"id": "I4", "name": "商业配送、零售与清洁", "en": "Commercial Delivery, Retail & Cleaning", "scale": "高度普及的轻量化移动机器人赛道，核心竞争转向动态人流社交导航与无人零售补货。", "companies": ["擎朗智能", "普渡机器人", "高仙机器人", "Starship Technologies", "银河通用", "九号机器人"], "scenarios": ["酒店、餐厅与写字楼电梯联动自主配送", "大型商超与机场的无人洗地清扫", "无人药店与便利店的货架视觉取货"], "tech_dirs": ["D1", "D2", "D6", "D8"], "company_links": [{"label": "擎朗智能", "url": "https://www.keenon.com/"}, {"label": "普渡机器人", "url": "https://www.pudurobotics.com/"}, {"label": "高仙机器人", "url": "https://www.gaussianrobotics.com/"}, {"label": "Starship Technologies", "url": "https://www.starship.xyz/"}, {"label": "银河通用", "url": "https://www.galbot.com/"}, {"label": "九号机器人", "url": "https://www.segwayrobotics.com/"}]}, {"id": "I5", "name": "实验室自动化与医疗康养", "en": "Lab Automation & Healthcare", "scale": "高附加值垂直领域，对定位精度、洁净度与操作可重复性要求严格，复合机器人优势显著。", "companies": ["KUKA (Mobile Chemist 原型)", "镁伽科技", "晶泰科技", "钛米机器人", "Franka Robotics"], "scenarios": ["化学合成与材料发现实验室 24 小时样本流转", "医院静配中心药品配送与手术室耗材管理", "失能人群的辅助递物与起居协助"], "tech_dirs": ["D3", "D5", "D7", "D10"], "company_links": [{"label": "KUKA (Mobile Chemist 原型)", "url": "https://www.kuka.com/"}, {"label": "镁伽科技", "url": "https://www.megarobo.com/"}, {"label": "晶泰科技", "url": "https://www.xtalpi.com/"}, {"label": "钛米机器人", "url": "https://www.tmirob.com/"}, {"label": "Franka Robotics", "url": "https://franka.de/"}]}, {"id": "I6", "name": "特种巡检、户外与应急救援", "en": "Inspection, Outdoor & Hazardous Environments", "scale": "四足与履带移动平台的核心商业化阵地，替代人工进入高危、复杂地形区域作业。", "companies": ["Boston Dynamics (Spot)", "ANYbotics (ANYmal)", "宇树科技 (B2)", "云深处科技", "Ghost Robotics"], "scenarios": ["变电站、油气平台与地下管廊的自主巡检读表", "复杂山地、废墟与核化环境的搜救探测", "矿山与大型建筑工地的三维测绘与安全巡查"], "tech_dirs": ["D1", "D9"], "company_links": [{"label": "Boston Dynamics (Spot)", "url": "https://bostondynamics.com/"}, {"label": "ANYbotics (ANYmal)", "url": "https://www.anybotics.com/"}, {"label": "宇树科技 (B2)", "url": "https://www.unitree.com/"}, {"label": "云深处科技", "url": "https://www.deeprobotics.cn/"}, {"label": "Ghost Robotics", "url": "https://www.ghostrobotics.io/"}]}], "papers": [{"id": 1, "dir": "D1", "short": "ORB-SLAM3", "title": "ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM", "authors": "Campos, C., Elvira, R., Rodríguez, J. J. G., Montiel, J. M. M., & Tardós, J. D.", "venue": "IEEE T-RO", "year": 2021, "type": "经典奠基", "org": "萨拉戈萨大学 (Univ. of Zaragoza)", "sub_dir": "视觉/视觉惯性 SLAM 与多地图管理", "purpose": "解决移动机器人在单目、双目、RGB-D 及 IMU 融合条件下长期运行时的定位漂移与跟踪丢失重定位问题。", "method": "提出紧耦合最大后验（MAP）IMU 初始化与 Atlas 多地图系统，支持回环闭合与跨会话地图合并。", "companies": "大疆、商用扫地机与低成本 AMR 视觉定位方案", "app": "室内外视觉自主定位与低成本机器人建图", "url": "https://arxiv.org/abs/2007.11898", "ref_id": "arXiv:2007.11898", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2007.11898"}, {"id": 2, "dir": "D1", "short": "FAST-LIO2", "title": "FAST-LIO2: Fast Direct LiDAR-Inertial Odometry", "authors": "Xu, W., Cai, Y., He, D., Lin, J., & Zhang, F.", "venue": "IEEE T-RO", "year": 2022, "type": "经典奠基", "org": "香港大学 MARS Lab", "sub_dir": "激光惯性里程计（LIO）", "purpose": "消除传统激光 SLAM 中繁琐的特征提取步骤，在算力受限的车载平台上实现高频、鲁棒的三维定位与建图。", "method": "设计增量式 k-d 树（ikd-Tree）支持动态点云增删与再平衡，直接将原始点云配准至全局地图。", "companies": "宇树科技、云深处、仙工智能及工业巡检机器人企业", "app": "四足/轮式机器人在厂区、矿井与户外场景的高频激光定位", "url": "https://arxiv.org/abs/2107.06829", "ref_id": "arXiv:2107.06829", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2107.06829"}, {"id": 3, "dir": "D1", "short": "Nav2 (Marathon 2)", "title": "The Marathon 2: A Navigation System", "authors": "Macenski, S., Martín, F., White, R., & Clavero, J. G.", "venue": "IEEE/RSJ IROS", "year": 2020, "type": "经典奠基", "org": "Open Navigation / Samsung Research", "sub_dir": "开源移动机器人导航框架（ROS 2）", "purpose": "构建面向生产环境、具备高可靠性与模块化扩展能力的下一代 ROS 2 移动机器人标准导航系统。", "method": "基于行为树（Behavior Tree）编排规划、控制与异常恢复流程，结合生命周期节点实现动态环境长时稳定运行。", "companies": "全球绝大多数商用 AMR、服务机器人与科研底盘厂商", "app": "园区、医院、仓储与商用服务机器人的标准自主导航栈", "url": "https://arxiv.org/abs/2003.00368", "ref_id": "arXiv:2003.00368", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2003.00368"}, {"id": 4, "dir": "D1", "short": "EGO-Planner", "title": "EGO-Planner: An ESDF-Free Gradient-Based Local Planner for Quadrotors", "authors": "Zhou, X., Wang, Z., Ye, H., Xu, C., & Gao, F.", "venue": "IEEE RA-L", "year": 2021, "type": "代表研究", "org": "浙江大学 FAST Lab", "sub_dir": "无 ESDF 高速局部轨迹规划", "purpose": "去除传统局部规划中计算开销极大的欧氏符号距离场（ESDF），大幅提升移动平台在密集障碍物中的实时避障速度。", "method": "将碰撞轨迹与无碰撞引导路径对比生成排斥方向，直接构造平滑梯度优化 B 样条轨迹。", "companies": "无人机与高速自主移动平台研发团队", "app": "未知丛林、室内窄通道等密集障碍环境的实时局部避障", "url": "https://arxiv.org/abs/2008.08835", "ref_id": "arXiv:2008.08835", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2008.08835"}, {"id": 5, "dir": "D1", "short": "GNM", "title": "GNM: A General Navigation Model to Drive Any Robot", "authors": "Shah, D., Sridhar, A., Bhorkar, A., Hirose, N., & Levine, S.", "venue": "IEEE ICRA", "year": 2023, "type": "代表研究", "org": "UC Berkeley (BAIR)", "sub_dir": "跨本体通用视觉导航策略", "purpose": "验证通过聚合多机型异构导航数据训练单一通用视觉导航模型，能否实现向全新移动机器人的零样本迁移。", "method": "汇总 6 种不同移动平台 60 余小时数据，引入机器人动力学归一化表征以统一动作空间。", "companies": "Physical Intelligence、通用移动底盘研发机构", "app": "不同尺寸与动力学特性的轮式/足式机器人即插即用视觉导航", "url": "https://arxiv.org/abs/2210.03370", "ref_id": "arXiv:2210.03370", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2210.03370"}, {"id": 6, "dir": "D1", "short": "ViNT", "title": "ViNT: A Foundation Model for Visual Navigation", "authors": "Shah, D., Sridhar, A., Dashora, N., et al.", "venue": "CoRL", "year": 2023, "type": "代表研究", "org": "UC Berkeley (BAIR)", "sub_dir": "视觉导航基础模型", "purpose": "构建可扩展的 Transformer 视觉导航基础模型，使其既能零样本跨平台部署，又能快速适配 GPS 或语言等下游模态。", "method": "在数百小时多机器人数据集上训练基于目标图像的 Transformer 架构，并结合拓扑图实现公里级长程导航。", "companies": "户外配送机器人与具身导航初创企业", "app": "跨校园、街道与室内办公区的纯视觉长程自主导航", "url": "https://arxiv.org/abs/2306.14846", "ref_id": "arXiv:2306.14846", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2306.14846"}, {"id": 7, "dir": "D1", "short": "NoMaD", "title": "NoMaD: Goal Masked Diffusion Policies for Navigation and Exploration", "authors": "Sridhar, A., Shah, D., Glossop, C., & Levine, S.", "venue": "IEEE ICRA", "year": 2024, "type": "代表研究", "org": "UC Berkeley (BAIR)", "sub_dir": "扩散策略统一探索与目标导航", "purpose": "解决以往视觉导航模型难以在“未知空间自主探索”与“明确视觉目标定向导航”之间统一建模的问题。", "method": "在 Transformer 视觉导航架构上引入目标掩码（Goal Masking）扩散策略，按需切换探索与定向模式。", "companies": "商用巡检与未知环境探索机器人团队", "app": "无先验地图场景下的未知区域探索与视觉目标导航", "url": "https://arxiv.org/abs/2310.07896", "ref_id": "arXiv:2310.07896", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2310.07896"}, {"id": 8, "dir": "D1", "short": "iPlanner", "title": "iPlanner: Imperative Path Planning", "authors": "Yang, F., Wang, C., Cadena, C., & Hutter, M.", "venue": "RSS", "year": 2023, "type": "代表研究", "org": "ETH Zurich (RSL)", "sub_dir": "端到端双层优化局部路径规划", "purpose": "规避显式局部建图误差对规划的传递影响，直接从机载深度图像实时生成兼顾地形可通行性与平滑度的三维路径。", "method": "采用指令式双层优化（Imperative Learning）端到端训练神经网络，直接输出无碰撞连续轨迹。", "companies": "ANYbotics、足式巡检机器人企业", "app": "四足与轮式机器人在楼梯、碎石坡等复杂非结构化地形中的自主通行", "url": "https://arxiv.org/abs/2302.11434", "ref_id": "arXiv:2302.11434", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2302.11434"}, {"id": 9, "dir": "D1", "short": "SplaTAM", "title": "SplaTAM: Splat, Track & Map 3D Gaussians for Dense RGB-D SLAM", "authors": "Keetha, N., Karhade, J., Jatavallabhula, K. M., et al.", "venue": "CVPR", "year": 2024, "type": "代表研究", "org": "CMU / MIT / Meta", "sub_dir": "3DGS 稠密 RGB-D SLAM", "purpose": "解决传统隐式神经 SLAM（NeRF-SLAM）渲染慢、难以显式编辑地图的问题，实现高保真稠密在线建图与相机位姿追踪。", "method": "采用各向同性 3D 高斯作为唯一地图表征，通过轮廓掩码引导在线密度扩增与可微渲染位姿优化。", "companies": "空间计算与高精室内建图企业", "app": "室内移动机器人的实时稠密三维重建与高真实感场景建图", "url": "https://arxiv.org/abs/2312.02126", "ref_id": "arXiv:2312.02126", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2312.02126"}, {"id": 10, "dir": "D1", "short": "Safety of Embodied Nav", "title": "Safety of Embodied Navigation: A Survey", "authors": "Wang, Z., Hu, J., & Mu, R.", "venue": "arXiv Survey", "year": 2025, "type": "权威综述", "org": "学术界联合综述团队", "sub_dir": "具身导航安全与对抗防御", "purpose": "系统梳理大模型驱动的具身导航在感知欺骗、指令注入及物理碰撞风险上的脆弱性与防御机制。", "method": "构建涵盖数据安全、规划安全与物理执行护栏的系统分类框架，并总结现有安全评估基准。", "companies": "公共空间配送机器人与智能驾驶安全团队", "app": "人流密集商业与公共环境中的移动机器人安全合规部署", "url": "https://arxiv.org/abs/2508.05855", "ref_id": "arXiv:2508.05855", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2508.05855"}, {"id": 11, "dir": "D2", "short": "SayCan", "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances", "authors": "Ahn, M., Brohan, A., Brown, N., et al.", "venue": "CoRL", "year": 2022, "type": "经典奠基", "org": "Google Research / Everyday Robots", "sub_dir": "大语言模型与机器人可供性对齐", "purpose": "解决大语言模型虽然具备常识推理能力、但缺乏对当前物理环境可行性认知而输出不可执行计划的问题。", "method": "将 LLM 的语义概率与底层技能价值函数（Affordance）相乘，筛选既符合指令意图又在当前物理状态可执行的动作。", "companies": "Google DeepMind、Everyday Robots", "app": "办公与厨房场景中自然语言驱动的多步移动取物与清理", "url": "https://arxiv.org/abs/2204.01691", "ref_id": "arXiv:2204.01691", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2204.01691"}, {"id": 12, "dir": "D2", "short": "VLMaps", "title": "Visual Language Maps for Robot Navigation", "authors": "Huang, C., Mees, O., Zeng, A., & Burgard, W.", "venue": "IEEE ICRA", "year": 2023, "type": "代表研究", "org": "弗莱堡大学 / Google", "sub_dir": "开放词汇三维语义导航地图", "purpose": "使移动机器人能够在无需预定义物体类别的情况下，根据包含空间关系的自然语言指令（如“沙发和电视之间”）导航。", "method": "将预训练视觉语言特征直接融合至三维几何体素重建地图中，支持零样本开放词汇空间检索。", "companies": "室内服务机器人与空间语义建图厂商", "app": "家庭与商业空间的自然语言零样本目标定位与路径引导", "url": "https://arxiv.org/abs/2210.05714", "ref_id": "arXiv:2210.05714", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2210.05714"}, {"id": 13, "dir": "D2", "short": "HomeRobot", "title": "HomeRobot: Open-Vocabulary Mobile Manipulation", "authors": "Yenamandra, S., Ramachandran, A., Yadav, K., et al.", "venue": "CoRL", "year": 2023, "type": "代表研究", "org": "Meta FAIR / Georgia Tech / NYU", "sub_dir": "开放词汇移动操作基准（OVMM）", "purpose": "建立统一的仿真与真机开放词汇移动操作评测体系，推动移动导航与抓取在未知家庭环境中的端到端协同评测。", "method": "发布涵盖数千个家庭场景的 OVMM 基准及低成本 Hello Robot Stretch 真机开源软件栈，对比启发式与 RL 基线。", "companies": "Meta FAIR、Hello Robot", "app": "未知家庭环境下的跨房间开放词汇寻物、抓取与放置", "url": "https://arxiv.org/abs/2306.11565", "ref_id": "arXiv:2306.11565", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2306.11565"}, {"id": 14, "dir": "D2", "short": "ConceptGraphs", "title": "ConceptGraphs: Open-Vocabulary 3D Scene Graphs for Perception and Planning", "authors": "Gu, Q., Kuwajerwala, A., Morin, S., et al.", "venue": "IEEE ICRA", "year": 2024, "type": "代表研究", "org": "多伦多大学 / Mila / MIT", "sub_dir": "开放词汇 3D 场景图", "purpose": "解决逐点稠密特征地图内存占用大、难以表达物体间层次与拓扑关系的问题，为长程任务规划提供紧凑 3D 表征。", "method": "融合 2D 基础模型（SAM、CLIP）与多视角 RGB-D 观测，构建以物体为节点、空间语义关系为边的 3D 场景图。", "companies": "具身智能空间理解与服务机器人研发团队", "app": "大尺度室内空间的抽象语言查询、导航与任务级规划", "url": "https://arxiv.org/abs/2309.16650", "ref_id": "arXiv:2309.16650", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2309.16650"}, {"id": 15, "dir": "D2", "short": "SpatialVLM", "title": "SpatialVLM: Endowing Vision-Language Models with Spatial Reasoning Capabilities", "authors": "Chen, B., Xu, Z., Kirmani, S., et al.", "venue": "CVPR", "year": 2024, "type": "代表研究", "org": "Google DeepMind", "sub_dir": "多模态大模型三维空间定量推理", "purpose": "弥补通用 VLM 在绝对距离、物体尺寸和三维相对位置定量估计上的短板，提升具身规划的空间几何精度。", "method": "构建自动化的互联网图像 3D 空间问答数据生成管线（含 20 亿条空间 QA），微调 VLM 获得度量级空间推理能力。", "companies": "Google DeepMind、多模态具身大模型团队", "app": "机器人空间距离判断、避障决策与思维链式操作规划", "url": "https://arxiv.org/abs/2401.12168", "ref_id": "arXiv:2401.12168", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2401.12168"}, {"id": 16, "dir": "D2", "short": "OK-Robot", "title": "OK-Robot: What Really Matters in Integrating Open-Knowledge Models for Robotics", "authors": "Liu, P., Orru, Y., Paxton, C., Shafiullah, N. M. M., & Pinto, L.", "venue": "RSS", "year": 2024, "type": "代表研究", "org": "NYU / Meta FAIR", "sub_dir": "零样本开放知识移动操作集成", "purpose": "系统检验在不进行任何额外机器人训练的前提下，组合现有开源视觉语言模型能否在真实陌生家庭环境中完成取放任务。", "method": "集成 OWL-ViT、CLIP 语义体素记忆与 AnyGrasp，在 10 个真实家庭中完成 171 次零样本移动取放并量化各模块误差。", "companies": "Hello Robot、家庭移动机器人初创团队", "app": "未经预训练的真实家居环境零样本移动取物与归位", "url": "https://arxiv.org/abs/2401.12202", "ref_id": "arXiv:2401.12202", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2401.12202"}, {"id": 17, "dir": "D2", "short": "NaVid", "title": "NaVid: Video-based VLM Plans the Next Step for Vision-and-Language Navigation", "authors": "Zhang, J., Wang, K., Xu, R., et al.", "venue": "RSS", "year": 2024, "type": "代表研究", "org": "北京大学 / 北京通用人工智能研究院", "sub_dir": "纯单目视频流端到端 VLN", "purpose": "摆脱传统 VLN 对先验地图、深度相机和精确里程计的依赖，仅依靠在线单目 RGB 视频流与语言指令完成导航。", "method": "设计面向在线导航的视频大模型，通过时空 Token 压缩编码历史观测与当前视野，直接输出连续导航动作。", "companies": "银河通用、国内具身导航研发机构", "app": "仅配备普通单目摄像头的低成本移动机器人自然语言导航", "url": "https://arxiv.org/abs/2402.15852", "ref_id": "arXiv:2402.15852", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2402.15852"}, {"id": 18, "dir": "D2", "short": "Mobility VLA", "title": "Mobility VLA: Multimodal Instruction Navigation with Long-Context VLMs and Topological Graphs", "authors": "Chiang, H.-T. L., Xu, Z., Fu, Z., et al.", "venue": "CoRL", "year": 2024, "type": "代表研究", "org": "Google DeepMind", "sub_dir": "长上下文 VLM 融合拓扑图导航", "purpose": "解决大面积办公或商业建筑中多模态复杂指令（图文混合）的长程语义导航与目的地检索问题。", "method": "利用 Gemini 长上下文 VLM 直接理解完整环境巡游视频以定位目标帧，再结合底层拓扑图执行稳健导航。", "companies": "Google DeepMind", "app": "大型办公楼宇、园区与商业综合体的多模态指令引导导航", "url": "https://arxiv.org/abs/2407.07775", "ref_id": "arXiv:2407.07775", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2407.07775"}, {"id": 19, "dir": "D2", "short": "DynaMem", "title": "DynaMem: Online Dynamic Spatio-Temporal Memory for Open World Mobile Manipulation", "authors": "Liu, P., Guo, Z., Warke, M., et al.", "venue": "arXiv / ICRA", "year": 2024, "type": "代表研究", "org": "NYU / Meta", "sub_dir": "动态时空语义记忆", "purpose": "解决静态语义地图在物体被人类频繁移动后失效的问题，实现动态变化环境下的持续目标检索与移动操作。", "method": "构建支持在线插入与删除的动态三维体素语义记忆库，结合多模态大模型在物体位移后自主推理并重搜。", "companies": "Hello Robot、动态室内服务机器人团队", "app": "人类高频活动的家庭、办公室持续物品追踪与取放", "url": "https://arxiv.org/abs/2411.04999", "ref_id": "arXiv:2411.04999", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2411.04999"}, {"id": 20, "dir": "D2", "short": "VLN Survey (TMLR)", "title": "Vision-and-Language Navigation Today and Tomorrow: A Survey in the Era of Foundation Models", "authors": "Zhang, Y., Ma, Z., Li, J., et al.", "venue": "TMLR", "year": 2024, "type": "权威综述", "org": "密歇根大学 / UNC / 阿德莱德大学等", "sub_dir": "大模型时代视觉-语言导航综述", "purpose": "全面梳理 VLN 从离散图导航向连续物理环境导航演进的脉络，分析基础模型引入后的范式变化与开放挑战。", "method": "按数据集、评测指标、表征方式与大模型集成路径进行系统归类，指出长程记忆与真机部署的核心缺口。", "companies": "具身导航与多模态交互学术及工业团队", "app": "视觉-语言导航方向选题与系统架构设计的综合参考", "url": "https://arxiv.org/abs/2407.07035", "ref_id": "arXiv:2407.07035", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2407.07035"}, {"id": 21, "dir": "D3", "short": "Mobile Robotic Chemist", "title": "A mobile robotic chemist", "authors": "Burger, B., Maffettone, P. M., Gusev, V. V., et al.", "venue": "Nature", "year": 2020, "type": "经典奠基", "org": "利物浦大学 (Univ. of Liverpool)", "sub_dir": "移动操作实验室自动化", "purpose": "展示移动操作机器人如何在不改造人类现有化学实验室仪器的前提下，自主完成跨工位长时实验与材料发现。", "method": "以 KUKA 移动双轮底盘 + 7 轴臂结合激光定位与触觉校准，配合贝叶斯优化在 8 天内自主完成 688 次催化实验。", "companies": "KUKA、镁伽科技、晶泰科技", "app": "化学合成与新材料发现自动化实验室 24 小时样本流转", "url": "https://doi.org/10.1038/s41586-020-2442-2", "ref_id": "Nature 2020", "landmark": true, "pdf_url": ""}, {"id": 22, "dir": "D3", "short": "NEO (Holistic MM)", "title": "A Holistic Approach to Reactive Mobile Manipulation", "authors": "Haviland, J., Sünderhauf, N., & Corke, P.", "venue": "IEEE RA-L", "year": 2022, "type": "经典奠基", "org": "昆士兰科技大学 (QUT)", "sub_dir": "全身反应式二次规划（QP）控制", "purpose": "打破“先停稳底盘再动机械臂”的串行解耦模式，实现底盘与机械臂在统一运动学框架下的实时流畅全身协同。", "method": "构造实时松弛二次规划（QP）速度控制器，联合优化末端跟踪误差、可操作度最大化、关节限位与速度阻尼避障。", "companies": "工业复合移动操作机器人控制系统团队", "app": "工厂与仓储场景中需要连续流畅运动的移动抓取与避障", "url": "https://arxiv.org/abs/2109.04749", "ref_id": "arXiv:2109.04749", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2109.04749"}, {"id": 23, "dir": "D3", "short": "MotM", "title": "Manipulation on the Move: A Framework for Real-Time Reactive Mobile Manipulation", "authors": "Burgess-Limerick, B., Lehnert, C., Leitner, J., & Corke, P.", "venue": "ICRA / IEEE RA-L", "year": 2024, "type": "代表研究", "org": "昆士兰科技大学 (QUT)", "sub_dir": "边走边抓与动态目标实时抓取", "purpose": "缩短移动抓取的停顿节拍，使差速底盘移动操作臂能够在行进过程中连续抓取静止或移动物体。", "method": "在 NEO 全身 QP 控制基础上融合腕部相机实时视觉检测、近距盲区卡尔曼状态预测与夹爪提前闭合机制。", "companies": "高速仓储拣选与动态物流分拣研发团队", "app": "高速仓储通道行进间抓取与传送带动态目标拾取", "url": "https://arxiv.org/abs/2309.09393", "ref_id": "arXiv:2309.09393", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2309.09393"}, {"id": 24, "dir": "D3", "short": "AnyGrasp", "title": "AnyGrasp: Robust and Efficient Grasp Perception in Spatial and Temporal Domains", "authors": "Fang, H.-S., Wang, C., Fang, H., et al.", "venue": "IEEE T-RO", "year": 2023, "type": "代表研究", "org": "上海交通大学 (卢策吾团队)", "sub_dir": "通用 6-DoF 抓取位姿感知", "purpose": "为各类机械臂与移动操作平台提供跨未知物体、高成功率且具备时序一致性的通用 6 自由度抓取检测模块。", "method": "融合大规模密集标注几何数据与质心感知特征，结合时空关联追踪实现动态场景中的连续稳健抓取预测。", "companies": "非夕科技、穹彻智能、梅卡曼德及众多具身操作团队", "app": "无序散料抓取、零售货架拣选与开放世界移动操作底座", "url": "https://arxiv.org/abs/2212.08333", "ref_id": "arXiv:2212.08333", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2212.08333"}, {"id": 25, "dir": "D3", "short": "TidyBot", "title": "TidyBot: Personalized Robot Assistance with Large Language Models", "authors": "Wu, J., Antonova, R., Kan, A., et al.", "venue": "IEEE/RSJ IROS", "year": 2023, "type": "代表研究", "org": "普林斯顿大学 / 斯坦福 / Google", "sub_dir": "个性化家庭移动整理", "purpose": "使家庭移动机器人能从极少数用户示范中归纳个性化收纳偏好，并泛化至未见过的新物品分类归位。", "method": "利用大语言模型的少样本归纳总结能力提炼用户规则，与开放词汇视觉感知及移动抓取底层技能结合。", "companies": "家庭服务机器人与个性化具身助手团队", "app": "根据家庭成员个人习惯自动分类收纳衣物、杂物与日用品", "url": "https://arxiv.org/abs/2305.05658", "ref_id": "arXiv:2305.05658", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2305.05658"}, {"id": 26, "dir": "D3", "short": "SayPlan", "title": "SayPlan: Grounding Large Language Models using 3D Scene Graphs for Scalable Robot Task Planning", "authors": "Rana, K., Haviland, J., Garg, S., et al.", "venue": "CoRL (Oral)", "year": 2023, "type": "代表研究", "org": "昆士兰科技大学 (QUT)", "sub_dir": "大尺度多层建筑任务规划", "purpose": "解决大语言模型上下文无法直接塞入整栋大楼几何信息的问题，实现跨楼层、多房间的长程移动操作任务规划。", "method": "在分层 3D 场景图上让 LLM 执行折叠/展开式语义检索定位子图，并结合经典路径规划器与迭代重规划反馈。", "companies": "商用楼宇与大型园区复合服务机器人团队", "app": "多层办公楼、医院与大型住宅的跨房间长程取送任务规划", "url": "https://arxiv.org/abs/2307.06135", "ref_id": "arXiv:2307.06135", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2307.06135"}, {"id": 27, "dir": "D3", "short": "GAMMA", "title": "GAMMA: Graspability-Aware Mobile Manipulation Policy Learning based on Online Grasping Pose Fusion", "authors": "Zhang, J., Gireesh, N., Wang, J., et al.", "venue": "IEEE ICRA", "year": 2024, "type": "代表研究", "org": "北京大学 (王鹤团队)", "sub_dir": "可抓取性感知的移动操作强化学习", "purpose": "克服移动过程中单帧视角遮挡和噪声导致的抓取失败，提升轮式移动操作臂在接近目标时的全身策略成功率。", "method": "提出在线多帧抓取位姿融合模块以持续更新全局抓取候选，并以此引导全身移动操作强化学习策略。", "companies": "银河通用 (Galbot)", "app": "零售货架、桌面杂乱场景下的自主接近与稳健抓取", "url": "https://arxiv.org/abs/2309.15459", "ref_id": "arXiv:2309.15459", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2309.15459"}, {"id": 28, "dir": "D3", "short": "Mobile ALOHA", "title": "Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation", "authors": "Fu, Z., Zhao, T. Z., & Finn, C.", "venue": "arXiv / CoRL", "year": 2024, "type": "代表研究", "org": "斯坦福大学 (IRIS Lab)", "sub_dir": "低成本全身双臂移动遥操作与模仿学习", "purpose": "大幅降低全身双臂移动操作硬件与数采门槛，验证少量移动示范联合静态双臂数据协同训练的有效性。", "method": "构建约 3.2 万美元的低成本轮式双臂全身遥操作平台，利用静态 ALOHA 数据协同训练显著提升炒菜、推椅等任务成功率。", "companies": "松灵机器人 (AgileX)、星海图、国内外具身数采硬件厂商", "app": "低成本双臂移动数采平台与家庭复杂家务操作演示", "url": "https://arxiv.org/abs/2401.02117", "ref_id": "arXiv:2401.02117", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2401.02117"}, {"id": 29, "dir": "D3", "short": "MoMa-LLM", "title": "Language-Grounded Dynamic Scene Graphs for Interactive Object Search with Mobile Manipulation", "authors": "Honerkamp, D., Büchner, M., Despinoy, F., Welschehold, T., & Valada, A.", "venue": "IEEE RA-L", "year": 2024, "type": "代表研究", "org": "弗莱堡大学 (Univ. of Freiburg)", "sub_dir": "交互式寻物与动态场景图规划", "purpose": "解决目标物体藏在关闭的抽屉或柜门内部时，纯导航机器人无法找到目标的问题，实现探索与物理交互结合。", "method": "将在线更新的开放词汇动态场景图与 LLM 结合，在物体级动作空间中交替规划房间探索与开关柜门交互。", "companies": "家庭服务与智能仓储探索机器人团队", "app": "陌生室内环境中需打开柜门/抽屉才能完成的交互式寻物任务", "url": "https://arxiv.org/abs/2403.08605", "ref_id": "arXiv:2403.08605", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2403.08605"}, {"id": 30, "dir": "D3", "short": "ReKep", "title": "ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation", "authors": "Huang, W., Wang, C., Li, Y., Zhang, R., & Fei-Fei, L.", "venue": "CoRL", "year": 2024, "type": "代表研究", "org": "斯坦福大学 (SVL)", "sub_dir": "关系关键点约束的分层优化操作", "purpose": "提供一种无需针对特定任务重新训练、可表达多阶段几何与接触关系的通用操作表征，支持实时闭环控制。", "method": "利用视觉大模型自动从自然语言生成 3D 关键点 Python 代价函数，通过分层优化器实时求解末端与全身轨迹。", "companies": "World Labs、具身通用操作研发团队", "app": "倒茶、叠衣、插花等需要多阶段精确几何对齐的通用操作", "url": "https://arxiv.org/abs/2409.01652", "ref_id": "arXiv:2409.01652", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2409.01652"}, {"id": 31, "dir": "D3", "short": "TidyBot++", "title": "TidyBot++: An Open-Source Holonomic Mobile Manipulator for Robot Learning", "authors": "Wu, J., Chong, W., Holmberg, R., et al.", "venue": "CoRL", "year": 2024, "type": "代表研究", "org": "斯坦福大学 (IPRL)", "sub_dir": "开源全向移动操作硬件与手机遥操", "purpose": "消除差速底盘非完整约束在狭窄室内选站中的局限，为学术界提供低成本、易复现的全向轮移动操作标准平台。", "method": "设计开源舵轮全向底盘并支持手机姿态直觉遥操作，可直接搭载 Kinova/Franka 等商用臂开展模仿学习研究。", "companies": "科研级移动操作平台与开源硬件生态", "app": "狭窄家庭厨房与办公隔间内的全向灵活移动操作数据采集与验证", "url": "https://arxiv.org/abs/2412.10447", "ref_id": "arXiv:2412.10447", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2412.10447"}, {"id": 32, "dir": "D3", "short": "WBMPC / MJPC", "title": "Whole-Body Model-Predictive Control / MuJoCo MPC for Dynamic Mobile Manipulation", "authors": "Zhang, J. Z., Howell, T. A., Yi, Z., et al.", "venue": "IEEE ICRA", "year": 2025, "type": "代表研究", "org": "CMU / Google DeepMind", "sub_dir": "全身模型预测控制（MPC）", "purpose": "在多接触、动力学约束显著的移动操作任务中，实现高频率在线滚动时域全身轨迹优化。", "method": "依托并行动力学求解与采样/梯度混合优化，实时协调底盘、机械臂与环境接触力的全身控制指令。", "companies": "Google DeepMind、工业高动态复合机器人团队", "app": "重物推拉、开门与动态扰动补偿等接触密集型全身移动操作", "url": "https://arxiv.org/abs/2503.04613", "ref_id": "arXiv:2503.04613", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2503.04613"}, {"id": 33, "dir": "D4", "short": "RT-2", "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control", "authors": "Brohan, A., Brown, N., Carbajal, J., et al.", "venue": "CoRL", "year": 2023, "type": "经典奠基", "org": "Google DeepMind", "sub_dir": "VLA 范式奠基工作", "purpose": "验证将机器人动作直接离散化为文本词元并与互联网图文数据联合微调，能否让策略涌现语义推理与未见物体泛化能力。", "method": "在 PaLI-X / PaLM-E 等大型 VLM 上将 7-DoF 末端动作映射为词表 Token，实现端到端视觉-语言-动作联合训练。", "companies": "Google DeepMind", "app": "基于语义常识推理的开放词汇桌面与移动抓取分类", "url": "https://arxiv.org/abs/2307.15818", "ref_id": "arXiv:2307.15818", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2307.15818"}, {"id": 34, "dir": "D4", "short": "Octo", "title": "Octo: An Open-Source Generalist Robot Policy", "authors": "Octo Model Team, Ghosh, D., Walke, H., et al.", "venue": "RSS", "year": 2024, "type": "代表研究", "org": "UC Berkeley / Stanford / CMU", "sub_dir": "开源跨本体通用策略底座", "purpose": "向社区提供首个大规模跨本体预训练、支持灵活增减传感器和动作空间的开源通用机器人策略权重。", "method": "在 Open X-Embodiment 80 万条轨迹上训练块状注意力 Transformer 加轻量扩散动作头，支持少量样本快速微调。", "companies": "学术界与中小型具身智能创业公司", "app": "多构型机械臂与移动操作平台的低样本下游任务快速微调", "url": "https://arxiv.org/abs/2405.12213", "ref_id": "arXiv:2405.12213", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2405.12213"}, {"id": 35, "dir": "D4", "short": "OpenVLA", "title": "OpenVLA: An Open-Source Vision-Language-Action Model", "authors": "Kim, M. J., Pertsch, K., Karamcheti, S., et al.", "venue": "CoRL", "year": 2024, "type": "代表研究", "org": "Stanford / UC Berkeley / TRI", "sub_dir": "开源 7B 参数 VLA 模型与微调生态", "purpose": "打破闭源大厂对大型 VLA 模型的垄断，提供可在消费级 GPU 上利用 LoRA 高效微调的 7B 开源 VLA 基准。", "method": "融合 DINOv2 与 SigLIP 双视觉编码器及 Llama-2 7B 语言底座，在 97 万条跨本体真机轨迹上训练。", "companies": "全球高校实验室与具身算法企业标准基线", "app": "开放词汇多任务机械臂操作及低算力场景下的 LoRA 定制部署", "url": "https://arxiv.org/abs/2406.09246", "ref_id": "arXiv:2406.09246", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2406.09246"}, {"id": 36, "dir": "D4", "short": "RDT-1B", "title": "RDT-1B: A Diffusion Foundation Model for Bimanual Manipulation", "authors": "Liu, S., Wu, L., Li, B., et al.", "venue": "ICLR", "year": 2025, "type": "代表研究", "org": "清华大学 (朱军团队) / 生数科技", "sub_dir": "10 亿级双臂扩散基础模型", "purpose": "针对双臂协同操作维度高、动作多模态性强的特点，构建首个十亿参数级统一物理动作空间的双臂扩散基础模型。", "method": "设计物理可解释的统一动作空间对齐不同单双臂本体，在超百万条多机器人轨迹上预训练 DiT 扩散架构。", "companies": "清华系具身企业、双臂轮式/人形机器人厂商", "app": "双臂精密协同、柔性物体操作与少量样本新技能快速泛化", "url": "https://arxiv.org/abs/2410.07864", "ref_id": "arXiv:2410.07864", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2410.07864"}, {"id": 37, "dir": "D4", "short": "π₀ (Pi-Zero)", "title": "π₀: A Vision-Language-Action Flow Model for General Robot Control", "authors": "Black, K., Brown, N., Driess, D., et al.", "venue": "arXiv / RSS", "year": 2024, "type": "代表研究", "org": "Physical Intelligence (π)", "sub_dir": "流匹配（Flow Matching）高频连续 VLA", "purpose": "克服离散动作词元化导致的控制频率低与动作抖动问题，使 VLA 模型能够胜任高达 50Hz 的精细连续灵巧操作。", "method": "在预训练 VLM 底座上外挂独立动作专家模块，利用条件流匹配（Flow Matching）生成高频连续动作块。", "companies": "Physical Intelligence (π)", "app": "叠衣、收拾餐桌、纸箱折叠与多机型通用长程操作", "url": "https://arxiv.org/abs/2410.24164", "ref_id": "arXiv:2410.24164", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2410.24164"}, {"id": 38, "dir": "D4", "short": "FAST", "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models", "authors": "Pertsch, K., Stachowicz, K., Ichter, B., et al.", "venue": "RSS", "year": 2025, "type": "代表研究", "org": "Physical Intelligence / UC Berkeley / Stanford", "sub_dir": "高频连续动作高效词元化", "purpose": "解决传统逐维均匀分箱在高频控制下产生严重时间冗余、导致自回归 VLA 难以拟合灵巧轨迹的问题。", "method": "结合离散余弦变换（DCT）与字节对编码（BPE）压缩连续动作块，在大幅降低训练开销的同时匹配扩散 VLA 精度。", "companies": "Physical Intelligence (π)、自回归 VLA 研发机构", "app": "高频率双臂与灵巧操作任务的自回归 VLA 高效训练与部署", "url": "https://arxiv.org/abs/2501.09747", "ref_id": "arXiv:2501.09747", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2501.09747"}, {"id": 39, "dir": "D4", "short": "GR00T N1", "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots", "authors": "NVIDIA, Fan, L., Zhu, Y., et al.", "venue": "arXiv / NVIDIA Release", "year": 2025, "type": "代表研究", "org": "NVIDIA GEAR Lab", "sub_dir": "双系统（快慢思考）开源人形 VLA", "purpose": "面向通用人形与双臂移动机器人，构建融合高层语义推理与底层高频动作生成的开源基础模型与合成数据闭环。", "method": "采用 System 2（VLM 语义规划）+ System 1（扩散动作变换器）双系统架构，联合真机、人类视频与仿真合成数据训练。", "companies": "NVIDIA、1X、Agility、傅利叶、宇树等生态伙伴", "app": "人形与双臂机器人在工厂搬运、物料分拣与家务中的通用控制", "url": "https://arxiv.org/abs/2503.14734", "ref_id": "arXiv:2503.14734", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2503.14734"}, {"id": 40, "dir": "D4", "short": "Gemini Robotics", "title": "Gemini Robotics: Bringing AI into the Physical World", "authors": "Gemini Robotics Team, Google DeepMind", "venue": "arXiv / Technical Report", "year": 2025, "type": "代表研究", "org": "Google DeepMind", "sub_dir": "多模态具身推理与动作统一模型族", "purpose": "将 Gemini 2.0 的多模态长程推理、三维空间理解与直接物理动作控制深度整合，提升灵巧度与新场景快速适应能力。", "method": "推出负责空间与时序具身推理的 Gemini Robotics-ER 及端到端动作执行模型，支持零样本/少样本跨本体迁移。", "companies": "Google DeepMind、Apptronik (Apollo 人形合作)", "app": "复杂灵巧操作、动态目标跟踪与开放指令长程具身任务", "url": "https://arxiv.org/abs/2503.20020", "ref_id": "arXiv:2503.20020", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2503.20020"}, {"id": 41, "dir": "D4", "short": "π₀.₅", "title": "π₀.₅: A Vision-Language-Action Model with Open-World Generalization", "authors": "Physical Intelligence, Black, K., et al.", "venue": "arXiv", "year": 2025, "type": "代表研究", "org": "Physical Intelligence (π)", "sub_dir": "开放家庭环境跨场景泛化 VLA", "purpose": "验证通用 VLA 模型能否在完全未见过的真实陌生家庭中，完成长达十余分钟的多步骤清理与整理任务。", "method": "在异构多机器人数据、高层子任务预测与网络图文数据上开展协同训练，显式结合高层语义规划与底层动作流匹配。", "companies": "Physical Intelligence (π)", "app": "陌生家庭厨房与卧室的跨房间长程自主清理与整理", "url": "https://arxiv.org/abs/2504.16054", "ref_id": "arXiv:2504.16054", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2504.16054"}, {"id": 42, "dir": "D4", "short": "Foundation Models Survey", "title": "Foundation Models in Robotics: Applications, Challenges, and the Future", "authors": "Firoozi, R., Tucker, J., Tian, S., et al.", "venue": "IJRR", "year": 2024, "type": "权威综述", "org": "斯坦福 / 普林斯顿 / UT Austin 等", "sub_dir": "机器人基础模型全景综述", "purpose": "系统评估大语言模型、视觉模型与多模态模型在机器人感知、规划与控制中的应用边界及工程约束。", "method": "从数据稀缺性、不确定性量化、实时推理延迟与形式化安全保证四个维度分析机器人基础模型的关键科学问题。", "companies": "学术界与工业界机器人 AI 架构设计团队", "app": "具身基础模型技术路线规划与安全风险评估参考", "url": "https://arxiv.org/abs/2312.07843", "ref_id": "arXiv:2312.07843", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2312.07843"}, {"id": 43, "dir": "D4", "short": "VLA Survey (TNNLS)", "title": "A Survey on Vision-Language-Action Models for Embodied AI", "authors": "Ma, Y., Song, Z., Zhuang, Y., Hao, J., & Wong, D.-Y.", "venue": "IEEE TNNLS", "year": 2024, "type": "权威综述", "org": "香港中文大学 / 华为诺亚方舟实验室", "sub_dir": "VLA 架构与层级分类综述", "purpose": "厘清视觉-语言-动作模型从模块化拼装到端到端统一架构的演进脉络，建立清晰的组件级分类体系。", "method": "系统拆解视觉编码、语言融合、底层控制策略与高层任务规划器四类核心组件，并横向比较主流基准测试表现。", "companies": "华为诺亚方舟等工业界大模型具身团队", "app": "VLA 模型选型与多模态控制架构设计参考", "url": "https://arxiv.org/abs/2405.14093", "ref_id": "arXiv:2405.14093", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2405.14093"}, {"id": 44, "dir": "D4", "short": "VLA Tokenization Survey", "title": "A Survey on Vision-Language-Action Models: An Action Tokenization Perspective", "authors": "Zhong, Y., Bai, F., Cai, S., et al.", "venue": "arXiv Survey", "year": 2025, "type": "权威综述", "org": "学术界联合综述团队", "sub_dir": "VLA 动作词元化专题综述", "purpose": "聚焦 VLA 模型最核心的动作表示设计，比较离散分箱、频域压缩、潜动作与连续流匹配等不同路线的优劣。", "method": "从离散动作、连续扩散/流、代码/轨迹与可供性四类动作编码视角建立系统对比，剖析精度与推理效率权衡。", "companies": "具身大模型算法研发团队", "app": "自回归与扩散混合 VLA 动作头选型与优化参考", "url": "https://arxiv.org/abs/2507.01925", "ref_id": "arXiv:2507.01925", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2507.01925"}, {"id": 45, "dir": "D5", "short": "Diffusion Policy", "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion", "authors": "Chi, C., Feng, S., Du, Y., et al.", "venue": "RSS / IJRR", "year": 2023, "type": "经典奠基", "org": "哥伦比亚大学 / TRI / MIT", "sub_dir": "动作扩散视觉运动策略", "purpose": "解决传统行为克隆（均方误差回归）在面对人类多模态示范（如从左侧或右侧绕障）时输出无效平均动作的问题。", "method": "将机器人视觉运动策略建模为条件去噪扩散过程，结合滚动时域动作序列预测实现高维平滑控制。", "companies": "Toyota Research Institute (TRI) 及全球具身学习企业", "app": "工业精细操作、家用桌面技能与双臂协同的主流模仿学习基线", "url": "https://arxiv.org/abs/2303.04137", "ref_id": "arXiv:2303.04137", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2303.04137"}, {"id": 46, "dir": "D5", "short": "ACT / ALOHA", "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware", "authors": "Zhao, T. Z., Kumar, V., Levine, S., & Finn, C.", "venue": "RSS", "year": 2023, "type": "经典奠基", "org": "斯坦福大学 / UC Berkeley", "sub_dir": "动作分块变换器与低成本双臂遥操", "purpose": "解决高频率精细双臂操作中的复合误差累积问题，并验证两万美元级低成本硬件完成系鞋带、装电池等任务的可行性。", "method": "提出基于 CVAE 的动作分块变换器（ACT）一次预测未来一段动作序列，并配合时序集成消除执行抖动。", "companies": "Trossen Robotics、松灵机器人、国内外双臂数采方案商", "app": "低成本双臂遥操作数采与高精细度双臂操作任务", "url": "https://arxiv.org/abs/2304.13705", "ref_id": "arXiv:2304.13705", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2304.13705"}, {"id": 47, "dir": "D5", "short": "BridgeData V2", "title": "BridgeData V2: A Dataset for Robot Learning at Scale", "authors": "Walke, H. R., Black, K., Lee, A., et al.", "venue": "CoRL", "year": 2023, "type": "代表研究", "org": "UC Berkeley / Stanford / Google", "sub_dir": "多环境大规模操作数据集", "purpose": "探索机器人操作数据的规模效应，验证跨环境、多任务多样性数据对开放词汇策略泛化的实际收益。", "method": "在 24 种不同场景下使用低成本 WidowX 机械臂采集超 6 万条带语言标注的真实操作轨迹并全面开源。", "companies": "通用策略预训练研究机构（Octo、OpenVLA 核心训练集）", "app": "多任务语言条件策略预训练与跨机构策略评测基线", "url": "https://arxiv.org/abs/2308.12952", "ref_id": "arXiv:2308.12952", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2308.12952"}, {"id": 48, "dir": "D5", "short": "Open X-Embodiment", "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models", "authors": "Open X-Embodiment Collaboration", "venue": "IEEE ICRA", "year": 2024, "type": "经典奠基", "org": "Google DeepMind 及全球 30+ 机构", "sub_dir": "跨本体大规模开源数据联盟", "purpose": "解决机器人领域数据碎片化、各实验室硬件异构难以共享的难题，验证跨本体正迁移（Positive Transfer）效应。", "method": "汇集 22 种机器人构型、60 个数据集、超 100 万条轨迹为统一格式，并训练 RT-1-X 与 RT-2-X 模型验证泛化增益。", "companies": "Google DeepMind 及全球具身基础模型研发机构", "app": "绝大多数现代 VLA 与通用策略模型的跨本体预训练基座数据", "url": "https://arxiv.org/abs/2310.08864", "ref_id": "arXiv:2310.08864", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2310.08864"}, {"id": 49, "dir": "D5", "short": "MimicGen", "title": "MimicGen: A Data Generation System for Scalable Robot Learning using Human Demonstrations", "authors": "Mandlekar, A., Nasiriany, S., Wen, B., et al.", "venue": "CoRL", "year": 2023, "type": "代表研究", "org": "NVIDIA Research", "sub_dir": "少样本示范的仿真数据倍增", "purpose": "减少昂贵的人工遥操作采集量，仅凭十余条人类示范在仿真中自动扩增出数万条覆盖多样化物体位姿的成功轨迹。", "method": "将人工示范按物体中心子任务分段，在新场景布局下对末端轨迹进行几何变换与插值重放，自动筛选成功样本。", "companies": "NVIDIA（已集成至 Isaac Lab 数据生成管线）", "app": "仿真环境下模仿学习数据的低成本自动化规模扩增", "url": "https://arxiv.org/abs/2310.17596", "ref_id": "arXiv:2310.17596", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2310.17596"}, {"id": 50, "dir": "D5", "short": "UMI", "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots", "authors": "Chi, C., Xu, Z., Pan, C., et al.", "venue": "RSS", "year": 2024, "type": "代表研究", "org": "斯坦福 / 哥伦比亚 / TRI", "sub_dir": "脱离真机的便携式手持数采接口", "purpose": "解除数据采集对昂贵笨重真机的绑定，让人手直接携带低成本手持夹爪在真实家庭、商铺等任意户外场景高效采数。", "method": "设计集成鱼眼相机与 IMU 的便携式手持夹爪，结合推理时延迟匹配与相对位姿表征，实现策略向多种真机零样本迁移。", "companies": "TRI、星海图、国内外具身数据采集公司", "app": "真实家庭与商业环境的低成本、高吞吐量跨场景真机技能数采", "url": "https://arxiv.org/abs/2402.10329", "ref_id": "arXiv:2402.10329", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2402.10329"}, {"id": 51, "dir": "D5", "short": "DP3", "title": "3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations", "authors": "Ze, Y., Zhang, G., Zhang, K., et al.", "venue": "RSS", "year": 2024, "type": "代表研究", "org": "清华大学 (许华哲团队) / 上交 / UCSD", "sub_dir": "3D 点云条件扩散策略", "purpose": "解决 2D 图像扩散策略对相机视角变化、背景杂乱敏感且需要较多示范样本的问题。", "method": "使用轻量级 MLP 编码稀疏 3D 点云并作为条件输入扩散策略，仅需约 10 条示范即可在视角与外观变化下稳健泛化。", "companies": "星海图、国内具身操作算法研发团队", "app": "相机视角易变动、光照复杂场景下的少样本 3D 视觉操作", "url": "https://arxiv.org/abs/2403.03954", "ref_id": "arXiv:2403.03954", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2403.03954"}, {"id": 52, "dir": "D5", "short": "DROID", "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset", "authors": "Khazatsky, A., Pertsch, K., Nair, S., et al.", "venue": "RSS", "year": 2024, "type": "代表研究", "org": "斯坦福 / 伯克利 / TRI 等 13 所机构", "sub_dir": "真实自然场景分布式操作数据集", "purpose": "克服实验室桌面背景单一导致的策略过拟合，构建高场景多样性、统一硬件规格的真实环境操作数据集。", "method": "在 564 个真实自然场景中统一使用移动推车版 Franka 机械臂采集 7.6 万条多视角双相机操作轨迹。", "companies": "Physical Intelligence、TRI、具身基础模型研发机构", "app": "提升操作策略在未见真实光照、桌面与背景下的鲁棒泛化能力", "url": "https://arxiv.org/abs/2403.12945", "ref_id": "arXiv:2403.12945", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2403.12945"}, {"id": 53, "dir": "D5", "short": "DPPO", "title": "Diffusion Policy Policy Optimization", "authors": "Ren, A. Z., Lidard, J., Ankile, L. L., et al.", "venue": "ICLR", "year": 2025, "type": "代表研究", "org": "普林斯顿大学 / MIT", "sub_dir": "扩散策略的强化学习微调", "purpose": "解决纯模仿学习受限于人工示范上限且难以在线纠错的问题，实现扩散策略的高效强化学习后训练提升。", "method": "将扩散去噪链建模为两层马尔可夫决策过程（MDP），利用近端策略优化（PPO）在保留多模态探索的同时微调策略。", "companies": "机器人学习与仿真后训练算法团队", "app": "精密插装、高成功率要求工业操作任务的“模仿预训练+RL精调”", "url": "https://arxiv.org/abs/2409.00588", "ref_id": "arXiv:2409.00588", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2409.00588"}, {"id": 54, "dir": "D5", "short": "AgiBot World", "title": "AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems", "authors": "AgiBot-World-Contributors, Shanghai AI Lab, et al.", "venue": "arXiv / Open Platform", "year": 2025, "type": "代表研究", "org": "智元机器人 / 上海人工智能实验室", "sub_dir": "工业级百万轨迹真机数据集与潜动作策略", "purpose": "应对真机数据质量参差不齐与灵巧双臂任务稀缺的问题，建立标准化、覆盖多商业场景的百万级高质量真机数据底座。", "method": "依托超百台双臂机器人采集覆盖 217 项任务的超 100 万条轨迹，并提出基于潜动作表征的 GO-1 通用策略。", "companies": "智元机器人 (AgiBot)", "app": "家居、商超、工业与餐饮五大真实场景的通用双臂策略训练", "url": "https://arxiv.org/abs/2503.06669", "ref_id": "arXiv:2503.06669", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2503.06669"}, {"id": 55, "dir": "D5", "short": "Embodied AI Survey", "title": "Aligning Cyber Space with Physical World: A Comprehensive Survey on Embodied AI", "authors": "Liu, Y., Chen, W., Bai, Y., et al.", "venue": "arXiv Survey", "year": 2024, "type": "权威综述", "org": "中山大学 / 北京大学等", "sub_dir": "具身智能四大支柱全景综述", "purpose": "系统梳理信息空间大模型向物理世界具身实体对齐的技术体系，涵盖硬件本体、仿真器与全栈算法。", "method": "围绕具身感知、具身交互、具身智能体与 Sim-to-Real 迁移四大核心支柱总结代表方法与主流评测集。", "companies": "高校与企业具身智能研究院", "app": "具身智能全栈知识体系梳理与跨方向调研参考", "url": "https://arxiv.org/abs/2407.06886", "ref_id": "arXiv:2407.06886", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2407.06886"}, {"id": 56, "dir": "D6", "short": "3DGS", "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering", "authors": "Kerbl, B., Kopanas, G., Leimkühler, T., & Drettakis, G.", "venue": "ACM TOG (SIGGRAPH)", "year": 2023, "type": "经典奠基", "org": "INRIA / 蔚蓝海岸大学", "sub_dir": "显式可微三维场景表征", "purpose": "克服隐式神经辐射场（NeRF）渲染帧率低、训练慢的限制，实现高分辨率实时新视角合成与显式三维场景表达。", "method": "采用各向异性 3D 高斯椭球作为显式场景基元，结合可微瓦片光栅化实现 1080p 级实时高质量渲染。", "companies": "NVIDIA、空间计算、数字孪生与具身仿真企业", "app": "机器人实时视觉建图、高保真数字孪生与 Real-to-Sim 渲染底座", "url": "https://arxiv.org/abs/2308.04079", "ref_id": "arXiv:2308.04079", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2308.04079"}, {"id": 57, "dir": "D6", "short": "F3RM", "title": "Distilled Feature Fields Enable Few-Shot Language-Guided Manipulation", "authors": "Shen, W., Yang, G., Yu, A., et al.", "venue": "CoRL (Best Paper)", "year": 2023, "type": "代表研究", "org": "MIT (CSAIL)", "sub_dir": "3D 蒸馏特征场少样本语言操作", "purpose": "将 2D 视觉基础模型的开放词汇语义能力迁移到 3D 空间几何中，实现仅靠极少数示范即可泛化至新外形物体。", "method": "将 CLIP 等 2D 密集语义特征蒸馏至神经辐射场（NeRF）的 3D 空间点中，在特征空间直接优化 6-DoF 抓取位姿。", "companies": "MIT 衍生具身智能团队、3D 视觉抓取研发机构", "app": "面向未知形状与材质物体的少样本开放词汇语义抓取与放置", "url": "https://arxiv.org/abs/2308.07931", "ref_id": "arXiv:2308.07931", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2308.07931"}, {"id": 58, "dir": "D6", "short": "LERF-TOGO", "title": "Language Embedded Radiance Fields for Zero-Shot Task-Oriented Grasping", "authors": "Rashid, A., Sharma, S., Kim, C. M., et al.", "venue": "CoRL", "year": 2023, "type": "代表研究", "org": "UC Berkeley (AUTOLAB)", "sub_dir": "部件级零样本任务导向抓取", "purpose": "解决通用抓取算法只关注“能抓起”而忽略“该抓哪个部件”（如抓杯柄而非杯口）的任务语义问题。", "method": "基于语言嵌入辐射场（LERF）提取三维物体与部件级语义分布，结合抓取采样器排序生成任务导向抓取位姿。", "companies": "厨房与家务服务机器人视觉抓取团队", "app": "工具、餐具与家电等需要特定功能部件抓取的零样本操作", "url": "https://arxiv.org/abs/2309.07970", "ref_id": "arXiv:2309.07970", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2309.07970"}, {"id": 59, "dir": "D6", "short": "PhysGaussian", "title": "PhysGaussian: Physics-Integrated 3D Gaussians for Generative Dynamics", "authors": "Xie, T., Zong, Z., Qiu, Y., et al.", "venue": "CVPR", "year": 2024, "type": "代表研究", "org": "UCLA / 浙江大学 / 犹他大学", "sub_dir": "3DGS 与连续介质物理动力学融合", "purpose": "赋予静态 3D 高斯重建场景真实的力学响应，解决传统渲染与物理仿真割裂、需繁琐网格转换的问题。", "method": "直接将 3D 高斯粒子作为物质点法（MPM）的力学计算载体，统一实现弹性体、流体与颗粒物的物理演化与渲染。", "companies": "物理仿真、游戏引擎与具身可微仿真研发团队", "app": "柔性物体、颗粒与可变形介质的视觉-物理一体化仿真", "url": "https://arxiv.org/abs/2311.12198", "ref_id": "arXiv:2311.12198", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2311.12198"}, {"id": 60, "dir": "D6", "short": "MonoGS (GS-SLAM)", "title": "Gaussian Splatting SLAM", "authors": "Matsuki, H., Murai, R., Kelly, P. H. J., & Davison, A. J.", "venue": "CVPR (Highlight)", "year": 2024, "type": "代表研究", "org": "帝国理工学院 (Imperial College London)", "sub_dir": "单目/RGB-D 实时 3DGS SLAM", "purpose": "探索仅用单目普通相机能否在实时帧率下同时完成精确相机轨迹估计与高保真 3D 高斯稠密建图。", "method": "推导出相机位姿对 3D 高斯的解析雅可比矩阵，并引入几何正则化抑制单目深度歧义导致的伪影。", "companies": "XR 空间计算与单目视觉移动机器人团队", "app": "仅配单目相机的移动机器人实时高保真三维场景建图", "url": "https://arxiv.org/abs/2312.06741", "ref_id": "arXiv:2312.06741", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2312.06741"}, {"id": 61, "dir": "D6", "short": "ManiGaussian", "title": "ManiGaussian: Dynamic Gaussian Splatting for Multi-task Robotic Manipulation", "authors": "Lu, G., Zhang, S., Wang, Z., et al.", "venue": "ECCV", "year": 2024, "type": "代表研究", "org": "清华大学 (唐彦嵩/鲁继文团队)", "sub_dir": "动态 3D 高斯世界模型与多任务操作", "purpose": "在多任务操作策略学习中显式建模三维场景随机器人动作发生的动态演化，提升策略的空间几何理解能力。", "method": "利用动态 3DGS 预测动作执行后的未来三维场景高斯变形，以此作为辅助监督信号训练多任务操作策略。", "companies": "国内具身操作与 3D 视觉学习研发团队", "app": "多任务语言条件三维空间操作与场景动态预测", "url": "https://arxiv.org/abs/2403.08321", "ref_id": "arXiv:2403.08321", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2403.08321"}, {"id": 62, "dir": "D6", "short": "GaussianGrasper", "title": "GaussianGrasper: 3D Language Gaussian Splatting for Open-Vocabulary Robotic Grasping", "authors": "Zheng, Y., Chen, X., Zheng, Y., et al.", "venue": "IEEE RA-L", "year": 2024, "type": "代表研究", "org": "清华大学 / 香港大学等", "sub_dir": "3D 语言高斯开放词汇抓取", "purpose": "解决 NeRF 特征场重建耗时数分钟、难以满足桌面或移动抓取在线响应需求的问题。", "method": "构建高效特征蒸馏模块将多视角语言与几何法线嵌入 3D 高斯，实现秒级场景重建与开放词汇 6-DoF 抓取。", "companies": "开放世界视觉抓取与分拣算法团队", "app": "快速变化的杂乱桌面与货架开放词汇语义抓取", "url": "https://arxiv.org/abs/2403.09637", "ref_id": "arXiv:2403.09637", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2403.09637"}, {"id": 63, "dir": "D6", "short": "GraspSplats", "title": "GraspSplats: Efficient Manipulation with 3D Feature Splatting", "authors": "Ji, M., Qiu, R.-Z., Zou, X., & Wang, X.", "venue": "CoRL", "year": 2024, "type": "代表研究", "org": "UC San Diego (王小龙团队)", "sub_dir": "实时 3D 特征泼溅动态操作", "purpose": "克服静态特征场无法追踪移动或被操作物体的局限，实现动态场景下部件级语义实时查询与连续操作。", "method": "利用 3D 特征泼溅（Feature Splatting）实现快速重建与部件级分割，并在物体发生位移时实时局部更新高斯集群。", "companies": "具身 3D 感知与灵巧操作研究机构", "app": "包含动态移动物体与多部件交互的实时开放词汇操作", "url": "https://arxiv.org/abs/2409.02084", "ref_id": "arXiv:2409.02084", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2409.02084"}, {"id": 64, "dir": "D6", "short": "SplatSim", "title": "SplatSim: Zero-Shot Sim2Real Transfer of RGB Manipulation Policies Using Gaussian Splatting", "authors": "Qureshi, M. N., Garg, S., Yandun, F., et al.", "venue": "IEEE ICRA", "year": 2025, "type": "代表研究", "org": "卡内基梅隆大学 (CMU)", "sub_dir": "3DGS 驱动的零样本视觉 Sim-to-Real", "purpose": "缩小传统仿真器与真实相机画面之间的视觉域差距（Visual Sim-to-Real Gap），让纯仿真训练的 RGB 策略直接部署真机。", "method": "用 3DGS 替换传统物理仿真器的图形渲染管线，结合刚体运动学驱动场景与机械臂高斯同步变换以生成逼真训练数据。", "companies": "光轮智能、仿真合成数据与具身训练平台厂商", "app": "无需真机微调的纯仿真 RGB 视觉策略直接向真实工作站迁移", "url": "https://arxiv.org/abs/2409.10161", "ref_id": "arXiv:2409.10161", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2409.10161"}, {"id": 65, "dir": "D6", "short": "RoboGSim", "title": "RoboGSim: A Real2Sim2Real Robotic Gaussian Splatting Simulator", "authors": "Li, X., Li, J., Zhang, Z., et al.", "venue": "arXiv", "year": 2024, "type": "代表研究", "org": "中科院自动化所 / 银河通用等", "sub_dir": "Real2Sim2Real 闭环 3DGS 仿真器", "purpose": "搭建连接真实采集、仿真扩增与策略评测的统一 3DGS 仿真闭环，兼顾物理交互真实性与新视角合成质量。", "method": "集成 3DGS 场景重建、Isaac Sim 物理引擎与重光照模块，同时支持新轨迹数据合成与在线策略安全评测。", "companies": "银河通用、国内具身仿真与合成数据企业", "app": "真机稀缺场景下的轨迹数据扩增与视觉策略仿真验证", "url": "https://arxiv.org/abs/2411.11839", "ref_id": "arXiv:2411.11839", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2411.11839"}, {"id": 66, "dir": "D6", "short": "RoboSimGS", "title": "RoboSimGS: High-Fidelity Simulated Data Generation for Real-World Zero-Shot Robotic Manipulation Learning with Gaussian Splatting", "authors": "Zhao, H., Zeng, C., Zhuang, L., et al.", "venue": "arXiv", "year": 2025, "type": "代表研究", "org": "具身 Real-to-Sim 研究团队", "sub_dir": "混合 3DGS-网格高保真仿真数据生成", "purpose": "解决纯 3DGS 难以进行精确碰撞检测与光照随机化的问题，提升混合渲染合成数据训练策略的真机零样本表现。", "method": "将 3DGS 背景与可交互网格物体结合，融入多模态模型辅助场景编辑与物理仿真，批量生成高保真多视角训练数据。", "companies": "具身合成数据与数字孪生算法团队", "app": "面向真实工业与家庭工作站的高逼真度零样本策略数据合成", "url": "https://arxiv.org/abs/2510.10637", "ref_id": "arXiv:2510.10637", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2510.10637"}, {"id": 67, "dir": "D6", "short": "3DGS Robotics Survey", "title": "3D Gaussian Splatting in Robotics: A Survey", "authors": "Zhu, S., Wang, G., Kong, X., Kong, D., & Wang, H.", "venue": "arXiv Survey", "year": 2024, "type": "权威综述", "org": "上海交通大学 (王贺升团队)", "sub_dir": "机器人领域 3DGS 应用全景综述", "purpose": "系统总结 3D 高斯泼溅技术在机器人定位建图、场景理解、操作与导航中的最新进展及工程挑战。", "method": "从任务应用（SLAM、导航、操作、仿真）与算法优化（动态适应、内存效率）双维度建立分类框架并整理常用基准。", "companies": "高校与工业界 3D 视觉及具身仿真研发团队", "app": "3DGS 与机器人结合方向的技术调研与立项参考", "url": "https://arxiv.org/abs/2410.12262", "ref_id": "arXiv:2410.12262", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2410.12262"}, {"id": 68, "dir": "D7", "short": "MuJoCo", "title": "MuJoCo: A physics engine for model-based control", "authors": "Todorov, E., Erez, T., & Tassa, Y.", "venue": "IEEE/RSJ IROS", "year": 2012, "type": "经典奠基", "org": "华盛顿大学 / Google DeepMind（现维护）", "sub_dir": "多关节接触动力学物理引擎", "purpose": "为机器人最优控制、强化学习与生物力学研究提供高精度、数值稳定且计算高效的广义坐标多体物理引擎。", "method": "在广义坐标下建立凸优化接触动力学求解器，并已衍生出 JAX/GPU 加速的 MJX 与 Warp 生态。", "companies": "Google DeepMind 及全球绝大多数机器人算法与控制团队", "app": "机械臂、移动操作臂、四足与人形控制算法的标准物理仿真底座", "url": "https://doi.org/10.1109/IROS.2012.6386109", "ref_id": "IROS 2012", "landmark": true, "pdf_url": ""}, {"id": 69, "dir": "D7", "short": "BEHAVIOR-1K", "title": "BEHAVIOR-1K: A Human-Centered, Embodied AI Benchmark with 1,000 Everyday Activities and Realistic Simulation", "authors": "Li, C., Zhang, R., Wong, J., et al.", "venue": "CoRL / arXiv", "year": 2024, "type": "代表研究", "org": "斯坦福大学 (李飞飞团队)", "sub_dir": "千项日常活动具身评测基准", "purpose": "弥补现有仿真基准任务数量少、物理状态单一（仅刚体）的不足，建立贴近真实人类生活需求的综合评测体系。", "method": "依托 OmniGibson 引擎支持流体、热力学与可变形体模拟，覆盖 50 个真实场景、9,000+ 资产与 1,000 项日常活动。", "companies": "通用家庭服务机器人与具身评测联盟", "app": "长程复杂家庭移动操作与通用智能体的标准化仿真评测", "url": "https://arxiv.org/abs/2403.09227", "ref_id": "arXiv:2403.09227", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2403.09227"}, {"id": 70, "dir": "D7", "short": "GenSim", "title": "GenSim: Generating Robotic Simulation Tasks via Large Language Models", "authors": "Wang, L., Ling, Y., Yuan, Z., et al.", "venue": "ICLR", "year": 2024, "type": "代表研究", "org": "MIT / UCSD / 斯坦福", "sub_dir": "大模型自动生成仿真任务", "purpose": "解决人工编写仿真任务代码与奖励函数耗时巨大、难以扩展任务多样性的瓶颈。", "method": "利用 LLM 的代码生成与任务库记忆机制自动设计数百种新仿真任务与示范脚本，提升多任务策略的跨任务泛化。", "companies": "具身合成数据与自动化仿真评测平台", "app": "面向多任务策略预训练的仿真任务与课程自动化扩增", "url": "https://arxiv.org/abs/2310.01361", "ref_id": "arXiv:2310.01361", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2310.01361"}, {"id": 71, "dir": "D7", "short": "Habitat 3.0", "title": "Habitat 3.0: A Co-Habitat for Humans, Avatars and Robots", "authors": "Puig, X., Undersander, E., Szot, A., et al.", "venue": "ICLR", "year": 2024, "type": "代表研究", "org": "Meta FAIR / Georgia Tech", "sub_dir": "人机协同室内仿真平台", "purpose": "将具身仿真从“无人空房”推进至“人机共处”，支持社交导航与人机协作整理任务的高吞吐量训练与人类在环评测。", "method": "引入高拟真可编程虚拟人模型与 VR/键鼠实时交互接口，发布社交导航与社交重排两大核心基准。", "companies": "Meta FAIR、家庭与商业人机协作机器人团队", "app": "家庭与公共环境中人机协同作业及动态行人避让策略训练", "url": "https://arxiv.org/abs/2310.13724", "ref_id": "arXiv:2310.13724", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2310.13724"}, {"id": 72, "dir": "D7", "short": "RoboGen", "title": "RoboGen: Towards Unleashing Infinite Data for Automated Robot Learning via Generative Simulation", "authors": "Wang, Y., Xian, Z., Chen, F., et al.", "venue": "ICML", "year": 2024, "type": "代表研究", "org": "CMU / 清华大学 / MIT", "sub_dir": "全流程生成式仿真技能学习", "purpose": "探索利用生成式基础模型自动完成“提出任务—搭建场景—生成奖励—学习技能”全链路无人值守扩展。", "method": "结合 LLM 与 3D 生成资产自动构造刚体、关节与柔性物体任务，并针对不同子任务自适应选择运动规划或 RL 求解。", "companies": "生成式仿真与具身数据引擎初创企业", "app": "低人工干预下的多样化机器人技能库自动扩充", "url": "https://arxiv.org/abs/2311.01455", "ref_id": "arXiv:2311.01455", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2311.01455"}, {"id": 73, "dir": "D7", "short": "Holodeck", "title": "Holodeck: Language Guided Generation of 3D Embodied AI Environments", "authors": "Yang, Y., Sun, F.-Y., Weihs, L., et al.", "venue": "CVPR", "year": 2024, "type": "代表研究", "org": "宾夕法尼亚大学 / AI2 / 斯坦福", "sub_dir": "语言驱动的 3D 室内布局自动生成", "purpose": "解决具身导航与操作训练中手工设计多样化 3D 室内房间成本极高的问题，实现按自然语言描述批量生成可交互环境。", "method": "利用 LLM 规划房间平面图、材质风格与物体空间约束，结合 Objaverse 资产库与约束优化求解生成物理合理的 3D 场景。", "companies": "Allen Institute for AI (AI2)、群核科技等空间生成团队", "app": "零样本视觉导航与开放世界室内具身智能体的海量场景生成", "url": "https://arxiv.org/abs/2312.09067", "ref_id": "arXiv:2312.09067", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2312.09067"}, {"id": 74, "dir": "D7", "short": "RoboCasa", "title": "RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots", "authors": "Nasiriany, S., Maddukuri, A., Zhang, L., et al.", "venue": "RSS", "year": 2024, "type": "代表研究", "org": "UT Austin / NVIDIA", "sub_dir": "生成式厨房场景与大规模移动操作仿真", "purpose": "为通用移动操作策略提供高视觉多样性、高资产丰富度的开源大规模厨房仿真环境与十万级合成示范数据。", "method": "基于 MuJoCo 与生成式 AI 工具构建 120 种厨房布局、2,500+ 3D 资产与 100 项任务，结合 MimicGen 扩增超 10 万条轨迹。", "companies": "NVIDIA（GR00T 核心仿真评测集之一）、具身大模型团队", "app": "家庭厨房移动操作（开关冰箱、微波炉、整理餐具）的策略预训练与评测", "url": "https://arxiv.org/abs/2406.02523", "ref_id": "arXiv:2406.02523", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2406.02523"}, {"id": 75, "dir": "D7", "short": "ManiSkill3", "title": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI", "authors": "Tao, S., Xiang, F., Shukla, A., et al.", "venue": "RSS", "year": 2025, "type": "代表研究", "org": "UC San Diego (苏昊团队)", "sub_dir": "GPU 并行物理与视觉渲染仿真平台", "purpose": "解决带视觉渲染的机器人强化学习吞吐量低、显存占用大导致的训练周期过长问题。", "method": "基于 SAPIEN 构建全 GPU 并行物理与渲染管线，在单卡上实现超 30,000 FPS 的视觉仿真速度，覆盖移动操作、灵巧手与人形任务。", "companies": "Hillbot、学术界与工业界视觉 RL 训练团队", "app": "普通实验室 GPU 条件下高效率视觉强化学习与多构型策略评测", "url": "https://arxiv.org/abs/2410.00425", "ref_id": "arXiv:2410.00425", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2410.00425"}, {"id": 76, "dir": "D7", "short": "Articulate-Anything", "title": "Articulate-Anything: Automatic Modeling of Articulated Objects via a Vision-Language Foundation Model", "authors": "Le, L., Xie, J., Liang, W., et al.", "venue": "ICLR", "year": 2025, "type": "代表研究", "org": "宾夕法尼亚大学 / NVIDIA / 斯坦福", "sub_dir": "关节物体自动物理与运动学建模", "purpose": "解决真实世界中柜门、抽屉、剪刀、家电等关节物体（Articulated Objects）人工制作 URDF/MJCF 资产成本极高的问题。", "method": "利用多智能体 VLM 系统从单张图像、视频或文本自动重建三维网格、预测铰链/滑轨关节轴并迭代纠错生成可交互资产。", "companies": "NVIDIA、光轮智能、3D 具身资产自动构建厂商", "app": "面向移动操作与家务仿真的可交互关节物体资产自动化生产", "url": "https://arxiv.org/abs/2410.13882", "ref_id": "arXiv:2410.13882", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2410.13882"}, {"id": 77, "dir": "D7", "short": "MuJoCo Playground", "title": "MuJoCo Playground: An Open-Source Framework for GPU-Accelerated Robot Learning and Sim-to-Real Transfer", "authors": "Zakka, K., Tabanpour, B., Liao, Q., et al.", "venue": "arXiv", "year": 2025, "type": "代表研究", "org": "UC Berkeley / Google DeepMind", "sub_dir": "轻量级 GPU 加速 RL 与零样本迁移框架", "purpose": "降低 GPU 并行强化学习环境搭建门槛，提供开箱即用、数分钟内完成训练并可直接零样本迁移真机的标准环境集。", "method": "基于 MuJoCo MJX 构建覆盖四足、人形、机械臂与灵巧手的统一训练框架，深度优化域随机化与视觉渲染性能。", "companies": "Google DeepMind、宇树/Booster 等开源社区开发者", "app": "四足/人形运动控制与机械臂操作策略的快速原型验证与真机迁移", "url": "https://arxiv.org/abs/2502.08844", "ref_id": "arXiv:2502.08844", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2502.08844"}, {"id": 78, "dir": "D7", "short": "Isaac Lab", "title": "Isaac Lab: A GPU-Accelerated Simulation Framework for Multi-Modal Robot Learning", "authors": "Mittal, M., Yu, C., Yu, Q., et al.", "venue": "arXiv / NVIDIA", "year": 2025, "type": "代表研究", "org": "NVIDIA / ETH Zurich / 多伦多大学", "sub_dir": "工业级多模态 GPU 机器人学习仿真框架", "purpose": "整合高保真光线追踪渲染、大规模 GPU 物理并行与多模态传感器模拟，为人形、移动操作与多机协作提供统一工业底座。", "method": "构建于 Isaac Sim 之上，采用模块化场景与任务接口，支持数千并发环境下的 RL、模仿学习与合成数据生成。", "companies": "NVIDIA、波士顿动力、Figure、宇树、智元等主流机器人企业", "app": "工业级人形/四足/移动操作大规模仿真训练与数字孪生验证", "url": "https://arxiv.org/abs/2511.04831", "ref_id": "arXiv:2511.04831", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2511.04831"}, {"id": 79, "dir": "D8", "short": "DayDreamer", "title": "DayDreamer: World Models for Physical Robot Learning", "authors": "Wu, P., Escontrela, A., Hafner, D., Abbeel, P., & Goldberg, K.", "venue": "CoRL", "year": 2022, "type": "经典奠基", "org": "UC Berkeley (BAIR)", "sub_dir": "真机在线世界模型强化学习", "purpose": "验证脱离物理仿真器、直接在真实机器人硬件上通过世界模型“想象”推演来大幅提高真机在线强化学习样本效率。", "method": "采用异步学习与执行架构在真机上在线拟合潜空间动力学世界模型，仅用约 1 小时真实交互即可让四足学会行走。", "companies": "Google DeepMind、真机在线自适应学习团队", "app": "无需精确仿真建模的四足行走、移动导航与机械臂真机在线学习", "url": "https://arxiv.org/abs/2206.14176", "ref_id": "arXiv:2206.14176", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2206.14176"}, {"id": 80, "dir": "D8", "short": "DreamerV3", "title": "Mastering Diverse Domains through World Models", "authors": "Hafner, D., Pasukonis, J., Ba, J., & Lillicrap, T.", "venue": "Nature", "year": 2025, "type": "经典奠基", "org": "Google DeepMind", "sub_dir": "跨领域通用潜空间世界模型", "purpose": "消除强化学习算法高度依赖领域专属调参的弊端，设计一套固定超参数即可横跨连续控制、视觉与稀疏奖励任务的通用世界模型。", "method": "引入 Symlog 数值归一化、自由比特平衡与双热分布预测等稳定性技术，在潜空间内高效优化策略与价值函数。", "companies": "Google DeepMind", "app": "高维视觉感知与稀疏奖励条件下的通用序贯决策与控制底座", "url": "https://arxiv.org/abs/2301.04104", "ref_id": "arXiv:2301.04104", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2301.04104"}, {"id": 81, "dir": "D8", "short": "UniPi", "title": "Learning Universal Policies via Text-Guided Video Generation", "authors": "Du, Y., Yang, S., Dai, B., et al.", "venue": "NeurIPS", "year": 2023, "type": "代表研究", "org": "MIT / UC Berkeley / Google DeepMind", "sub_dir": "文本条件视频生成式策略", "purpose": "探索将机器人序贯决策转化为“文本生成未来执行视频”，从而直接复用互联网海量视频中的物理常识与组合泛化能力。", "method": "训练文本条件视频扩散模型预测未来视觉规划轨迹，再通过轻量级逆动力学模型将生成视频解码为底层控制动作。", "companies": "Google DeepMind、视频生成与具身交叉研发团队", "app": "开放指令下的多任务视觉规划与跨任务组合技能生成", "url": "https://arxiv.org/abs/2302.00111", "ref_id": "arXiv:2302.00111", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2302.00111"}, {"id": 82, "dir": "D8", "short": "UniSim", "title": "UniSim: Learning Interactive Real-World Simulators", "authors": "Yang, M., Du, Y., Ghasemipour, K., et al.", "venue": "ICLR (Outstanding Paper)", "year": 2024, "type": "代表研究", "org": "UC Berkeley / Google DeepMind / MIT", "sub_dir": "数据驱动交互式真实世界视频模拟器", "purpose": "摆脱传统手工编写物理引擎的束缚，利用异构真实视频数据构建能响应高层语言与底层动作指令的通用神经模拟器。", "method": "融合海量机器人、人类活动与导航视频训练动作条件视频生成模型，支持在其内部直接训练 RL 策略与高层 VLM 规划器。", "companies": "Google DeepMind", "app": "低成本策略离线仿真评测、合成交互轨迹与零样本真机迁移", "url": "https://arxiv.org/abs/2310.06114", "ref_id": "arXiv:2310.06114", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2310.06114"}, {"id": 83, "dir": "D8", "short": "RoboDreamer", "title": "RoboDreamer: Learning Compositional World Models for Robot Imagination", "authors": "Zhou, S., Du, Y., Chen, J., et al.", "venue": "ICML", "year": 2024, "type": "代表研究", "org": "MIT / Google DeepMind", "sub_dir": "组合式机器人世界模型", "purpose": "解决单一视频生成模型难以泛化到训练集中未曾出现过的新动作与新物体组合指令的问题。", "method": "将自然语言指令拆解为底层原语，并采用因子化组合扩散模型联合生成符合多条件约束的未来执行视频。", "companies": "具身视频生成与规划研究团队", "app": "复杂多条件组合指令下的未见任务想象与轨迹规划", "url": "https://arxiv.org/abs/2404.12379", "ref_id": "arXiv:2404.12379", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2404.12379"}, {"id": 84, "dir": "D8", "short": "GR-2", "title": "GR-2: A Generative Video-Language-Action Model with Web-Scale Knowledge for Robot Manipulation", "authors": "Cheang, C.-L., Chen, G., Jing, Y., et al.", "venue": "arXiv", "year": 2024, "type": "代表研究", "org": "字节跳动 Seed Robotics", "sub_dir": "互联网视频预训练生成式 VLA", "purpose": "验证在数千万段互联网人类视频上进行大规模视频生成预训练，能否为机器人多任务操作提供显著的视觉动力学先验。", "method": "先在 3,800 万段网络视频上做视频预测预训练，再微调统一生成未来视频帧与机器人动作序列，支持百余项任务。", "companies": "字节跳动 (ByteDance Seed)", "app": "家庭与工业桌面多任务长程操作与未见场景鲁棒泛化", "url": "https://arxiv.org/abs/2410.06158", "ref_id": "arXiv:2410.06158", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2410.06158"}, {"id": 85, "dir": "D8", "short": "DINO-WM", "title": "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning", "authors": "Zhou, G., Pan, H., LeCun, Y., & Pinto, L.", "venue": "ICLR", "year": 2025, "type": "代表研究", "org": "NYU / Meta FAIR", "sub_dir": "预训练视觉特征空间世界模型", "purpose": "避免像素级视频重构消耗大量算力在无关背景纹理上，实现无需奖励函数和专家示范的任务无关零样本视觉规划。", "method": "直接以冻结的 DINOv2 图像块特征为状态空间训练动力学预测器，测试时通过潜空间轨迹优化直接规划动作。", "companies": "Meta FAIR、轻量级具身世界模型团队", "app": "导航、推物与颗粒物操纵等无需显式奖励标注的零样本视觉规划", "url": "https://arxiv.org/abs/2411.04983", "ref_id": "arXiv:2411.04983", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2411.04983"}, {"id": 86, "dir": "D8", "short": "NVIDIA Cosmos", "title": "Cosmos World Foundation Model Platform for Physical AI", "authors": "NVIDIA Cosmos Team", "venue": "NVIDIA Technical Release", "year": 2025, "type": "代表研究", "org": "NVIDIA", "sub_dir": "开源物理 AI 世界基础模型平台", "purpose": "面向自动驾驶与具身机器人提供开源、可商用且符合物理时空一致性的世界基础模型，降低物理 AI 合成数据门槛。", "method": "开源自回归与扩散两类世界基础模型、高压缩率视频词元化器及安全护栏，支持针对特定机器人平台开展后训练微调。", "companies": "NVIDIA、1X、Agility、Figure、XPENG、Waabi 等全球生态伙伴", "app": "物理世界合成视频数据生成、机器人策略仿真推演与自动驾驶评测", "url": "https://www.nvidia.com/en-us/ai/cosmos/", "ref_id": "NVIDIA 2025", "landmark": true, "pdf_url": ""}, {"id": 87, "dir": "D8", "short": "DreamGen", "title": "DreamGen: Unlocking Generalization in Robot Learning through Video World Models", "authors": "Jang, J., Ye, S., Lin, Z., et al.", "venue": "arXiv / CoRL", "year": 2025, "type": "代表研究", "org": "NVIDIA GEAR Lab / 斯坦福等", "sub_dir": "视频世界模型生成神经训练轨迹", "purpose": "解决机器人面临全新环境与全新技能时缺乏真机示范数据的问题，直接用视频世界模型批量合成可训练策略的“神经轨迹”。", "method": "微调视频世界模型生成新任务执行视频，再通过逆动力学或潜动作模型提取伪动作标签，用于训练跨场景视觉策略。", "companies": "NVIDIA", "app": "人形与双臂机器人在零真机样本新环境与新任务上的快速技能扩展", "url": "https://arxiv.org/abs/2505.12705", "ref_id": "arXiv:2505.12705", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2505.12705"}, {"id": 88, "dir": "D8", "short": "V-JEPA 2", "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning", "authors": "Assran, M., Bardes, A., Fan, D., et al.", "venue": "arXiv / Meta FAIR", "year": 2025, "type": "代表研究", "org": "Meta FAIR (Yann LeCun 团队)", "sub_dir": "百万小时自监督联合嵌入视频世界模型", "purpose": "验证基于联合嵌入预测架构（JEPA）的大规模无监督视频预训练，仅需少量机器人交互数据即可实现零样本物理规划。", "method": "在超 100 万小时网络视频上自监督预训练视频表征，随后用约 62 小时无标注机器人数据微调动作条件模型（V-JEPA 2-AC）。", "companies": "Meta FAIR", "app": "跨陌生环境与未见物体的零样本视觉目标到达、抓取与推放规划", "url": "https://arxiv.org/abs/2506.09985", "ref_id": "arXiv:2506.09985", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2506.09985"}, {"id": 89, "dir": "D9", "short": "ALMA", "title": "ALMA - Articulated Locomotion and Manipulation for a Torque-Controllable Robot", "authors": "Bellicoso, C. D., Krämer, K., Stäuble, M., et al.", "venue": "IEEE ICRA", "year": 2019, "type": "经典奠基", "org": "ETH Zurich (RSL)", "sub_dir": "四足力矩控制移动操作", "purpose": "在非结构化地形上结合四足高通过性与机械臂作业能力，实现开门、搬运重物等动态全身力控协同。", "method": "基于全身动力学层级优化（WBC）统一调度四足足端接触力与机械臂末端柔顺阻抗，支持动态行走中施加外力交互。", "companies": "ANYbotics、Boston Dynamics (Spot Arm)", "app": "工业厂区阀门旋拧、门禁开启与复杂地形巡检作业", "url": "https://doi.org/10.1109/ICRA.2019.8794273", "ref_id": "ICRA 2019", "landmark": true, "pdf_url": ""}, {"id": 90, "dir": "D9", "short": "ANYmal Perceptive", "title": "Learning Robust Perceptive Locomotion for Quadrupedal Robots in the Wild", "authors": "Miki, T., Lee, J., Hwangbo, J., et al.", "venue": "Science Robotics", "year": 2022, "type": "经典奠基", "org": "ETH Zurich (RSL)", "sub_dir": "本体与外部感知融合的野外四足运动", "purpose": "解决野外雪地、泥泞、灌木等视觉与激光深度感知易受干扰的极端环境下，四足机器人稳健通行的问题。", "method": "利用注意力机制在仿真强化学习中动态融合本体关节状态与高程图感知，视觉失效时自动平滑退化为纯本体盲走。", "companies": "ANYbotics、宇树科技、云深处科技", "app": "高山、雪地、矿井与灾害现场等极端野外地形的自主巡检通行", "url": "https://arxiv.org/abs/2201.08117", "ref_id": "arXiv:2201.08117", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2201.08117"}, {"id": 91, "dir": "D9", "short": "Deep WBC", "title": "Deep Whole-Body Control: Learning a Unified Policy for Manipulation and Locomotion", "authors": "Fu, Z., Cheng, X., & Pathak, D.", "venue": "CoRL", "year": 2022, "type": "代表研究", "org": "卡内基梅隆大学 (CMU)", "sub_dir": "统一强化学习四足全身控制", "purpose": "用单一神经网络策略取代传统繁琐的动力学建模与分模块控制器，实现四足底盘与机载机械臂的端到端全身协同。", "method": "采用正则化在线自适应与优势混合（Advantage Mixing）训练统一策略，使机械臂姿态自然带动身体倾仰以扩大作业空间。", "companies": "宇树科技生态、四足移动操作研发团队", "app": "低成本四足搭载机械臂实现开门、拾取地面物品与动态跟随", "url": "https://arxiv.org/abs/2210.10044", "ref_id": "arXiv:2210.10044", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2210.10044"}, {"id": 92, "dir": "D9", "short": "Extreme Parkour", "title": "Extreme Parkour with Legged Robots", "authors": "Cheng, X., Shi, K., Agarwal, A., & Pathak, D.", "venue": "IEEE ICRA", "year": 2024, "type": "代表研究", "org": "卡内基梅隆大学 (CMU)", "sub_dir": "端到端视觉极限越障控制", "purpose": "使低成本消费级四足仅凭机载前置深度相机即可实时自主完成高台跳跃、跨沟与钻缝等高动态极限运动。", "method": "通过两阶段师生强化学习将特权地形信息蒸馏至机载深度视觉策略，并引入方向引导奖励精准控制起跳落点。", "companies": "宇树科技、特种搜救与高机动巡检机器人企业", "app": "废墟搜救、复杂障碍地形高速穿越与高机动特种作业", "url": "https://arxiv.org/abs/2309.14341", "ref_id": "arXiv:2309.14341", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2309.14341"}, {"id": 93, "dir": "D9", "short": "ExBody", "title": "Expressive Whole-Body Control for Humanoid Robots", "authors": "Cheng, X., Ji, Y., Chen, J., et al.", "venue": "RSS", "year": 2024, "type": "代表研究", "org": "UC San Diego (王小龙团队)", "sub_dir": "拟人化全身表达性控制", "purpose": "解决双足人形机器人因自由度差异与平衡约束，难以在稳定行走的同时复现丰富人类上肢动作的问题。", "method": "解耦上下肢控制目标：上肢跟踪大规模人类动捕动作，下肢仅跟踪根部速度指令以维持鲁棒平衡。", "companies": "宇树科技 (H1 实机验证)、人形交互与展示机器人厂商", "app": "商业导览交互、拟人化全身动作执行与动态平衡行走", "url": "https://arxiv.org/abs/2402.16796", "ref_id": "arXiv:2402.16796", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2402.16796"}, {"id": 94, "dir": "D9", "short": "H2O", "title": "Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation", "authors": "He, T., Luo, Z., Xiao, W., et al.", "venue": "IEEE/RSJ IROS", "year": 2024, "type": "代表研究", "org": "CMU / NVIDIA", "sub_dir": "单目 RGB 人形全身实时遥操作", "purpose": "建立低成本、无需昂贵光学动捕房的人形全身遥操作管线，实现人类操作员通过普通相机实时驱动全尺寸人形机器人。", "method": "构建 Sim-to-Data 可行性筛选流水线剔除超出硬件极限的人类动捕帧，训练零样本 Sim-to-Real 全身跟踪策略。", "companies": "宇树科技、NVIDIA、人形遥操作数采企业", "app": "人形机器人低门槛全身技能示范采集与远程作业操控", "url": "https://arxiv.org/abs/2403.04436", "ref_id": "arXiv:2403.04436", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2403.04436"}, {"id": 95, "dir": "D9", "short": "OmniH2O", "title": "OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning", "authors": "He, T., Luo, Z., He, X., et al.", "venue": "CoRL", "year": 2024, "type": "代表研究", "org": "CMU / NVIDIA", "sub_dir": "多接口通用灵巧人形遥操与自主学习", "purpose": "将人形全身控制拓展至 VR 头显、语音、单目视觉等多种控制入口，并接入灵巧手与自主模仿学习闭环。", "method": "设计统一多模态全身运动跟踪控制器，并开源首个全尺寸人形全身操作数据集 OmniH2O-6 支撑下游自主策略学习。", "companies": "NVIDIA、人形机器人全身遥操与数采方案商", "app": "VR 沉浸式人形远程操控、全身搬运与自主家务/产线技能学习", "url": "https://arxiv.org/abs/2406.08858", "ref_id": "arXiv:2406.08858", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2406.08858"}, {"id": 96, "dir": "D9", "short": "HumanPlus", "title": "HumanPlus: Humanoid Shadowing and Imitation from Humans", "authors": "Fu, Z., Zhao, Q., Wu, Q., Wetzstein, G., & Finn, C.", "venue": "CoRL", "year": 2024, "type": "代表研究", "org": "斯坦福大学 (IRIS Lab)", "sub_dir": "人形影子模仿与自主技能学习", "purpose": "展示从单目人体动作实时影子跟踪到双目视觉自主技能学习的完整全栈开源人形软硬件方案。", "method": "先在仿真中用 40 小时人类动捕训练全身跟踪策略实现真机影子遥操，再采集数十条示范训练自主双臂操作策略。", "companies": "开源全尺寸人形平台与高校具身实验室", "app": "人形机器人穿鞋、叠衣、弹琴与仓库搬运等自主技能演示", "url": "https://arxiv.org/abs/2406.10454", "ref_id": "arXiv:2406.10454", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2406.10454"}, {"id": 97, "dir": "D9", "short": "UMI on Legs", "title": "UMI on Legs: Making Manipulation Policies Mobile with Manipulation-Centric Whole-body Controllers", "authors": "Ha, H., Gao, Y., Fu, Z., Tan, J., & Song, S.", "venue": "CoRL", "year": 2024, "type": "代表研究", "org": "斯坦福 / 哥伦比亚 / Google DeepMind", "sub_dir": "以操作为中心的四足全身解耦接口", "purpose": "使便携式手持设备（UMI）采集训练的纯操作策略，无需针对四足重新采数即可直接部署到移动四足操作平台上。", "method": "设计以末端任务空间轨迹为统一接口的全身强化学习控制器，将高层视觉操作策略与底层四足步态解耦。", "companies": "四足移动操作与通用接口研发团队", "app": "四足移动操作臂在室内外执行动态抛接、推物与大范围抓取", "url": "https://arxiv.org/abs/2407.10353", "ref_id": "arXiv:2407.10353", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2407.10353"}, {"id": 98, "dir": "D9", "short": "ASAP", "title": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills", "authors": "He, T., Gao, J., Xiao, W., et al.", "venue": "RSS", "year": 2025, "type": "代表研究", "org": "CMU / NVIDIA", "sub_dir": "残差动力学对齐与高动态人形技能", "purpose": "克服传统域随机化难以弥补仿真与真机电机动力学失配的缺陷，解锁人形机器人的高动态跳跃与敏捷踢腿动作。", "method": "提出两阶段框架：先部署仿真策略采集少量真机轨迹训练残差动作模型对齐仿真物理，再在对齐仿真器中精调敏捷策略。", "companies": "NVIDIA、宇树科技、高动态人形研发团队", "app": "人形机器人高动态敏捷越障、快速转向与剧烈扰动恢复", "url": "https://arxiv.org/abs/2502.01143", "ref_id": "arXiv:2502.01143", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2502.01143"}, {"id": 99, "dir": "D9", "short": "TWIST", "title": "TWIST: Teleoperated Whole-Body Imitation System", "authors": "Ze, Y., Chen, Z., Araújo, J. P., et al.", "venue": "CoRL", "year": 2025, "type": "代表研究", "org": "斯坦福大学 (C. Karen Liu / 许华哲等)", "sub_dir": "RL+BC 统一全身模仿遥操作系统", "purpose": "解决现有遥操作系统多局限于上肢或简单行走、难以完成深蹲搬箱、侧身运物等全身深度协同操作的问题。", "method": "结合强化学习与行为克隆（RL+BC），在单神经网络控制器中引入未来参考帧引导，实现流畅的全身协同运动与操作。", "companies": "宇树科技 (G1 实机验证)、人形全身遥操初创团队", "app": "物流料箱搬运、地面拾取与全身协同复杂家务遥操作", "url": "https://arxiv.org/abs/2505.02833", "ref_id": "arXiv:2505.02833", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2505.02833"}, {"id": 100, "dir": "D9", "short": "Humanoid HLM Survey", "title": "Humanoid Locomotion and Manipulation: Current Progress and Challenges in Control, Planning, and Learning", "authors": "Gu, Z., Li, J., Shen, W., et al.", "venue": "IEEE/ASME T-Mech", "year": 2025, "type": "权威综述", "org": "佐治亚理工 / 斯坦福 / CMU / 哈工大等", "sub_dir": "人形运动-操作协同权威综述", "purpose": "全面对比基于模型（MPC/WBC）与基于学习（RL/IL/基础模型）两大人形控制范式，梳理接触规划与全身触觉挑战。", "method": "系统总结人形运动学与动力学建模、多接触规划、Sim-to-Real 强化学习与大模型融合框架的演进脉络。", "companies": "全球人形机器人整机厂与核心控制算法团队", "app": "人形机器人控制架构选型与科研攻关方向地图", "url": "https://arxiv.org/abs/2501.02116", "ref_id": "arXiv:2501.02116", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2501.02116"}, {"id": 101, "dir": "D10", "short": "GelSight", "title": "GelSight: High-Resolution Robot Tactile Sensors for Estimating Geometry and Force", "authors": "Yuan, W., Dong, S., & Adelson, E. H.", "venue": "Sensors", "year": 2017, "type": "经典奠基", "org": "MIT (CSAIL)", "sub_dir": "高分辨率光学视触觉传感器", "purpose": "克服传统压阻式触觉阵列空间分辨率低的问题，使机器人指尖能同时感知亚毫米级表面三维微几何与切向滑移力。", "method": "利用弹性体反光涂层、多色 LED 照明与微型相机结合光度立体视觉原理，实时重构接触面高精法线与受力分布。", "companies": "GelSight Inc.、帕西尼感知、千觉机器人", "app": "精密插接、防滑柔顺抓取与工业表面微缺陷触觉检测", "url": "https://doi.org/10.3390/s17122762", "ref_id": "Sensors 2017", "landmark": true, "pdf_url": ""}, {"id": 102, "dir": "D10", "short": "OpenAI In-Hand", "title": "Learning Dexterous In-Hand Manipulation", "authors": "Andrychowicz, O. M., Baker, B., Chociej, M., et al.", "venue": "IJRR", "year": 2020, "type": "经典奠基", "org": "OpenAI", "sub_dir": "大规模域随机化五指手内操作", "purpose": "验证纯仿真强化学习与大规模物理域随机化能否直接驱动高自由度五指灵巧手在真机上完成复杂手内物体重定向。", "method": "在数千并行仿真核上结合非对称 Actor-Critic 与自动域随机化训练 LSTM 策略，实现向 Shadow 灵巧手零样本迁移。", "companies": "OpenAI、Shadow Robot", "app": "多指灵巧手复杂手内姿态调整与无示范 Sim-to-Real 迁移范式", "url": "https://arxiv.org/abs/1808.00177", "ref_id": "arXiv:1808.00177", "landmark": true, "pdf_url": "https://arxiv.org/pdf/1808.00177"}, {"id": 103, "dir": "D10", "short": "CBF Theory & Apps", "title": "Control Barrier Functions: Theory and Applications", "authors": "Ames, A. D., Coogan, S., Egerstedt, M., et al.", "venue": "ECC", "year": 2019, "type": "经典奠基", "org": "加州理工学院 (Caltech) / Georgia Tech", "sub_dir": "控制障碍函数（CBF）形式化安全控制", "purpose": "为安全攸关的移动机器人与机械臂控制系统提供严格的数学不变集安全保证，防止算法输出导致碰撞或越界。", "method": "将状态安全约束转化为仿射不等式嵌入实时二次规划（CBF-QP）安全过滤器，在最小化改动原策略的同时保障前向不变性。", "companies": "工业协作机械臂、自动驾驶与人机共融移动机器人安全团队", "app": "人机协作产线避碰护栏、移动底盘动态避障与强化学习安全屏蔽层", "url": "https://arxiv.org/abs/1903.11199", "ref_id": "arXiv:1903.11199", "landmark": true, "pdf_url": "https://arxiv.org/pdf/1903.11199"}, {"id": 104, "dir": "D10", "short": "DIGIT", "title": "DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation", "authors": "Lambeta, M., Chou, P.-W., Tian, S., et al.", "venue": "IEEE RA-L", "year": 2020, "type": "代表研究", "org": "Meta FAIR (Facebook AI Research)", "sub_dir": "紧凑低成本开源指尖视触觉传感器", "purpose": "解决早期视触觉传感器体积庞大、难以直接安装到多指灵巧手指尖及制造成本高昂的工程瓶颈。", "method": "优化光学结构与可更换弹性凝胶模组，开源紧凑型指尖触觉传感器设计并在四指手弹珠旋转任务中验证闭环控制。", "companies": "Meta FAIR、GelSight（商业化量产合作）", "app": "多指灵巧手规模化指尖触觉装配与接触密集型操作学习", "url": "https://arxiv.org/abs/2005.14679", "ref_id": "arXiv:2005.14679", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2005.14679"}, {"id": 105, "dir": "D10", "short": "UniDexGrasp", "title": "UniDexGrasp: Universal Robotic Dexterous Grasping via Learning Diverse Proposal Generation and Goal-Conditioned Policy", "authors": "Xu, Y., Wan, W., Zhang, J., et al.", "venue": "CVPR", "year": 2023, "type": "代表研究", "org": "北京大学 (王鹤团队)", "sub_dir": "跨千类物体的通用五指灵巧抓取", "purpose": "克服灵巧手高自由度搜索空间庞大、传统方法仅能针对少数已知物体抓取的局限，实现面向数千种物体的通用抓取。", "method": "采用“多样化静态抓取姿态生成 + 目标条件强化学习执行策略”两阶段框架，结合课程学习提升跨类别泛化率。", "companies": "银河通用、灵巧手抓取算法研发企业", "app": "多品类异形物体的五指仿生通用抓取", "url": "https://arxiv.org/abs/2303.00938", "ref_id": "arXiv:2303.00938", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2303.00938"}, {"id": 106, "dir": "D10", "short": "DexCap", "title": "DexCap: Scalable and Portable Mocap Data Collection System for Dexterous Manipulation", "authors": "Wang, C., Shi, H., Wang, W., et al.", "venue": "RSS", "year": 2024, "type": "代表研究", "org": "斯坦福大学 (SVL / 李飞飞团队)", "sub_dir": "便携式人手动作捕捉与灵巧模仿学习", "purpose": "降低多指灵巧手双臂高质量人类示范的采集门槛，解决传统外骨骼昂贵笨重、光学动捕受限于固定场地的问题。", "method": "结合电磁追踪手套与胸挂 RGB-D 相机构建便携式手部点云动捕系统，配合 DexIL 算法从人手数据高效迁移至灵巧手。", "companies": "灵巧手数采硬件厂商与人形精细操作团队", "app": "双灵巧手倒水、开盖、工具使用等精细日常任务的低成本数采与训练", "url": "https://arxiv.org/abs/2403.07788", "ref_id": "arXiv:2403.07788", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2403.07788"}, {"id": 107, "dir": "D10", "short": "TacSL", "title": "TacSL: A Library for Visuotactile Sensor Simulation and Learning", "authors": "Akinola, I., Xu, J., Carius, J., Fox, D., & Narang, Y.", "venue": "IEEE T-RO", "year": 2024, "type": "代表研究", "org": "NVIDIA Research", "sub_dir": "GPU 加速视触觉仿真与学习库", "purpose": "解决视触觉传感器在物理仿真中缺乏高速、高保真弹性形变与剪切力场模拟导致无法大规模仿真训练的问题。", "method": "在 GPU 物理引擎上实现解析弹性软接触、切向力场与光学视触觉图像同步渲染，并在精密插销任务中验证 Sim-to-Real。", "companies": "NVIDIA（已集成至 Isaac 生态）、工业精密装配团队", "app": "精密轴孔装配、电子插接与触觉引导盲插任务的纯仿真策略训练", "url": "https://arxiv.org/abs/2408.06506", "ref_id": "arXiv:2408.06506", "landmark": true, "pdf_url": "https://arxiv.org/pdf/2408.06506"}, {"id": 108, "dir": "D10", "short": "DexMimicGen", "title": "DexMimicGen: Automated Data Generation for Bimanual Dexterous Manipulation via Imitation Learning", "authors": "Jiang, Z., Xie, Y., Lin, K., et al.", "venue": "IEEE ICRA", "year": 2025, "type": "代表研究", "org": "NVIDIA / UT Austin", "sub_dir": "双臂灵巧手示范数据自动化扩增", "purpose": "将少样本轨迹扩增技术从单臂平行夹爪拓展至高自由度双臂灵巧手及人形上肢协同任务。", "method": "支持同步与异步双臂子任务调度及多指抓取对齐，仅凭少量人类 VR 示范即可在仿真中自动生成数万条双臂灵巧轨迹。", "companies": "NVIDIA、双臂人形机器人算法团队", "app": "双臂灵巧手协同装配、递交与容器操作的仿真训练数据批量生产", "url": "https://arxiv.org/abs/2410.24185", "ref_id": "arXiv:2410.24185", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2410.24185"}, {"id": 109, "dir": "D10", "short": "Sim-to-Real RL Survey", "title": "A Survey of Sim-to-Real Methods in RL: Progress, Prospects and Challenges with Foundation Models", "authors": "Da, L., Turnau, J., Kutralingam, T. P., et al.", "venue": "arXiv Survey", "year": 2025, "type": "权威综述", "org": "亚利桑那州立大学等", "sub_dir": "基础模型时代 Sim-to-Real 迁移综述", "purpose": "从马尔可夫决策过程（MDP）要素出发，系统总结域随机化、系统辨识与基础模型辅助 Sim-to-Real 迁移的最新方法。", "method": "按状态、动作、转移动力学与奖励四要素拆解迁移鸿沟，重点分析视觉基础模型与世界模型在弥合跨域差距中的作用。", "companies": "仿真训练与真机部署工程团队", "app": "各类移动操作、四足与灵巧手策略的 Sim-to-Real 工程落地指南", "url": "https://arxiv.org/abs/2502.13187", "ref_id": "arXiv:2502.13187", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2502.13187"}, {"id": 110, "dir": "D10", "short": "Dexterous IL Survey", "title": "Dexterous Manipulation through Imitation Learning: A Survey", "authors": "An, S., Meng, Z., Tang, C., et al.", "venue": "IEEE TASE", "year": 2025, "type": "权威综述", "org": "学术界联合综述团队", "sub_dir": "多指灵巧手模仿学习专题综述", "purpose": "系统梳理人手遥操作采集、跨形态运动重定向（Retargeting）以及多指模仿学习策略算法的全链路技术。", "method": "对比视觉动捕、数据手套与外骨骼数采方案的精度与成本，总结触觉融合与泛化能力提升的研究重点。", "companies": "灵巧手本体厂商与具身数据采集方案商", "app": "多指灵巧手硬件选型、遥操作数采系统搭建与策略研发参考", "url": "https://arxiv.org/abs/2504.03515", "ref_id": "arXiv:2504.03515", "landmark": false, "pdf_url": "https://arxiv.org/pdf/2504.03515"}]};
+const dirMap = Object.fromEntries(DATA.directions.map(d => [d.id, d]));
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function typeBadge(p) {
+  let cls = "badge";
+  if (p.type === "经典奠基") cls += " badge-classic";
+  else if (p.type === "权威综述") cls += " badge-survey";
+  let html = `<span class="${cls}">${esc(p.type)}</span>`;
+  if (p.landmark) html += `<span class="badge badge-landmark">标杆</span>`;
+  return html;
+}
+
+function renderCompanyLinks(links) {
+  return links.map(item => {
+    if (item.url) {
+      return `<a class="comp-link" href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.label)}<span class="comp-arrow">↗</span></a>`;
+    }
+    return `<span class="comp-name">${esc(item.label)}</span>`;
+  }).join(" / ");
+}
+
+function renderMetrics() {
+  const total = DATA.papers.length;
+  const surveys = DATA.papers.filter(p => p.type === "权威综述").length;
+  const recent = DATA.papers.filter(p => p.year >= 2024).length;
+  const landmarks = DATA.papers.filter(p => p.landmark).length;
+  document.getElementById("metricsBar").innerHTML = `
+    <div class="metric-card"><div class="metric-val">${total} 篇</div><div class="metric-label">核验学术文献（含 ${landmarks} 篇核心标杆 · ${surveys} 篇权威综述）</div></div>
+    <div class="metric-card"><div class="metric-val">${DATA.directions.length} 个</div><div class="metric-label">移动机器人与具身智能核心技术方向</div></div>
+    <div class="metric-card"><div class="metric-val">${DATA.industries.length} 大类</div><div class="metric-label">工业、仓储、家庭、商业、医疗与特种落地行业</div></div>
+    <div class="metric-card"><div class="metric-val">${recent} 篇</div><div class="metric-label">2024–2025 年最新顶会与前沿工作占比 ${Math.round(recent/total*100)}%</div></div>
+  `;
+}
+
+function buildPaperRows(papers, showDirCol, idPrefix) {
+  return papers.map(p => {
+    const d = dirMap[p.dir];
+    const colspan = showDirCol ? 7 : 6;
+    const scholarUrl = "https://scholar.google.com/scholar?q=" + encodeURIComponent(p.title);
+    const githubUrl = "https://github.com/search?q=" + encodeURIComponent(p.short + " robotics") + "&type=repositories";
+    const rowIdAttr = idPrefix ? `id="${idPrefix}-${p.id}"` : "";
+    return `
+      <tr class="paper-row" ${rowIdAttr} data-pid="${p.id}">
+        <td>${p.id}</td>
+        <td>
+          <div class="p-short">${esc(p.short)}</div>
+          <div class="p-meta">${esc(p.venue)} · ${p.year}</div>
+          <div style="margin-top:4px;">${typeBadge(p)}</div>
+        </td>
+        ${showDirCol ? `<td><div style="font-weight:500;color:var(--text);">${esc(d.code)} ${esc(d.name)}</div><div class="p-meta">${esc(p.sub_dir)}</div></td>` : `<td><div style="font-weight:500;color:var(--text);">${esc(p.sub_dir)}</div></td>`}
+        <td>${esc(p.purpose)}</td>
+        <td>
+          <div style="color:var(--text);font-weight:500;">${esc(p.org)}</div>
+          <div class="p-meta">${esc(p.companies)}</div>
+        </td>
+        <td>${esc(p.app)}</td>
+        <td>
+          <div class="link-stack">
+            <a class="ext-link" href="${esc(p.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(p.ref_id)} ↗</a>
+            ${p.pdf_url ? `<a class="ext-link-muted" href="${esc(p.pdf_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">PDF 全文 ↗</a>` : ""}
+          </div>
+        </td>
+      </tr>
+      <tr class="detail-row" data-detail-for="${p.id}">
+        <td colspan="${colspan}">
+          <div class="detail-box">
+            <div class="detail-full detail-title">${esc(p.title)}</div>
+            <div class="detail-full"><span class="detail-k">作者：</span>${esc(p.authors)}（${esc(p.venue)}, ${p.year}）</div>
+            <div><span class="detail-k">细分方向：</span>${esc(p.sub_dir)}</div>
+            <div><span class="detail-k">主要机构与关联企业：</span>${esc(p.org)} ｜ ${esc(p.companies)}</div>
+            <div class="detail-full"><span class="detail-k">研究目的：</span>${esc(p.purpose)}</div>
+            <div class="detail-full"><span class="detail-k">核心方法与贡献：</span>${esc(p.method)}</div>
+            <div class="detail-full"><span class="detail-k">实际应用场景：</span>${esc(p.app)}</div>
+            <div class="detail-links">
+              <a class="action-link primary" href="${esc(p.url)}" target="_blank" rel="noopener">论文原文（${esc(p.ref_id)}）↗</a>
+              ${p.pdf_url ? `<a class="action-link" href="${esc(p.pdf_url)}" target="_blank" rel="noopener">PDF 全文直达 ↗</a>` : ""}
+              <a class="action-link" href="${esc(githubUrl)}" target="_blank" rel="noopener">GitHub 代码检索 ↗</a>
+              <a class="action-link" href="${esc(scholarUrl)}" target="_blank" rel="noopener">Google Scholar 引用 ↗</a>
+            </div>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function findPaperForLandmark(dirId, label) {
+  const dp = DATA.papers.filter(p => p.dir === dirId);
+  const firstToken = label.split("/")[0].trim().toLowerCase();
+  return dp.find(p => p.short.toLowerCase().includes(firstToken) || firstToken.includes(p.short.toLowerCase()))
+      || dp.find(p => p.title.toLowerCase().includes(firstToken))
+      || dp.find(p => p.landmark)
+      || dp[0];
+}
+
+function renderDirections() {
+  const sideNav = document.getElementById("sideNav");
+  const dirList = document.getElementById("dirList");
+
+  sideNav.innerHTML = DATA.directions.map(d => `
+    <a class="side-link" href="#dir-${d.id}">
+      <span class="side-code">${d.code}</span>
+      <span>${esc(d.name)}</span>
+    </a>
+  `).join("");
+
+  dirList.innerHTML = DATA.directions.map((d, idx) => {
+    const dp = DATA.papers.filter(p => p.dir === d.id);
+    const expanded = idx === 0;
+    return `
+      <article class="dir-card" id="dir-${d.id}">
+        <div class="dir-head">
+          <div>
+            <div class="dir-title-row">
+              <span class="dir-num">${d.code}</span>
+              <h2 class="dir-name">${esc(d.name)}</h2>
+            </div>
+            <div class="dir-en">${esc(d.en)}</div>
+          </div>
+          <div class="dir-head-right">
+            <span class="count-pill">${dp.length} 篇支撑论文</span>
+            <button class="filter-jump-btn" data-db-dir="${d.id}">总库筛选 ↗</button>
+          </div>
+        </div>
+
+        <p class="dir-desc">${esc(d.summary)}</p>
+        <div class="dir-problem"><strong>核心研究问题：</strong>${esc(d.core_problem)}</div>
+
+        <div class="overview-grid">
+          <div class="ov-box">
+            <div class="ov-label">代表性标杆工作（点击定位论文）</div>
+            <div class="pill-wrap">
+              ${d.landmarks.map(l => {
+                const mp = findPaperForLandmark(d.id, l);
+                return `<button class="pill pill-clickable" data-locate-dir="${d.id}" data-locate-pid="${mp ? mp.id : ""}">${esc(l)}</button>`;
+              }).join("")}
+            </div>
+          </div>
+          <div class="ov-box">
+            <div class="ov-label">对应企业与典型产品（点击访问官网）</div>
+            <ul class="comp-list">
+              ${d.companies.map(c => `<li>${renderCompanyLinks(c.links)}（${esc(c.region)}）：${esc(c.product)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="ov-box">
+            <div class="ov-label">实际应用场景</div>
+            <ul class="app-list">
+              ${d.applications.map(a => `<li>${esc(a)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+
+        <div class="papers-toggle-bar">
+          <button class="toggle-btn" data-toggle-dir="${d.id}">
+            <span>${expanded ? "收起" : "展开"}该方向全部 ${dp.length} 篇支撑论文</span>
+          </button>
+          <span style="font-size:12px;color:var(--text-muted);">点击表内任意行展开核心方法与原文 / PDF / 代码 / Scholar 链接</span>
+        </div>
+
+        <div class="papers-wrap ${expanded ? "" : "collapsed"}" id="wrap-${d.id}">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:42px;">#</th>
+                <th style="width:145px;">工作简称 / 出处</th>
+                <th style="width:145px;">细分方向</th>
+                <th>研究目的</th>
+                <th style="width:165px;">机构 / 关联企业</th>
+                <th style="width:160px;">实际应用</th>
+                <th style="width:94px;">直达链接</th>
+              </tr>
+            </thead>
+            <tbody>${buildPaperRows(dp, false, "dirrow")}</tbody>
+          </table>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  dirList.querySelectorAll("[data-toggle-dir]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-toggle-dir");
+      const wrap = document.getElementById("wrap-" + id);
+      const isCollapsed = wrap.classList.toggle("collapsed");
+      const count = DATA.papers.filter(p => p.dir === id).length;
+      btn.querySelector("span").textContent = (isCollapsed ? "展开" : "收起") + `该方向全部 ${count} 篇支撑论文`;
+    });
+  });
+
+  dirList.querySelectorAll("[data-locate-pid]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const dirId = btn.getAttribute("data-locate-dir");
+      const pid = btn.getAttribute("data-locate-pid");
+      const wrap = document.getElementById("wrap-" + dirId);
+      if (wrap && wrap.classList.contains("collapsed")) {
+        wrap.classList.remove("collapsed");
+        const count = DATA.papers.filter(p => p.dir === dirId).length;
+        const tbtn = document.querySelector(`[data-toggle-dir="${dirId}"] span`);
+        if (tbtn) tbtn.textContent = `收起该方向全部 ${count} 篇支撑论文`;
+      }
+      const row = document.getElementById("dirrow-" + pid);
+      if (row) {
+        const detail = row.nextElementSibling;
+        if (detail && detail.classList.contains("detail-row")) detail.classList.add("open");
+        row.scrollIntoView({ behavior: "smooth", block: "center" });
+        row.classList.add("flash");
+        setTimeout(() => row.classList.remove("flash"), 1600);
+      }
+    });
+  });
+
+  dirList.querySelectorAll("[data-db-dir]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const dirId = btn.getAttribute("data-db-dir");
+      document.getElementById("filterDir").value = dirId;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("filterType").value = "";
+      document.getElementById("filterYear").value = "";
+      document.getElementById("filterLandmark").checked = false;
+      renderDatabase();
+      switchTab("database");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+}
+
+function renderIndustries() {
+  const indGrid = document.getElementById("indGrid");
+  indGrid.innerHTML = DATA.industries.map(ind => {
+    const paperCount = DATA.papers.filter(p => ind.tech_dirs.includes(p.dir)).length;
+    return `
+      <article class="ind-card">
+        <div class="ind-head">
+          <div>
+            <h3>${esc(ind.name)}</h3>
+            <div class="en">${esc(ind.en)}</div>
+          </div>
+          <span class="count-pill">关联 ${paperCount} 篇论文</span>
+        </div>
+        <p class="ind-scale">${esc(ind.scale)}</p>
+        <div>
+          <div class="ov-label">代表企业与平台（点击访问官网）</div>
+          <div class="pill-wrap">
+            ${ind.company_links.map(c => c.url
+              ? `<a class="pill pill-clickable" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}<span class="comp-arrow">↗</span></a>`
+              : `<span class="pill">${esc(c.label)}</span>`
+            ).join("")}
+          </div>
+        </div>
+        <div>
+          <div class="ov-label">典型落地场景</div>
+          <ul class="app-list">
+            ${ind.scenarios.map(s => `<li>${esc(s)}</li>`).join("")}
+          </ul>
+        </div>
+        <div>
+          <div class="ov-label">核心支撑技术方向（点击跳转）</div>
+          <div class="pill-wrap">
+            ${ind.tech_dirs.map(did => {
+              const d = dirMap[did];
+              return `<a class="dir-jump" data-jump-dir="${did}">${d.code} ${esc(d.name)}</a>`;
+            }).join("")}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  indGrid.querySelectorAll("[data-jump-dir]").forEach(el => {
+    el.addEventListener("click", () => {
+      const did = el.getAttribute("data-jump-dir");
+      switchTab("directions");
+      const wrap = document.getElementById("wrap-" + did);
+      if (wrap && wrap.classList.contains("collapsed")) {
+        wrap.classList.remove("collapsed");
+        const btn = document.querySelector(`[data-toggle-dir="${did}"] span`);
+        const count = DATA.papers.filter(p => p.dir === did).length;
+        if (btn) btn.textContent = `收起该方向全部 ${count} 篇支撑论文`;
+      }
+      const target = document.getElementById("dir-" + did);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+}
+
+function renderDatabase() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const dir = document.getElementById("filterDir").value;
+  const type = document.getElementById("filterType").value;
+  const year = document.getElementById("filterYear").value;
+  const onlyLandmark = document.getElementById("filterLandmark").checked;
+
+  const filtered = DATA.papers.filter(p => {
+    if (dir && p.dir !== dir) return false;
+    if (type && p.type !== type) return false;
+    if (onlyLandmark && !p.landmark) return false;
+    if (year === "older" && p.year > 2022) return false;
+    if (year && year !== "older" && String(p.year) !== year) return false;
+    if (q) {
+      const d = dirMap[p.dir];
+      const hay = [p.short, p.title, p.authors, p.venue, p.org, p.sub_dir, p.purpose, p.method, p.companies, p.app, d.name].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("dbCount").textContent = `当前显示 ${filtered.length} / ${DATA.papers.length} 篇文献`;
+  document.getElementById("dbBody").innerHTML = filtered.length
+    ? buildPaperRows(filtered, true, "dbrow")
+    : `<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--text-muted);">未找到匹配的文献，请调整筛选条件。</td></tr>`;
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + tabName));
+}
+
+// Delegated row expand/collapse across all tables
+document.addEventListener("click", (e) => {
+  if (e.target.closest("a")) return;
+  const row = e.target.closest("tr.paper-row");
+  if (!row) return;
+  const detail = row.nextElementSibling;
+  if (detail && detail.classList.contains("detail-row")) {
+    detail.classList.toggle("open");
+  }
+});
+
+// Init
+renderMetrics();
+renderDirections();
+renderIndustries();
+
+const filterDir = document.getElementById("filterDir");
+DATA.directions.forEach(d => {
+  const opt = document.createElement("option");
+  opt.value = d.id;
+  opt.textContent = `${d.code} ${d.name}`;
+  filterDir.appendChild(opt);
+});
+renderDatabase();
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+["searchInput", "filterDir", "filterType", "filterYear", "filterLandmark"].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener(id === "searchInput" ? "input" : "change", renderDatabase);
+});
+
+document.getElementById("btnResetFilters").addEventListener("click", () => {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("filterDir").value = "";
+  document.getElementById("filterType").value = "";
+  document.getElementById("filterYear").value = "";
+  document.getElementById("filterLandmark").checked = false;
+  renderDatabase();
+});
+
+document.getElementById("btnExpandAll").addEventListener("click", () => {
+  DATA.directions.forEach(d => {
+    const wrap = document.getElementById("wrap-" + d.id);
+    if (wrap) wrap.classList.remove("collapsed");
+    const count = DATA.papers.filter(p => p.dir === d.id).length;
+    const btn = document.querySelector(`[data-toggle-dir="${d.id}"] span`);
+    if (btn) btn.textContent = `收起该方向全部 ${count} 篇支撑论文`;
+  });
+});
+
+document.getElementById("btnCollapseAll").addEventListener("click", () => {
+  DATA.directions.forEach(d => {
+    const wrap = document.getElementById("wrap-" + d.id);
+    if (wrap) wrap.classList.add("collapsed");
+    const count = DATA.papers.filter(p => p.dir === d.id).length;
+    const btn = document.querySelector(`[data-toggle-dir="${d.id}"] span`);
+    if (btn) btn.textContent = `展开该方向全部 ${count} 篇支撑论文`;
+  });
+});
+</script>
+</body>
+</html>
