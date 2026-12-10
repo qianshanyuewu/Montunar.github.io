@@ -2,6 +2,18 @@ import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { load } from 'cheerio';
 const base = '/Montunar.github.io/';
+test('the project plan opens with the keyboard and closes from the same milestone', async ({ page }) => {
+  await page.goto('who-i-am/');
+  const toggle = page.locator('.plan-disclosure > summary');
+  const plan = page.locator('#scene-guard-plan');
+  await expect(plan).toBeHidden();
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(plan.getByRole('heading', { name: '文献依据' })).toBeVisible();
+  await toggle.click();
+  await expect(plan).toBeHidden();
+});
+
 test('the cover has no navigation menu and opens the journal with all four section links', async ({
   page,
 }) => {

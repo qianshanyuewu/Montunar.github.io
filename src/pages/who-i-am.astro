@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SceneGuardProject from '../components/SceneGuardProject.astro';
 ---
 
 <Base title="Who i am">
@@ -7,6 +8,7 @@ import Base from '../layouts/Base.astro';
     <h1 class="sr-only">Who i am</h1>
     <section>
       <h2>Projects</h2>
+      <SceneGuardProject />
     </section>
     <section>
       <h2>Technical Skills</h2>
@@ -30,5 +32,11 @@ import Base from '../layouts/Base.astro';
     font-size: 1.25rem;
     font-variant-caps: small-caps;
     line-height: 1.2;
+  }
+  @media (max-width: 540px) {
+    /* Leave room for the blog's fixed reading controls. */
+    .resume {
+      padding-inline-end: 2.25rem;
+    }
   }
 </style>

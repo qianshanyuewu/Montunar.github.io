@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>大模型 3D 建模与 3D Agent 研究方向、岗位与产业应用全景图谱</title>
+<style>
+  :root {
+    --bg: #F8F9FA;
+    --surface: #FFFFFF;
+    --surface-subtle: #F3F4F6;
+    --border: #E5E7EB;
+    --border-strong: #D1D5DB;
+    --text: #111827;
+    --text-secondary: #4B5563;
+    --text-muted: #6B7280;
+    --accent: #1D4ED8;
+    --accent-soft: #EFF6FF;
+    --accent-border: #BFDBFE;
+    --tag-bg: #F3F4F6;
+    --tag-text: #374151;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .brand h1 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .brand p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: inline-flex;
+    background: var(--surface-subtle);
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 24px 64px;
+  }
+
+  /* Summary Metrics Bar */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+  }
+  .metric-val {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .metric-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* View Panels */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* View 1: Directions Layout */
+  .dir-layout {
+    display: grid;
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 84px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 8px;
+  }
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    padding: 4px 10px 8px;
+  }
+  .side-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    line-height: 1.4;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .side-link:hover {
+    background: var(--surface-subtle);
+    color: var(--text);
+  }
+  .side-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .side-actions {
+    margin-top: 10px;
+    padding: 10px 10px 2px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .btn-ghost {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.12s ease;
+  }
+  .btn-ghost:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+    background: var(--surface-subtle);
+  }
+
+  /* Direction Cards */
+  .dir-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .dir-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    scroll-margin-top: 86px;
+  }
+  .dir-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .dir-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .dir-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .dir-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .dir-en {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+  .count-pill {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .dir-desc {
+    margin-top: 14px;
+    color: var(--text-secondary);
+    font-size: 13.5px;
+  }
+  .dir-problem {
+    margin-top: 8px;
+    padding: 9px 12px;
+    background: var(--bg);
+    border-left: 3px solid var(--border-strong);
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .dir-problem strong { color: var(--text); font-weight: 600; }
+
+  /* 3-Column Overview Strip */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1.1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .ov-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .ov-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+  .pill-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .comp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12.5px;
+  }
+  .comp-list li { color: var(--text-secondary); }
+  .comp-name { color: var(--text); font-weight: 500; }
+  .app-list {
+    list-style: disc;
+    padding-left: 16px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* Expandable Papers Section inside Direction Card */
+  .papers-toggle-bar {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .toggle-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.12s ease;
+  }
+  .toggle-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-subtle);
+  }
+  .papers-wrap {
+    margin-top: 12px;
+    overflow-x: auto;
+  }
+  .papers-wrap.collapsed { display: none; }
+
+  /* Minimalist Data Table */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.data-table th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 8px 10px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  table.data-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text-secondary);
+  }
+  table.data-table tbody tr.paper-row {
+    cursor: pointer;
+    transition: background 0.1s ease;
+  }
+  table.data-table tbody tr.paper-row:hover {
+    background: #F9FAFB;
+  }
+  .p-short {
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .p-meta {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .badge-classic {
+    background: #FEF3C7;
+    border-color: #FDE68A;
+    color: #92400E;
+  }
+  .badge-bench {
+    background: #ECFDF5;
+    border-color: #A7F3D0;
+    color: #065F46;
+  }
+  .badge-landmark {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    margin-left: 4px;
+  }
+  a.ext-link {
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  a.ext-link:hover { text-decoration: underline; }
+
+  /* Inline Expandable Paper Detail Row */
+  tr.detail-row { display: none; background: #FAFBFD; }
+  tr.detail-row.open { display: table-row; }
+  .detail-box {
+    padding: 12px 14px;
+    border-left: 3px solid var(--accent);
+    font-size: 12.5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+  }
+  .detail-full { grid-column: 1 / -1; }
+  .detail-title {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 13px;
+  }
+  .detail-k {
+    font-weight: 600;
+    color: var(--text);
+    margin-right: 4px;
+  }
+
+  /* View 2 & View 3: Industries & Jobs Grid */
+  .ind-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .ind-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ind-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .ind-head h3 { font-size: 16px; font-weight: 600; color: var(--text); }
+  .ind-head .en { font-size: 12px; color: var(--text-muted); }
+  .ind-scale { font-size: 13px; color: var(--text-secondary); }
+  .dir-jump {
+    display: inline-block;
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .dir-jump:hover { background: #DBEAFE; }
+
+  .job-advice {
+    padding: 10px 12px;
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+  .job-advice strong { color: var(--text); font-weight: 600; }
+  .demand-pill {
+    font-size: 11.5px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* View 4: Full 80-Paper Database */
+  .filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1 1 260px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+  .filter-select {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12.5px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+  .db-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .db-status {
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .db-scroll { overflow-x: auto; }
+
+  /* View 5: Evolution Timeline Tree */
+  .tl-header-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .tl-header-card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .tl-header-card p {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .tl-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tl-branch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tl-branch-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .tl-branch-btn.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+  .tl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .tl-canvas-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .tl-toolbar {
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tl-scroll {
+    overflow-x: auto;
+    position: relative;
+    background: #FCFCFD;
+  }
+  .tl-stage {
+    position: relative;
+    width: 1480px;
+    height: 705px;
+  }
+  .tl-era-band {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-right: 1px dashed #E5E7EB;
+    pointer-events: none;
+  }
+  .tl-era-band:nth-child(even) { background: rgba(243, 244, 246, 0.35); }
+  .tl-era-label {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+  .tl-era-sub {
+    display: block;
+    font-weight: 400;
+    font-size: 10.5px;
+    color: #9CA3AF;
+  }
+  .tl-svg {
+    position: absolute;
+    inset: 0;
+    width: 1480px;
+    height: 705px;
+    pointer-events: none;
+  }
+  .tl-edge {
+    fill: none;
+    stroke-width: 2.2;
+    transition: opacity 0.2s ease, stroke-width 0.2s ease;
+  }
+  .tl-edge.dashed { stroke-dasharray: 5 4; }
+  .tl-edge.dim { opacity: 0.14; }
+  .tl-edge.hl { stroke-width: 3.2; opacity: 1; }
+  .tl-edge-label {
+    font-size: 10.5px;
+    fill: #6B7280;
+    font-weight: 500;
+  }
+  .tl-node {
+    position: absolute;
+    width: 196px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-left-width: 4px;
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.2s ease, border-color 0.15s ease;
+  }
+  .tl-node:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(17, 24, 39, 0.08);
+    z-index: 10;
+  }
+  .tl-node.selected {
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.18), 0 6px 14px rgba(17, 24, 39, 0.1);
+    z-index: 12;
+  }
+  .tl-node.dim { opacity: 0.22; }
+  .tl-node-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 3px;
+  }
+  .tl-node-date {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .tl-node-tag {
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 500;
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+  }
+  .tl-node-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .tl-node-desc {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+  .tl-inspector {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+  }
+  .tl-ins-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .tl-ins-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .tl-ins-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+  .tl-ins-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tl-ins-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .tl-ins-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .tl-ins-box h4 {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .tl-ins-box p {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  /* Walkthrough Bridge Card (Home) */
+  .bridge-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 22px;
+  }
+  .bridge-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .bridge-top h2 {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .bridge-top p {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .bridge-prompt {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .bridge-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .bridge-step {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .bridge-step-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .bridge-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--text);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .bridge-step p {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .bridge-dirs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+  .bridge-chip {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .bridge-chip:hover { background: var(--accent-soft); border-color: var(--accent-border); }
+  .bridge-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .bridge-note {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .bridge-note strong { color: var(--text); }
+  .note-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+  .tl-rel-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: var(--text-secondary);
+  }
+  .tl-rel-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tl-line-sample {
+    width: 22px;
+    height: 0;
+    border-top: 2px solid #475569;
+    display: inline-block;
+  }
+  .tl-line-sample.dashed { border-top-style: dashed; }
+
+  @media (max-width: 1024px) {
+    .dir-layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .ind-grid { grid-template-columns: 1fr; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .tl-ins-grid { grid-template-columns: 1fr; }
+    .bridge-steps { grid-template-columns: repeat(2, 1fr); }
+    .bridge-footer { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .bridge-steps { grid-template-columns: 1fr; }
+  }
+</style>
+<meta name="description" content="从八个技术方向探索大模型 3D 建模与 3D Agent，按岗位和行业查阅 86 篇相关文献。" />
+<link rel="canonical" href="https://qianshanyuewu.github.io/Montunar.github.io/posts/3d-modeling-agent-exploration/" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>大模型 3D 建模与 3D Agent 研究方向、岗位与产业全景图谱</h1>
+      <p>8 大技术方向 · 6 大应用行业 · 6 类核心招聘岗位 · 86 篇核验学术文献（点击任意论文行可展开完整信息）</p>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="directions">技术方向全景（8）</button>
+      <button class="tab-btn" data-tab="timeline">演进时间线（分叉树）</button>
+      <button class="tab-btn" data-tab="jobs">招聘岗位与要求（6）</button>
+      <button class="tab-btn" data-tab="industries">应用行业反查（6）</button>
+      <button class="tab-btn" data-tab="database">86 篇文献总库</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="metrics" id="metricsBar"></section>
+
+  <!-- VIEW 1: 8 Technical Directions -->
+  <section class="view active" id="view-directions">
+    <!-- Walkthrough Bridge Card -->
+    <div class="bridge-card">
+      <div class="bridge-top">
+        <div>
+          <h2>一图看懂八大方向分工：任务 → 资产 → 布局 → 执行 → 验收</h2>
+          <p>用一句具体需求串起全文，区分「生成模型」「检索复用」「3D Agent」与「引擎态验收」各自解决的问题</p>
+        </div>
+        <div class="bridge-prompt">贯穿示例：「给已有房间加一张书桌，放在窗边，保留从门口到床边的通道。」</div>
+      </div>
+
+      <div class="bridge-steps">
+        <div class="bridge-step">
+          <div>
+            <div class="bridge-step-head"><span class="bridge-num">1</span>获得资产（桌子从哪来）</div>
+            <p style="margin-top:6px;">优先<strong>检索与复用已有资产库</strong>（如 Holodeck 从 Objaverse 取资产），或按交付要求生成网格与材质；若要求桌宽后续可调，则保留参数化代码。</p>
+          </div>
+          <div class="bridge-dirs">
+            <a class="bridge-chip" data-jump-dir="D1">D1 程序化</a>
+            <a class="bridge-chip" data-jump-dir="D3">D3 参数CAD</a>
+            <a class="bridge-chip" data-jump-dir="D5">D5 原生网格</a>
+            <a class="bridge-chip" data-jump-dir="D6">D6 生成基座</a>
+            <a class="bridge-chip" data-jump-dir="D7">D7 材质部件</a>
+          </div>
+        </div>
+
+        <div class="bridge-step">
+          <div>
+            <div class="bridge-step-head"><span class="bridge-num">2</span>理解与布局（放哪、朝哪）</div>
+            <p style="margin-top:6px;">识别窗、床和门的空间位置与语义，确定书桌尺度、朝向，以及不阻挡“门口→床边”通道的可摆放区域与几何约束。</p>
+          </div>
+          <div class="bridge-dirs">
+            <a class="bridge-chip" data-jump-dir="D4">D4 场景布局</a>
+            <a class="bridge-chip" data-jump-dir="D8">D8 空间理解</a>
+          </div>
+        </div>
+
+        <div class="bridge-step">
+          <div>
+            <div class="bridge-step-head"><span class="bridge-num">3</span>执行与纠错（怎样改完）</div>
+            <p style="margin-top:6px;">Agent 调用 Blender / Unity / UE 接口放置书桌，读取渲染图与代码/引擎执行反馈，发现穿模、悬空或朝向错误时增量重摆。</p>
+          </div>
+          <div class="bridge-dirs">
+            <a class="bridge-chip" data-jump-dir="D2">D2 3D Agent 与闭环编辑</a>
+          </div>
+        </div>
+
+        <div class="bridge-step">
+          <div>
+            <div class="bridge-step-head"><span class="bridge-num">4</span>验收与防误伤（改对了吗）</div>
+            <p style="margin-top:6px;">核验书桌是否靠窗、桌脚是否着地、通道是否可走（NavMesh/碰撞），以及<strong>原有家具是否被意外误改</strong>（Code4Scene 报告完全恢复目标的编辑中仍有 34.2% 误伤其他对象）。</p>
+          </div>
+          <div class="bridge-dirs">
+            <span style="font-size:11px;color:var(--text-muted);">贯穿各方向 · 决定系统能否交付与论文评测指标</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bridge-footer">
+        <div class="bridge-note">
+          <strong>核心分工：</strong>生成模型与资产检索解决<strong>「桌子从哪里来」</strong>，3D Agent 解决<strong>「怎样把这次修改做完」</strong>，引擎原生状态与约束校验帮助判断<strong>「究竟改对了什么、有没有误伤其他对象」</strong>。
+        </div>
+        <div class="bridge-note">
+          <strong>选题实验设计参考：</strong>在相同调用预算下，对比「仅看渲染图」「仅查引擎状态」「两者结合」三种方案，同时记录<strong>目标完成率</strong>与<strong>无关对象误改率</strong>（参考 Code4Scene）。
+        </div>
+      </div>
+    </div>
+
+    <div class="dir-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">技术方向目录</div>
+        <div id="sideNav"></div>
+        <div class="side-actions">
+          <button class="btn-ghost" id="btnExpandAll">展开全部方向论文</button>
+          <button class="btn-ghost" id="btnCollapseAll">收起全部方向论文</button>
+        </div>
+      </aside>
+      <div class="dir-list" id="dirList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 1.5: Evolution Timeline Tree -->
+  <section class="view" id="view-timeline">
+    <div class="tl-header-card">
+      <div>
+        <h2>3D 建模与 3D Agent 技术演进分叉树（2018 → 2026）</h2>
+        <p>从左到右按时间推进，展示四大核心分支如何分化、BlenderGym 如何在 2025 成为关键分叉枢纽，以及 2026 底层 3D 生成模型如何向 Agent 编排汇流。</p>
+      </div>
+      <div class="tl-legend" id="tlLegend"></div>
+    </div>
+
+    <div class="tl-canvas-card">
+      <div class="tl-toolbar">
+        <div class="tl-rel-legend">
+          <span class="tl-rel-item"><span class="tl-line-sample"></span>实线：直接方法/闭环演进</span>
+          <span class="tl-rel-item"><span class="tl-line-sample dashed"></span>虚线：数据 / 资产检索 / 基准评测 / 工具依赖（箭头旁标注具体关系）</span>
+        </div>
+        <span id="tlSelectionHint">当前选中：BlenderGym（3D 图形编辑重要评测节点）</span>
+      </div>
+      <div class="tl-scroll" id="tlScroll">
+        <div class="tl-stage" id="tlStage"></div>
+      </div>
+    </div>
+
+    <div class="tl-inspector" id="tlInspector"></div>
+  </section>
+
+  <!-- VIEW 2: 6 Core Job Roles -->
+  <section class="view" id="view-jobs">
+    <div class="note-banner">
+      <strong>说明：</strong>本页聚焦各岗位的典型职责、技能栈与对应研究方向，供能力对标与备战参考；各卡片标签为定性定位，未基于特定地区或时间段的招聘数量统计样本。
+    </div>
+    <div class="ind-grid" id="jobGrid"></div>
+  </section>
+
+  <!-- VIEW 3: 6 Industries -->
+  <section class="view" id="view-industries">
+    <div class="note-banner">
+      <strong>口径说明：</strong>各行业卡片右上角的文献数为“所关联技术方向收录论文的合集”（并非仅限该单一行业的应用论文）；每张卡片另列有公开可查的产品或生产案例供参考。
+    </div>
+    <div class="ind-grid" id="indGrid"></div>
+  </section>
+
+  <!-- VIEW 4: 86 Papers Database -->
+  <section class="view" id="view-database">
+    <div class="filter-bar">
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索论文简称、细分方向、研究目的、企业、应用场景、作者或会议..." />
+      <select class="filter-select" id="filterDir"><option value="">全部技术方向</option></select>
+      <select class="filter-select" id="filterType">
+        <option value="">全部文献类型</option>
+        <option value="经典奠基">经典奠基</option>
+        <option value="代表研究">代表研究</option>
+        <option value="数据与基准">数据与基准</option>
+      </select>
+      <select class="filter-select" id="filterYear">
+        <option value="">全部年份</option>
+        <option value="2026">2026</option>
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="older">2022 及以前</option>
+      </select>
+      <label class="check-label">
+        <input type="checkbox" id="filterLandmark" /> 仅看标杆工作
+      </label>
+      <button class="btn-ghost" style="width:auto;" id="btnResetFilters">重置</button>
+    </div>
+    <div class="db-card">
+      <div class="db-status">
+        <span id="dbCount">共 86 篇文献</span>
+        <span>提示：点击任意行展开研究目的、核心方法与文献全称</span>
+      </div>
+      <div class="db-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:46px;">#</th>
+              <th style="width:155px;">工作简称 / 出处</th>
+              <th style="width:165px;">所属与细分方向</th>
+              <th>研究目的（解决什么问题）</th>
+              <th style="width:165px;">机构 / 关联企业</th>
+              <th style="width:165px;">实际应用场景</th>
+              <th style="width:88px;">原文</th>
+            </tr>
+          </thead>
+          <tbody id="dbBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DATA = {"directions":[{"id":"D1","code":"01","name":"程序化 3D 建模与代码生成（Blender / DSL）","en":"Procedural 3D Modeling & Program Synthesis","summary":"利用大语言模型或神经程序合成器输出可执行的三维建模代码（如 Blender Python、领域特定语言 DSL 或 CSG 布尔程序），生成结构清晰、参数可调且便于二次编辑的三维资产与环境。","core_problem":"如何在缺乏大规模“文本-建模代码”配对数据的前提下，将高层语义或三维几何准确映射为结构化、无语法错误且拓扑合理的程序化建模脚本。","landmarks":["Infinigen","3D-GPT","ShapeCoder","MeshCoder"],"companies":[{"name":"SideFX (Houdini) / Blender 生态","region":"欧美","product":"程序化节点与 Python 脚本三维内容生成管线"},{"name":"Epic Games / Unity","region":"美国","product":"PCG 程序化内容生成框架与大世界构建工具"},{"name":"腾讯 IEG / 网易雷火与伏羲","region":"中国","product":"游戏关卡与建筑资产的 AI 程序化生产管线"},{"name":"NVIDIA Omniverse","region":"美国","product":"基于 OpenUSD 的程序化合成场景与数据工厂"}],"applications":["游戏大世界与关卡程序化生产（PCG）","合成数据引擎与大规模三维训练集构造","建筑与工业结构化资产快速原型","可参数化二次编辑的 3D 模型库建设"],"industries":["I1","I2","I3","I5"]},{"id":"D2","code":"02","name":"3D Agent、多轮视觉反馈编辑与推理期搜索","en":"3D Agents, Visual-Feedback Editing & Test-Time Scaling","summary":"将多模态大模型（VLM）接入三维软件沙盒（如 Blender、CAD 内核或引擎），构建“规划-写代码-多视角渲染-视觉诊断-局部修改”的闭环智能体，并结合推理期搜索与强化学习持续提升建模精度。","core_problem":"如何克服模型单次生成时的空间数值偏差与长程编辑状态漂移，使智能体能够通过多视角渲染与工具反馈实现精准的局部非破坏性修改。","landmarks":["BlenderAlchemy","SceneCraft","BlenderGym","LL3M / 3D-Generalist"],"companies":[{"name":"Google DeepMind / OpenAI","region":"美国","product":"多模态空间推理与代码-视觉闭环后训练体系"},{"name":"字节跳动 Seed / 腾讯混元","region":"中国","product":"多模态 Agent 与 3D 资产自动质检迭代工作流"},{"name":"米哈游 / 网易游戏 AI Lab","region":"中国","product":"面向美术与技术美术（TA）的 3D 协同编辑智能体"},{"name":"Autodesk AI Lab","region":"美国","product":"面向 Maya / 3ds Max / Fusion 的对话式三维设计助手"}],"applications":["对话式三维资产创作与局部精修","三维资产自动化验收、错误定位与修复","多模态 Agent 后训练（RLVR）与推理期搜索","交互式虚拟世界与混合现实（MR）实时搭建"],"industries":["I1","I3","I4","I6"]},{"id":"D3","code":"03","name":"参数化 CAD 建模、编辑与点云逆向工程","en":"Parametric CAD Generation, Editing & Reverse Engineering","summary":"针对工业制造标准的草图-拉伸（Sketch-and-Extrude）操作序列与边界表示（B-Rep），研究从自然语言、多视图或三维点云直接生成、编辑与逆向还原高精度参数化 CAD 模型的方法。","core_problem":"如何在严格满足几何约束、拓扑闭合与尺寸精度的前提下，实现工业级参数化设计历史的端到端生成、局部定位修改与多模态逆向重建。","landmarks":["DeepCAD","BrepGen","Text2CAD","CAD-Recode"],"companies":[{"name":"Autodesk / Dassault Systèmes / Siemens","region":"欧美","product":"Fusion、SolidWorks 与 NX 智能参数化设计助手"},{"name":"Zoo (KittyCAD) / AdamCAD","region":"美国","product":"面向机械与硬件设计的 Text-to-CAD 代码生成平台"},{"name":"中望软件 / 华天软件","region":"中国","product":"国产工业 CAD 内核与智能化辅助建模工具"},{"name":"NVIDIA / 汽车与航空制造研发中心","region":"全球","product":"扫描点云逆向 CAD 重建与工业数字孪生"}],"applications":["机械零件与消费电子结构件快速出图","三维扫描点云逆向还原可编辑工程图纸","基于自然语言的 CAD 局部参数修改","制造业 BOM 与自动化加工前处理"],"industries":["I2","I3","I5"]},{"id":"D4","code":"04","name":"大模型驱动的 3D 场景布局与室内外世界生成","en":"LLM-Driven 3D Scene Layout & World Synthesis","summary":"利用大语言模型与视觉语言模型的空间常识，生成结构化场景图（Scene Graph）与物体位姿布局，结合可微优化、三维资产检索或 3DGS 生成完整、无穿模、语义合理的室内外三维空间。","core_problem":"如何在多物体复杂交互关系下同时保障语义一致性、物理支撑合理性（无悬空、无穿模）与全局光照材质协调，避免大模型直接预测坐标时的空间错位。","landmarks":["LayoutGPT","Holodeck","LayoutVLM","SceneFactor"],"companies":[{"name":"群核科技（酷家乐）/ 贝壳如视","region":"中国","product":"室内空间智能布局生成与三维家装渲染平台"},{"name":"World Labs / Niantic","region":"美国","product":"大尺度空间智能与可漫游三维世界生成"},{"name":"AI2 / NVIDIA / 具身智能实验室","region":"美国","product":"面向机器人训练的大规模多样化室内仿真环境生成"},{"name":"腾讯 / 字节跳动 / 阿里","region":"中国","product":"电商三维展厅、游戏关卡与虚拟场景自动搭建"}],"applications":["室内设计与软装方案自动排布","具身智能与机器人大规模多样化仿真环境合成","游戏室内外关卡白盒与美术场景自动搭建","电商与文旅三维沉浸式空间展示"],"industries":["I1","I3","I4","I5"]},{"id":"D5","code":"05","name":"原生自回归 3D 网格（Mesh Token）与可控拓扑","en":"Autoregressive Native Mesh Generation & Artist Topology","summary":"将三角网格的顶点坐标与面片连接关系离散化为紧凑的词元（Token）序列，使用自回归 Transformer 或流匹配架构直接生成具备清晰布线、低面数且符合美术师规范的原生网格（Artist-Created Mesh）。","core_problem":"如何在大幅压缩网格序列长度以支持数千至上万面片的同时，保证法线方向一致、无非流形退化，并与语言模型统一词表以实现原生多模态理解与生成。","landmarks":["PolyGen","MeshGPT","MeshAnything V2","BPT / LLaMA-Mesh"],"companies":[{"name":"NVIDIA Research","region":"美国","product":"LLaMA-Mesh 与 EdgeRunner 原生网格生成技术"},{"name":"腾讯混元 3D / 字节跳动","region":"中国","product":"游戏级低面数可控拓扑（Retopology）生成管线"},{"name":"VAST (Tripo) / Meshy / 影眸科技","region":"中美","product":"面向游戏引擎直出的智能减面与规范布线工具"},{"name":"南洋理工大学 / 清华 / 上科大等团队","region":"中新","product":"MeshAnything、BPT、TreeMeshGPT 等开源拓扑架构"}],"applications":["游戏与实时引擎直出的低面数规范拓扑资产","扫描或扩散生成稠密网格的智能重拓扑（Auto-Retopo）","文本与原生 3D 网格统一词表的多模态大模型","影视与动画高精度硬表面几何建模"],"industries":["I1","I4","I6"]},{"id":"D6","code":"06","name":"3D 基础生成模型、结构化潜空间与前馈重建","en":"3D Foundation Models, Structured Latents & Feed-Forward 3D","summary":"从早期基于 2D 扩散的分数蒸馏（SDS）演进至大规模前馈重建（LRM）与原生 3D 结构化潜空间扩散/流匹配（DiT / Rectified Flow），实现秒级高质量文本/单图到三维几何与外观生成。","core_problem":"如何设计兼具高几何保真度、多格式统一解码能力（Mesh / 3DGS / 辐射场）与规模扩展性（Scaling Law）的三维潜空间表征与训练架构。","landmarks":["DreamFusion","LRM","CLAY / TRELLIS","Hunyuan3D 2.0 / TripoSG"],"companies":[{"name":"腾讯（混元 3D）","region":"中国","product":"Hunyuan3D 2.0 开源高精几何与纹理生成体系"},{"name":"VAST (Tripo) / Meshy","region":"中美","product":"TripoSG 与商业级秒级文/图生 3D 创作平台"},{"name":"影眸科技 (Deemos / Rodin)","region":"中国","product":"基于 CLAY 架构的 Rodin 商用 3D 资产生成引擎"},{"name":"微软亚洲研究院 / Google / Adobe","region":"中美","product":"TRELLIS 结构化潜空间与 MeshLRM 快速三维重建"}],"applications":["游戏道具、角色与场景资产秒级原型生成","3D 打印与文创手办快速建模","电商商品单图转三维交互展示","作为 3D Agent 的异形/有机部件底层生成工具"],"industries":["I1","I4","I5","I6"]},{"id":"D7","code":"07","name":"3D 材质贴图、部件分解与骨骼/关节绑定","en":"3D Texturing, Part Decomposition, Rigging & Articulation","summary":"补齐白模到“生产可用（Production/Sim-Ready）”资产的最后一公里，涵盖多视角一致 PBR 材质贴图生成、开放世界语义部件分割，以及自动骨骼绑定（Rigging）、蒙皮权重预测与可动关节（URDF）建模。","core_problem":"如何消除多视角纹理接缝与光照烘焙伪影，并在缺乏模板先验的任意拓扑物体上准确预测层次化部件结构、骨骼树、蒙皮权重与物理关节轴线。","landmarks":["TEXTure / Paint3D","MaterialAnything","UniRig","Articulate-Anything"],"companies":[{"name":"Adobe Substance 3D","region":"美国","product":"基于扩散模型的 PBR 材质与贴图智能生成工具"},{"name":"VAST (Tripo) / Meshy / 影眸","region":"中美","product":"一站式 3D 部件拆分、PBR 贴图与自动绑骨动画流水线"},{"name":"NVIDIA / 具身智能仿真团队","region":"美国","product":"可动铰接体（URDF/USD）自动建模与仿真资产库"},{"name":"米哈游 / 腾讯 / 网易游戏","region":"中国","product":"角色与异形生物自动绑骨蒙皮及材质管线自动化"}],"applications":["游戏与影视角色白模自动绑骨、蒙皮与驱动","无光照伪影的 PBR 材质（反照率/粗糙度/金属度）自动生成","机器人仿真所需的可开合门柜与铰接物体资产构建","复杂 3D 资产的部件级拆分、替换与二次装配"],"industries":["I1","I3","I4","I6"]},{"id":"D8","code":"08","name":"3D 空间理解、多模态大模型、数据集与评测","en":"3D Spatial Understanding, 3D-MLLMs, Datasets & Benchmarks","summary":"构建百万级开源三维资产数据集与多模态对齐表征，增强视觉语言模型（VLM）的度量级三维空间推理与场景记忆能力，并建立与人类审美及几何标准对齐的自动化 3D 评测基准。","core_problem":"如何让二维预训练为主的多模态大模型获得精准的三维距离、朝向、遮挡与空间布局感知能力，从而为 3D 生成、编辑与 Agent 自我纠错提供可靠的认知底座与奖励信号。","landmarks":["Objaverse-XL","3D-LLM / PointLLM","SpatialVLM / SpatialRGPT","GPTEval3D / VSI-Bench"],"companies":[{"name":"Google DeepMind","region":"美国","product":"SpatialVLM 与 Gemini 系列原生三维空间理解能力"},{"name":"NVIDIA Research","region":"美国","product":"SpatialRGPT 与物理空间推理基础模型"},{"name":"AI2 (Allen Institute for AI)","region":"美国","product":"Objaverse / Objaverse-XL 千万级开源三维资产库"},{"name":"商汤 / 上海 AI Lab / 字节 / 阿里","region":"中国","product":"开源 3D-MLLM、空间推理基准与 VLM 自动评测体系"}],"applications":["3D Agent 的多视角视觉校验器与强化学习奖励模型","大规模 3D 资产自动检索、语义标注与数据清洗","AR/VR 与空间计算设备的实时三维环境问答","具身智能与自动驾驶的三维空间认知与规划底座"],"industries":["I1","I3","I5","I6"]}],"industries":[{"id":"I1","name":"游戏美术与关卡生产","en":"Game Art Pipeline & Procedural Level Design","scale":"3D AIGC 最先实现规模化落地的核心行业，涵盖概念原型、低面数可控拓扑、PBR 材质贴图、自动绑骨以及程序化场景关卡搭建。","companies":["腾讯 IEG / 混元 3D","米哈游","网易雷火 / 伏羲","字节跳动互娱","Epic Games","VAST (Tripo)","Meshy","影眸科技"],"scenarios":["角色、武器与场景道具的秒级原型生成与规范重拓扑","无光照烘焙伪影的 PBR 贴图自动生成与风格统一","结合 Blender / UE / Unity 的程序化关卡白盒与资产排布","角色与非人形生物的自动骨骼绑定与蒙皮权重预测"],"tech_dirs":["D1","D2","D4","D5","D6","D7","D8"],"evidence":["Tripo / Meshy / Rodin（商用单物体 PBR 资产生成与重拓扑管线）","腾讯混元 3D & WorldClaw（开源/API 资产生成与多 Agent 开放世界编排原型）","Unreal Engine PCG / Unity ProBuilder（工业界程序化关卡管线底座）"]},{"id":"I2","name":"工业设计与参数化 CAD 制造","en":"Industrial Design & Parametric CAD Manufacturing","scale":"对几何尺寸精度、拓扑闭合与可制造性要求最高的垂直领域，重点聚焦自然语言生成参数化图纸与三维扫描点云逆向建模。","companies":["Autodesk","Dassault Systèmes","Siemens Digital Industries","Zoo (KittyCAD)","中望软件","华天软件"],"scenarios":["机械结构件与消费电子外壳的草图-拉伸（Sketch-Extrude）自动建模","工业扫描点云逆向还原为可编辑 CadQuery / B-Rep 工程文件","基于自然语言指令的 CAD 局部特征定位与参数化修改","工业零部件程序化模板库与自动化仿真前处理"],"tech_dirs":["D1","D2","D3"],"evidence":["Autodesk AI / Fusion 参数化辅助设计","Zoo（Text-to-CAD 参数化建模 API）","CadQuery / OpenSCAD（代码驱动可编辑 CAD 开源生态）"]},{"id":"I3","name":"具身智能与机器人仿真资产","en":"Embodied AI & Sim-Ready 3D Asset Synthesis","scale":"当前人才需求增速最快的交叉赛道，核心目标是为机器人 Sim2Real 训练规模化生产物理可交互、带关节约束的 3D 物体与多样化仿真场景。","companies":["NVIDIA (Omniverse / Isaac)","Google DeepMind","字节跳动 Seed","阿里巴巴","上海 AI Lab","智元 / 银河通用等机器人企业"],"scenarios":["大规模多样化室内外仿真场景（厨房、卧室、仓库）自动生成","可开合柜门、抽屉、工具等铰接体（URDF / MJCF）自动建模","基于 VLM 与物理引擎的仿真资产自动质检与碰撞体修正","结合三维空间理解大模型的开放世界操作与导航训练"],"tech_dirs":["D1","D2","D3","D4","D7","D8"],"evidence":["NVIDIA Isaac Sim / Omniverse（USD 物理仿真与合成数据平台）","MuJoCo Menagerie / Playground（开源高精物理仿真资产与环境）","Holodeck / AI2-THOR（面向具身导航的 Unity 室内交互环境生成）"]},{"id":"I4","name":"影视动画、数字人与虚拟制片","en":"Film VFX, Animation & Virtual Production","scale":"强调高分辨率细节、复杂材质表现、资产部件可拆分与快速骨骼动画绑定，用于概念预览（Previs）、数字替身与虚拟拍摄背景构建。","companies":["NVIDIA","Adobe","影眸科技 (Deemos)","生数科技","腾讯 / 阿里大文娱","工业光魔等 VFX 工作室"],"scenarios":["影视概念设计与分镜预览阶段的高精度 3D 场景快速搭建","基于多轮视觉反馈的灯光、材质节点与镜头构图智能调节","高面数艺术拓扑网格生成与自动化角色绑骨驱动","复杂道具的部件级拆分与可控局部外观替换"],"tech_dirs":["D2","D4","D5","D6","D7"],"evidence":["Rodin / Hyper3D（高精度 PBR 角色与写实资产生成）","Autodesk Wonder Studio（AI 角色动画与合成管线）","Blender Python / Geometry Nodes（开源程序化资产与 LookDev 管线）"]},{"id":"I5","name":"建筑室内设计、家装与电商空间","en":"Architecture, Interior Design & 3D E-Commerce","scale":"直接面向 C 端与设计机构的高频商业场景，利用大模型空间布局规划与单图转 3D 技术，显著降低三维展示与室内方案设计门槛。","companies":["群核科技（酷家乐）","贝壳如视","淘宝 / 京东 / Amazon 3D 团队","IKEA / Wayfair 技术团队"],"scenarios":["依据户型图与自然语言风格偏好的全屋家具智能布局生成","电商商品单张主图快速重建可交互 360° 三维模型","参数化建筑立面、门窗与室内软装组件的程序化定制","三维虚拟展厅与沉浸式零售空间的快速生成与编辑"],"tech_dirs":["D1","D3","D4","D6","D8"],"evidence":["酷家乐 / Homestyler（家居 3D 户型布局与渲染平台）","3D-FRONT / Objaverse（学术界主流室内布局与家具资产基准）","LayoutVLM（基于 VLM 与可微物理优化的开放词汇室内布局原型）"]},{"id":"I6","name":"通用多模态大模型与空间计算平台","en":"Multimodal Foundation Models & Spatial Computing","scale":"头部 AI 实验室构建下一代原生多模态与空间智能的核心战场，重点将 3D 空间感知、3D 代码工具调用与视觉强化学习融入通用基座模型。","companies":["Google DeepMind","OpenAI","NVIDIA","微软亚洲研究院","字节跳动 Seed","腾讯混元","阿里巴巴通义"],"scenarios":["多模态大模型的度量级 3D 空间推理与认知地图构建","代码生成 + 渲染器视觉反馈的强化学习（RLVR）后训练","文本与原生 3D 网格统一表征的端到端多模态基座模型","XR / 混合现实头显中的实时语音驱动三维世界创建与交互"],"tech_dirs":["D2","D5","D6","D7","D8"],"evidence":["微软 MSRA TRELLIS / TRELLIS.2（MIT 开源 3D 结构化潜空间基座）","World Labs（面向空间智能与交互式 3D 世界模型的商业探索）","BlenderGym / Code4Scene / VSI-Bench（多模态 3D 编辑与空间推理公开基准）"]}],"jobs":[{"id":"J1","code":"ROLE 01","title":"3D AIGC / 3D Agent 与程序化（PCG）算法工程师","en":"3D AIGC, Procedural Modeling & 3D Agent Algorithm Engineer","demand":"岗位定位 · 硕士常见切入方向","teams":["腾讯混元 3D / IEG","字节跳动 Seed / 互娱","米哈游","网易雷火 / 伏羲","Autodesk AI Lab"],"duties":["构建面向三维资产生产、关卡布局与材质调节的 3D Agent 与自动化工具链（对接 Blender / UE / Unity）","研究多轮视觉反馈自纠错、资产自动质检与局部非破坏性编辑算法","建设三维与多模态训练数据的清洗、标注、程序化合成与质量评估管线"],"requirements":["熟练掌握 Python 与 PyTorch，具备 VLM/LLM 微调（SFT / DPO / GRPO）或 Agent Tool-use 实战经验","理解三维几何表征（Mesh、点云、SDF、UV 贴图），熟悉至少一种 3D 引擎或软件 API（Blender bpy / UE / Unity）","加分项：CVPR / ICCV / SIGGRAPH / NeurIPS 一作论文，或完整的开源 3D Agent / 评测基准项目"],"entry_advice":"最契合研一自主选题切入：以 Headless Blender 沙盒 + 开源 7B/8B VLM 后训练（SFT + 视觉反馈 RL）作为核心代表作，兼顾 3D AIGC 与通用多模态 Agent 岗位。","tech_dirs":["D1","D2","D4","D7","D8"]},{"id":"J2","code":"ROLE 02","title":"具身智能 3D 资产与仿真场景生成算法工程师","en":"Embodied AI 3D Asset & Simulation Scene Generation Engineer","demand":"岗位定位 · 跨仿真与 3D 复合方向","teams":["阿里巴巴","字节跳动 Seed","上海 AI Lab","NVIDIA (Omniverse / Cosmos)","智元 / 银河通用等机器人企业"],"duties":["基于 VLM、生成式模型与程序化方法，大规模合成带物理属性与可动关节（URDF / MJCF）的三维物体与室内外仿真场景","打通 Real-to-Sim 重建与场景增广管线，为机器人操作与导航策略提供高多样化训练环境","结合物理仿真引擎（Isaac Sim / MuJoCo / SAPIEN）校验生成资产的碰撞体、重心稳定性与可交互性"],"requirements":["具备扎实的三维视觉、图形学与深度学习基础，熟悉 3DGS / 3D 生成或程序化场景构建","熟悉至少一种主流仿真平台或图形引擎（Isaac Sim / MuJoCo / Blender / USD），具备自动化数据管线工程能力","加分项：顶会论文（CVPR / RSS / CoRL / ICRA / ICLR）或开源可交互 3D 场景/铰接体项目经验"],"entry_advice":"差异化极强的赛道：在程序化 3D Agent 的视觉渲染验证环之外叠加物理引擎校验（防穿模、稳定性、关节可动性），即可同时覆盖具身仿真与 3D AIGC 两类面试。","tech_dirs":["D1","D2","D4","D7","D8"]},{"id":"J3","code":"ROLE 03","title":"多模态空间智能与视觉 RL 后训练算法工程师","en":"Multimodal Spatial Intelligence & Visual RL Post-Training Engineer","demand":"岗位定位 · 大厂核心基座方向","teams":["Google DeepMind","OpenAI","字节跳动 Seed","腾讯混元","阿里巴巴通义","NVIDIA Research"],"duties":["提升多模态基础模型的度量级三维空间感知、多视角一致性理解与空间记忆能力","设计可验证环境奖励（RLVR，如代码执行、几何与渲染视觉裁判）与多轮视觉反思强化学习训练管线","构建大规模空间推理合成数据引擎与自动化多模态评测基准"],"requirements":["精通 PyTorch 与大模型分布式后训练框架（如 verl / OpenRLHF / TRL），有 GRPO / PPO / DPO 调优经验","对 VLM 视觉编码、空间定位与多轮推理期搜索（Test-time Scaling）有深入理解","加分项：顶会论文（CVPR / NeurIPS / ICLR / ICML）或开源 VLM 强化学习训练与评测框架贡献"],"entry_advice":"天然具备最强横向迁移能力：即使目标大厂未单设 3D 岗，以 3D 渲染沙盒为环境的视觉反馈 RL（RLVR）项目经历可直接无缝投递通用多模态后训练、Code Agent 与 GUI Agent 岗。","tech_dirs":["D2","D8"]},{"id":"J4","code":"ROLE 04","title":"原生 3D 基础生成模型研究员 / 算法工程师","en":"3D Foundation Model Research Scientist / Engineer","demand":"岗位定位 · 偏向顶会与大规模训练","teams":["腾讯混元 3D","VAST (Tripo)","Meshy","影眸科技 (Deemos)","微软亚洲研究院","NVIDIA Research"],"duties":["研发端到端 3D 基础生成架构（3D VAE、结构化潜空间 DiT / Rectified Flow、自回归 Mesh Tokenizer）","攻克游戏与影视级可控低面数拓扑（Retopology）、部件级拆分生成、PBR 贴图与通用自动绑骨算法","负责千万级 3D 数据清洗管线、多机多卡训练扩展与推理加速部署"],"requirements":["深入掌握 Diffusion / Flow Matching / Autoregressive Transformer 与 3D 几何处理（SDF、Marching Cubes、网格拓扑）","具备扎实的 PyTorch 与 C++ / CUDA 工程功底，有大规模模型训练或 3D 渲染/几何处理经验","通常要求硕士及以上学历（核心研究员偏重博士或有 SIGGRAPH / CVPR / NeurIPS 一作顶会发表）"],"entry_advice":"硕士应届若直接竞争底层基座架构容易与博士正面撞车，建议从该类团队急缺的「可控拓扑后处理、部件级生成、3D 数据引擎与自动质检闭环」方向切入。","tech_dirs":["D5","D6","D7"]},{"id":"J5","code":"ROLE 05","title":"工业参数化 CAD 与几何智能算法工程师","en":"Parametric CAD & Industrial Geometry AI Engineer","demand":"岗位定位 · 工业软件垂直方向","teams":["Autodesk Research","Dassault Systèmes","Siemens","Zoo (KittyCAD)","中望软件 / 华天软件","工业制造研究院"],"duties":["研发面向工业制造标准的 Text-to-CAD、多模态条件 CAD 生成与自然语言局部特征编辑模型","研究三维扫描点云到草图-拉伸（Sketch-Extrude）或 B-Rep 实体模型的逆向工程算法","对接 OpenCASCADE / CadQuery / FreeCAD 等几何内核构建参数化合成数据与约束校验系统"],"requirements":["熟悉参数化几何建模（CSG、B-Rep、NURBS）与 Python / C++ 开发，了解至少一种 CAD 内核或脚本库","具备序列建模（Transformer / LLM 微调）与点云/三维几何深度学习实战经验","加分项：ICCV / CVPR / SIGGRAPH / NeurIPS CAD 方向论文或工业软件二次开发背景"],"entry_advice":"几何规则极其严谨、自动化评测指标（编译通过率、Chamfer Distance、IoU）非常客观，几张消费级或实验室 GPU 就能基于 CadQuery 合成大规模数据跑出扎实成果。","tech_dirs":["D1","D3"]},{"id":"J6","code":"ROLE 06","title":"3D AI 管线与技术美术（AI TA / Graphics Engineer）","en":"3D AI Pipeline & Technical Artist / Graphics Engineer","demand":"岗位定位 · 重引擎与管线工程落地","teams":["米哈游","网易互娱 / 雷火","腾讯 IEG","群核科技（酷家乐）","Unity / Epic Games","电商 3D 团队"],"duties":["将开源或自研 3D 生成模型、VLM 质检器与程序化工具封装为稳定可用的美术/设计生产管线插件","负责 Blender / Maya / UE / Unity 资产自动化处理（UV 展开、减面、LOD、材质节点转换、批量无头渲染）","优化云端推理服务、三维数据资产库检索与实时渲染性能"],"requirements":["精通 Python 与 C++ / C#，深度熟悉 Blender Python (`bpy`)、Houdini、UE 或 Unity 引擎脚本开发","理解完整 3D 美术资产规范（拓扑、法线、PBR 贴图、骨骼蒙皮、OpenUSD / glTF 格式）","具备良好的系统工程与工具链整合能力，能够高效对接算法模型与业务生产环境"],"entry_advice":"如果更偏爱工程系统与可见产品落地而非死磕顶会论文，此岗位竞争远低于纯算法岗，拥有一套开源高完成度的 Blender/UE 自动化 3D Agent 工作流即可形成强竞争力。","tech_dirs":["D1","D2","D4","D7"]}],"papers":[{"id":1,"dir":"D1","short":"CSGNet","title":"CSGNet: Neural Shape Parser for Constructive Solid Geometry","authors":"Sharma, G., Goyal, R., Liu, D., Kalogerakis, E., & Maji, S.","venue":"CVPR","year":2018,"type":"经典奠基","org":"麻省大学阿默斯特分校 (UMass Amherst)","sub_dir":"神经构造实体几何程序解析","purpose":"解决三维几何难以直接转化为紧凑可编辑程序的问题，探索用神经网络将二维图像或三维体素解析为布尔构造实体几何（CSG）指令序列。","method":"采用编码器结合栈增强循环神经网络（RNN）自回归预测几何基元与布尔运算序列，并利用策略梯度（REINFORCE）优化几何重建奖励。","companies":"CAD 软件与程序化几何建模研究机构","app":"三维形状逆向程序解析、基础几何结构化表达","url":"https://arxiv.org/abs/1712.08290","ref_id":"arXiv:1712.08290","landmark":true},{"id":2,"dir":"D1","short":"ShapeAssembly","title":"ShapeAssembly: Learning to Generate Programs for 3D Shape Structure Synthesis","authors":"Jones, R. K., Barton, T., Xu, X., Wang, K., Jiang, E., Guerrero, P., Mitra, N. J., & Ritchie, D.","venue":"ACM TOG (SIGGRAPH Asia)","year":2020,"type":"经典奠基","org":"布朗大学 / Adobe Research / UCL","sub_dir":"层次化三维结构程序语言","purpose":"弥补传统体素或点云生成缺乏部件层级与对称约束的不足，设计一种面向人造物体的领域特定程序语言（DSL）以实现结构化建模。","method":"定义声明式长方体部件及连接/对称算子语言，通过层次化序列变分自编码器学习生成有效且可参数编辑的三维部件装配程序。","companies":"Adobe Research、家具与工业结构化设计软件商","app":"家具与人造物体部件级程序化生成、结构化形状编辑","url":"https://arxiv.org/abs/2009.08026","ref_id":"arXiv:2009.08026","landmark":true},{"id":3,"dir":"D1","short":"ShapeCoder","title":"ShapeCoder: Discovering Abstractions for Visual Programs from Unstructured Primitives","authors":"Jones, R. K., Guerrero, P., Mitra, N. J., & Ritchie, D.","venue":"ACM TOG (SIGGRAPH)","year":2023,"type":"代表研究","org":"布朗大学 / Adobe Research / UCL","sub_dir":"三维程序抽象函数自动发现","purpose":"解决手工设计三维程序语言（DSL）难以覆盖多样化形状规律的局限，自动从无结构几何基元中归纳可复用的高级抽象函数库。","method":"结合识别网络与程序重构搜索，迭代发现跨形状共享的高层子程序（如对称排布、重复阵列），显著压缩程序长度并提升可编辑性。","companies":"Adobe Research、程序化内容生产工具商","app":"三维建模代码库自动抽象、参数化资产压缩与复用","url":"https://arxiv.org/abs/2305.05661","ref_id":"arXiv:2305.05661","landmark":false},{"id":4,"dir":"D1","short":"Infinigen","title":"Infinite Photorealistic Worlds using Procedural Generation","authors":"Raistrick, A., Lipson, L., Ma, Z., Mei, L., Wang, M., Zuo, Y., Kayan, K., Wen, H., Han, B., Wang, Y., Newell, A., Law, H., Goyal, A., Yang, K., & Deng, J.","venue":"CVPR","year":2023,"type":"经典奠基","org":"普林斯顿大学 (Princeton Vision & Learning Lab)","sub_dir":"纯程序化自然世界数据引擎","purpose":"缓解三维计算机视觉与图形学高质量带标注数据稀缺的问题，构建完全基于 Blender Python 数学规则的无限写实自然场景生成器。","method":"用程序化几何节点与材质规则生成地形、植被、生物、天气与光照，零依赖外部商用资产库，自动导出深度、光流、语义分割等全套真值。","companies":"普林斯顿开源生态、游戏 PCG 团队与计算机视觉数据平台","app":"大规模合成数据生成、程序化 3D 资产与自然环境构建","url":"https://arxiv.org/abs/2306.09310","ref_id":"arXiv:2306.09310","landmark":true},{"id":5,"dir":"D1","short":"3D-GPT","title":"3D-GPT: Procedural 3D Modeling with Large Language Models","authors":"Sun, C., Han, J., Deng, W., Wang, X., Qin, Z., & Gould, S.","venue":"3DV","year":2025,"type":"代表研究","org":"澳大利亚国立大学 / 字节跳动等","sub_dir":"多智能体驱动的 Blender 程序化建模","purpose":"探索将大语言模型与 Infinigen 等成熟程序化建模库结合，使用户能通过自然语言指令间接操控复杂 Blender 参数完成三维创作。","method":"设计任务拆解、概念细化与建模代码生成三个协同 LLM 角色，依据函数文档检索对应程序化模块并生成可执行 Blender Python 脚本。","companies":"字节跳动、游戏与数字内容创作工具团队","app":"自然语言驱动的程序化 3D 资产生成与参数微调","url":"https://arxiv.org/abs/2310.12945","ref_id":"arXiv:2310.12945","landmark":true},{"id":6,"dir":"D1","short":"Infinigen Indoors","title":"Infinigen Indoors: Photorealistic Indoor Scenes using Procedural Generation","authors":"Raistrick, A., Mei, L., Kayan, K., Yan, D., Zuo, Y., Han, B., Wen, H., Parakh, M., Alexandropoulos, S., Lipson, L., Ma, Z., & Deng, J.","venue":"CVPR","year":2024,"type":"代表研究","org":"普林斯顿大学","sub_dir":"程序化室内场景与可交互家具引擎","purpose":"将纯程序化生成扩展至结构高度复杂的室内人造环境，满足室内三维视觉、家装设计与具身智能仿真对多样化可编辑场景的需求。","method":"构建涵盖数十类家具、厨卫电器与建筑结构的程序化生成器，并引入基于约束求解的室内布局优化器保障空间可达性与物理无穿模。","companies":"具身智能仿真实验室、家装渲染与游戏场景研发团队","app":"室内场景程序化合成、机器人家居仿真环境数据构造","url":"https://arxiv.org/abs/2406.11824","ref_id":"arXiv:2406.11824","landmark":false},{"id":7,"dir":"D1","short":"ShapeLib","title":"ShapeLib: Designing a Library of Programmatic 3D Shape Abstractions with Large Language Models","authors":"Jones, R. K., Guerrero, P., Mitra, N. J., & Ritchie, D.","venue":"ACM TOG","year":2025,"type":"代表研究","org":"布朗大学 / Adobe Research / UCL","sub_dir":"LLM 自主设计三维程序抽象库","purpose":"解决大模型每次从零编写底层几何代码冗长易错的问题，让大模型自主设计并维护一套面向特定品类的可复用三维程序函数库。","method":"利用 LLM 根据目标物体类别提炼高层语义部件接口与参数化函数，在生成具体三维模型时通过组合调用库函数实现高保真与强可控性。","companies":"Adobe Research、程序化 3D 资产平台","app":"品类级参数化 3D 资产库自动构建、模块化建模代码生成","url":"https://arxiv.org/abs/2502.08884","ref_id":"arXiv:2502.08884","landmark":false},{"id":8,"dir":"D1","short":"MeshCoder","title":"MeshCoder: LLM-Powered Structured Mesh Code Generation from Point Clouds","authors":"Dai, B., Luo, L. R., Lyu, Z., et al.","venue":"NeurIPS","year":2025,"type":"代表研究","org":"上海人工智能实验室 / InternRobotics 等","sub_dir":"点云到结构化 Blender 代码逆向生成","purpose":"打通非结构化三维几何（点云/网格）与可编辑 Blender 脚本之间的鸿沟，使大模型能够像人类建模师一样按语义部件写出清晰网格代码。","method":"设计高表达力的 Blender 几何 API 集合并构造大规模部件级“三维物体-代码”配对数据集，训练多模态大模型从点云直接输出结构化 `bpy` 脚本。","companies":"上海 AI Lab、游戏美术管线与具身资产团队","app":"三维网格逆向转可编辑 Blender 脚本、部件级精准几何修改","url":"https://arxiv.org/abs/2508.14879","ref_id":"arXiv:2508.14879","landmark":true},{"id":9,"dir":"D2","short":"LLMR","title":"LLMR: Real-time Prompting of Interactive Worlds using Large Language Models","authors":"De La Torre, F., Fang, C. M., Huang, H., Banburski-Fahey, A., Amores Fernandez, J., & Lanier, J.","venue":"ACM CHI","year":2024,"type":"代表研究","org":"微软研究院 (Microsoft Research)","sub_dir":"混合现实实时交互世界构建智能体","purpose":"探索利用多智能体在 Unity 引擎中实时响应用户自然语言指令，动态创建并修改包含物理交互行为的三维虚拟世界。","method":"构建由场景规划、脚本编写、场景检视与编译纠错组成的模块化 LLM 智能体架构，实现运行时 C# 脚本热编译与错误自动修复。","companies":"微软 (Microsoft)、Unity、XR 与混合现实平台","app":"XR/VR 实时语音场景搭建、交互式三维原型快速验证","url":"https://arxiv.org/abs/2309.12276","ref_id":"arXiv:2309.12276","landmark":false},{"id":10,"dir":"D2","short":"SceneCraft","title":"SceneCraft: An LLM Agent for Synthesizing 3D Scene as Blender Code","authors":"Hu, Z., Iscen, A., Jain, A., Kipf, T., Yue, Y., Ross, D. A., Schmid, C., & Fathi, A.","venue":"ICML","year":2024,"type":"代表研究","org":"Google Research / 加州理工学院 (Caltech)","sub_dir":"面向复杂场景的 Blender 编码智能体","purpose":"解决大模型一次性编写复杂三维场景脚本易出现布局混乱与资产缺失的问题，构建具备视觉自省与资产检索能力的 3D 编码 Agent。","method":"先将文本转为关系场景图并检索/生成资产，再编写 Blender Python 代码渲染多视角图像，由 VLM 审视渲染结果并迭代修正代码，同时沉淀可复用脚本库。","companies":"Google Research、游戏场景与影视预览工具团队","app":"自然语言到可编辑 Blender 完整场景的自动搭建与精修","url":"https://arxiv.org/abs/2403.01248","ref_id":"arXiv:2403.01248","landmark":true},{"id":11,"dir":"D2","short":"Idea23D","title":"Idea23D: Collaborative LMM Agents Enable 3D Model Generation from Interleaved Multimodal Inputs","authors":"Chen, J., Lin, H., Jin, X., et al.","venue":"COLING","year":2025,"type":"代表研究","org":"高校与多模态研究团队","sub_dir":"多模态交错输入协同 3D 生成智能体","purpose":"克服传统文生 3D 只能接受简单单一文本提示的限制，支持用户以图文混排、参考草图等交错多模态输入迭代设计三维模型。","method":"引入负责构思、提示词优化、工具调用与视觉评审的多 LMM 协同智能体架构，通过自我反馈循环持续改进入参并筛选最佳三维结果。","companies":"3D AIGC 创作平台与设计协同工具商","app":"多模态创意草图转 3D 资产、交互式概念模型迭代","url":"https://arxiv.org/abs/2404.04363","ref_id":"arXiv:2404.04363","landmark":false},{"id":12,"dir":"D2","short":"BlenderAlchemy","title":"BlenderAlchemy: Editing 3D Graphics with Vision-Language Models","authors":"Huang, I., Yang, G., & Guibas, L.","venue":"ECCV","year":2024,"type":"经典奠基","org":"斯坦福大学 (Stanford University)","sub_dir":"视觉语言模型引导的 Blender 图形搜索编辑","purpose":"解决程序化材质节点、布光和三维几何参数调试门槛极高的问题，让 VLM 在 Blender 代码动作空间内自动搜索满足审美意图的编辑方案。","method":"将编辑建模为视觉引导的树搜索：结合 VLM 生成候选 `bpy` 编辑脚本与视觉评估器筛选最优状态，并利用文生图模型构建“视觉想象”参考图辅助对齐。","companies":"斯坦福图形学系、Autodesk、游戏 TA 与材质工具团队","app":"Blender 程序化材质节点自动调节、灯光氛围与几何参数编辑","url":"https://arxiv.org/abs/2404.17672","ref_id":"arXiv:2404.17672","landmark":true},{"id":13,"dir":"D2","short":"CAD-Assistant","title":"CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers","authors":"Mallis, D., Karadeniz, A. S., Cavada, S., Rukhovich, D., Foteinos, N., Cherenkova, K., Kacem, A., & Aouada, D.","venue":"arXiv","year":2024,"type":"代表研究","org":"卢森堡大学 / Artec 3D","sub_dir":"工具增强视觉语言 CAD 通用智能体","purpose":"摆脱单一任务专用 CAD 模型的局限，构建能够通过调用专业 CAD Python 内核工具来统一处理草图补全、参数编辑与逆向问答的通用 Agent。","method":"将视觉语言模型作为规划器与代码生成器，在多轮交互中执行 FreeCAD/CadQuery API、观察渲染视图与几何反馈，实现零样本跨任务 CAD 求解。","companies":"Artec 3D、工业 CAD 软件与智能设计助手团队","app":"通用交互式 CAD 辅助设计、草图约束补全与图纸自动修改","url":"https://arxiv.org/abs/2412.13810","ref_id":"arXiv:2412.13810","landmark":false},{"id":14,"dir":"D2","short":"BlenderGym","title":"BlenderGym: Benchmarking Foundational Model Systems for Graphics Editing","authors":"Gu, Y., Huang, I., Je, J., Yang, G., & Guibas, L.","venue":"CVPR","year":2025,"type":"数据与基准","org":"斯坦福大学 (Stanford University)","sub_dir":"Blender 图形编辑智能体综合评测基准","purpose":"为 3D Agent 与视觉语言模型图形编辑建立首个系统化、可量化的标准评测环境，并定量研究推理期搜索（Test-time Scaling）与验证器算力分配规律。","method":"涵盖物体摆放、光照、程序化材质、形变与几何建模五大任务，提供全自动 Headless 渲染评测指标与生成器-验证器协同缩放实验范式。","companies":"Google、OpenAI、字节、腾讯等大厂多模态与 3D Agent 评估团队","app":"3D Agent 能力标准评测、视觉反馈强化学习（RLVR）沙盒环境","url":"https://arxiv.org/abs/2504.01786","ref_id":"arXiv:2504.01786","landmark":true},{"id":15,"dir":"D2","short":"3D-Generalist","title":"3D-Generalist: Self-Improving Vision-Language-Action Models for Crafting 3D Worlds","authors":"Gu, Y., et al.","venue":"arXiv","year":2025,"type":"代表研究","org":"斯坦福大学等研究团队","sub_dir":"自我演进的三维世界构建 VLA 智能体","purpose":"克服纯 Prompt 驱动 3D Agent 缺乏参数更新与持续进化能力的瓶颈，探索通过环境交互与强化学习训练可自我提升的三维创作模型。","method":"在三维图形沙盒中结合多轮视觉反馈、策略优化与在线探索数据回流，使开源视觉语言模型逐步习得从零构建与精细编辑复杂三维场景的策略。","companies":"前沿多模态实验室、游戏与世界模型研发团队","app":"开源 VLM 3D Agent 后训练、自动化三维场景构建与精修","url":"https://arxiv.org/abs/2507.06484","ref_id":"arXiv:2507.06484","landmark":true},{"id":16,"dir":"D2","short":"LL3M","title":"LL3M: Large Language 3D Modelers","authors":"Lu, S., Chen, G., Dinh, N. A., et al.","venue":"arXiv","year":2025,"type":"代表研究","org":"多模态与图形学研究团队","sub_dir":"知识检索增强的多智能体 Blender 建模器","purpose":"针对大模型编写复杂 Blender 网格、修改器与着色器节点代码时容易出现 API 幻觉的问题，提升程序化 3D 资产创作的成功率与视觉质量。","method":"设计多智能体协作流程并引入 BlenderRAG 专业 API 检索知识库，在建模与着色阶段动态检索准确接口用法，并结合视觉反馈进行多轮精细迭代。","companies":"3D 内容创作工具商、游戏美术自动化团队","app":"高可编辑性 Blender 资产自动生成、程序化着色器与网格协同构建","url":"https://arxiv.org/abs/2508.08228","ref_id":"arXiv:2508.08228","landmark":true},{"id":17,"dir":"D3","short":"DeepCAD","title":"DeepCAD: A Deep Generative Network for Computer-Aided Design Models","authors":"Wu, R., Xiao, C., & Zheng, C.","venue":"ICCV","year":2021,"type":"经典奠基","org":"哥伦比亚大学 (Columbia University)","sub_dir":"CAD 建模指令序列自回归生成","purpose":"奠定深度学习直接生成工业参数化 CAD 模型的范式，解决网格/体素生成无法输出可编辑设计历史（草图与拉伸序列）的根本局限。","method":"将草图曲线与拉伸操作编码为类自然语言的定长指令序列，构建包含 17.8 万个模型的 DeepCAD 数据集并提出基于 Transformer 的自编码生成网络。","companies":"Autodesk、达索、西门子及各类 AI-CAD 创业公司","app":"工业零部件参数化设计历史生成、CAD 深度学习标准基准","url":"https://arxiv.org/abs/2105.09492","ref_id":"arXiv:2105.09492","landmark":true},{"id":18,"dir":"D3","short":"SkexGen","title":"SkexGen: Autoregressive Generation of CAD Construction Sequences with Disentangled Codebooks","authors":"Xu, X., Willis, K. D. D., Lambourne, J. G., Cheng, C.-Y., Jayaraman, P. K., & Furukawa, Y.","venue":"ICML","year":2022,"type":"经典奠基","org":"西门菲莎大学 / Autodesk Research","sub_dir":"解耦码本的可控 CAD 序列生成","purpose":"提升 CAD 生成模型的多样性与可控编辑能力，使用户能够独立控制二维草图拓扑、几何尺寸与三维拉伸参数。","method":"构建三组相互解耦的离散码本（拓扑、几何、拉伸）与两阶段自回归 Transformer，支持按局部特征组合探索多样化 CAD 设计变体。","companies":"Autodesk Research、工业生成式设计平台","app":"工业设计多方案自动探索、草图与拉伸特征解耦编辑","url":"https://arxiv.org/abs/2207.04632","ref_id":"arXiv:2207.04632","landmark":false},{"id":19,"dir":"D3","short":"BrepGen","title":"BrepGen: A B-rep Generative Diffusion Model with Structured Latent Geometry","authors":"Xu, X., Lambourne, J. G., Jayaraman, P. K., Wang, Z., Willis, K. D. D., & Furukawa, Y.","venue":"ACM TOG (SIGGRAPH)","year":2024,"type":"代表研究","org":"西门菲莎大学 / Autodesk Research","sub_dir":"边界表示（B-Rep）结构化潜空间扩散","purpose":"克服传统草图-拉伸序列难以表达复杂自由曲面、倒角与多面拓扑的限制，直接生成工业内核通用的高精度边界表示（B-Rep）实体。","method":"将 B-Rep 拓扑组织为层次化树结构，利用结构化潜空间扩散模型由粗到细依次生成面、边、顶点几何特征并自动合并拓扑连接关系。","companies":"Autodesk、工业 CAD 几何内核研发团队","app":"复杂工业实体（含曲面与倒角）直接生成、无缝导入商业 CAD 内核","url":"https://arxiv.org/abs/2401.15563","ref_id":"arXiv:2401.15563","landmark":true},{"id":20,"dir":"D3","short":"CAD-SIGNet","title":"CAD-SIGNet: CAD Language Inference from Point Clouds using Layer-wise Sketch Instance Guided Attention","authors":"Khan, M. S., Dupont, E., Ali, S. A., Cherenkova, K., Kacem, A., & Aouada, D.","venue":"CVPR","year":2024,"type":"代表研究","org":"卢森堡大学 / Artec 3D","sub_dir":"点云端到端 CAD 逆向推理","purpose":"解决三维扫描点云逆向还原为完整草图-拉伸建模历史时，多草图实例混淆与参数回归精度不足的问题。","method":"提出逐层草图实例引导注意力（SGA）的多模态 Transformer，将点云局部几何特征与自回归 CAD 语言解码过程细粒度对齐。","companies":"Artec 3D、工业三维扫描与逆向工程软件商","app":"工业零件三维扫描逆向建模、实物快速数字化建档","url":"https://arxiv.org/abs/2402.17678","ref_id":"arXiv:2402.17678","landmark":false},{"id":21,"dir":"D3","short":"Query2CAD","title":"Query2CAD: Generating CAD Models Using Natural Language Queries","authors":"Badagabettu, A., Yarlagadda, S. S., & Farimani, A. B.","venue":"arXiv","year":2024,"type":"代表研究","org":"卡内基梅隆大学 (CMU)","sub_dir":"自然语言驱动的 CadQuery 代码与视觉迭代","purpose":"探索不经专门微调、直接利用通用大语言模型与视觉模型协作将自然语言需求转化为可执行参数化 CAD 脚本的完整流程。","method":"由 LLM 生成 CadQuery Python 建模脚本并在 CAD 内核运行导出多视图，结合 VLM 评估渲染图与文本需求的一致性并自动迭代修正脚本。","companies":"Zoo (KittyCAD)、CMU 机械设计自动化实验室","app":"零样本自然语言 CAD 原型生成、机械零件快速概念验证","url":"https://arxiv.org/abs/2406.00144","ref_id":"arXiv:2406.00144","landmark":false},{"id":22,"dir":"D3","short":"Text2CAD","title":"Text2CAD: Generating Sequential CAD Models from Beginner-to-Expert Level Text Prompts","authors":"Khan, M. S., Sinha, S., Sheikh, T. U., Stricker, D., Ali, S. A., & Afzal, M. Z.","venue":"NeurIPS","year":2024,"type":"代表研究","org":"DFKI / 凯泽斯劳滕工业大学","sub_dir":"多层级文本到 CAD 序列生成与数据集","purpose":"解决工业设计中从“初学者模糊描述”到“专家精确尺寸指令”的多粒度文本生成参数化 CAD 模型缺乏训练数据与统一架构的难题。","method":"利用多模态大模型构建 17 万+ 多粒度文本-CAD 配对数据集，并提出端到端自回归 Transformer 将不同详细程度的文本直接映射为 CAD 指令序列。","companies":"工业设计 AI 助手与参数化 CAD 研发团队","app":"自然语言辅助机械设计、面向不同专业度用户的智能 CAD 生成","url":"https://arxiv.org/abs/2409.17106","ref_id":"arXiv:2409.17106","landmark":true},{"id":23,"dir":"D3","short":"CAD-MLLM","title":"CAD-MLLM: Unifying Multimodality-Conditioned CAD Generation With MLLM","authors":"Xu, J., Wang, C., Zhao, Z., Liu, W., Ma, Y., & Gao, S.","venue":"arXiv","year":2024,"type":"代表研究","org":"上海科技大学 / 香港大学等","sub_dir":"统一多模态条件 CAD 大模型","purpose":"统一文本、单/多视角图像与三维点云等多种设计输入，克服以往 CAD 生成模型只能接受单一模态条件的局限。","method":"构建大规模多模态 Omni-CAD 数据集，将多模态特征对齐至大语言模型共享空间并引入拓扑/几何感知评估体系，实现任意模态组合生成 CAD 序列。","companies":"工业设计数字化平台、多模态三维大模型团队","app":"图文/点云混合条件下的工业零件智能建模与改图","url":"https://arxiv.org/abs/2411.04954","ref_id":"arXiv:2411.04954","landmark":false},{"id":24,"dir":"D3","short":"CAD-Recode","title":"CAD-Recode: Reverse Engineering CAD Code from Point Clouds","authors":"Rukhovich, D., Dupont, E., Mallis, D., Cherenkova, K., Kacem, A., & Aouada, D.","venue":"ICCV","year":2025,"type":"代表研究","org":"卢森堡大学 / Artec 3D","sub_dir":"百万程序化数据驱动的点云逆向 CAD 代码","purpose":"克服传统专用 CAD 序列词表泛化弱、难与通用 LLM 融合的问题，直接从点云逆向生成人类可读且可执行的 Python（CadQuery）代码。","method":"程序化合成 100 万条 CadQuery 代码-点云配对数据，将轻量点云投影器接入微调后的小尺寸 LLM（1.5B），在几何精度与可执行率上大幅领先前作。","companies":"Artec 3D、工业逆向工程与轻量化 3D 代码大模型团队","app":"高精度点云转可编辑 Python CAD 脚本、LLM 辅助工业图纸二次修改","url":"https://arxiv.org/abs/2412.14042","ref_id":"arXiv:2412.14042","landmark":true},{"id":25,"dir":"D3","short":"CAD-GPT","title":"CAD-GPT: Synthesising CAD Construction Sequence with Spatial Reasoning-Enhanced Multimodal LLMs","authors":"Wang, S., Chen, C., Le, X., Xu, Q., Xu, L., Zhang, Y., & Yang, J.","venue":"AAAI","year":2025,"type":"代表研究","org":"高校与多模态研究团队","sub_dir":"空间推理增强的多模态 CAD 序列合成","purpose":"解决多模态大模型在生成 CAD 序列时难以准确把握三维草图平面旋转角度与拉伸空间定位的问题。","method":"提出三维建模空间机制，将三维空间坐标与草图旋转角映射为语言模型易于推理的一维结构化表征，支持单图或文本输入精准合成 CAD 序列。","companies":"工业软件 AI 研发团队、多模态空间推理团队","app":"单张参考图或文本直接生成空间方位精确的 CAD 工程模型","url":"https://arxiv.org/abs/2412.19663","ref_id":"arXiv:2412.19663","landmark":false},{"id":26,"dir":"D3","short":"CAD-Editor","title":"CAD-Editor: A Locate-then-Infill Framework with Automated Training Data Synthesis for Text-Based CAD Editing","authors":"Yuan, Y., et al.","venue":"ICML","year":2025,"type":"代表研究","org":"多模态与工业设计研究团队","sub_dir":"定位-填充式文本驱动 CAD 局部编辑","purpose":"解决从头重新生成 CAD 模型容易破坏原有结构、且缺乏“原模型-编辑指令-目标模型”配对训练数据的行业难题。","method":"利用变异模型与 VLM 自动合成大规模编辑三元组，并提出“先定位需修改序列片段并掩码、再按指令精准填充”的两阶段 LLM 编辑框架。","companies":"工业 CAD 智能化改图工具与制造设计平台","app":"工程图纸自然语言局部修改、非破坏性 CAD 迭代设计","url":"https://arxiv.org/abs/2502.03997","ref_id":"arXiv:2502.03997","landmark":false},{"id":27,"dir":"D3","short":"CAD-Llama","title":"CAD-Llama: Leveraging Large Language Models for Computer-Aided Design Parametric 3D Model Generation","authors":"Li, J., Ma, W., Li, X., Lou, Y., Zhou, G., & Zhou, X.","venue":"CVPR","year":2025,"type":"代表研究","org":"复旦大学 / 相关研究团队","sub_dir":"层次化结构参数化 CAD 代码大模型","purpose":"弥合底层数值型 CAD 指令与预训练大语言模型代码先验之间的表征鸿沟，提升大模型理解与生成复杂参数化三维模型的能力。","method":"提出嵌入语义注释的结构化参数化 CAD 代码（SPCC）格式，通过层次化标注管线与自适应预训练微调 LLaMA 底座，统一支持文本生成、补全与编辑。","companies":"工业软件与大模型垂类研发团队","app":"面向复杂结构件的统一文本生成、自动补全与参数编辑","url":"https://arxiv.org/abs/2505.04481","ref_id":"arXiv:2505.04481","landmark":false},{"id":28,"dir":"D4","short":"LayoutGPT","title":"LayoutGPT: Compositional Visual Planning and Generation with Large Language Models","authors":"Feng, W., Zhu, W., Fu, T.-J., Jampani, V., Akula, A., He, X., Basu, S., Wang, X. E., & Wang, W. Y.","venue":"NeurIPS","year":2023,"type":"经典奠基","org":"加州大学圣巴巴拉分校 (UCSB) / Google Research","sub_dir":"基于样式表的大模型三维布局规划","purpose":"验证大语言模型是否具备将复杂空间数量与方位描述转化为结构化二维及三维室内物体布局的能力。","method":"以类 CSS 样式表语言表达三维物体尺寸、坐标与朝向，通过上下文学习（In-Context Learning）引导 LLM 直接输出合理的三维室内场景布局。","companies":"Google Research、室内家装智能排布平台","app":"文本驱动的室内家具布局规划、组合式三维场景生成","url":"https://arxiv.org/abs/2305.15393","ref_id":"arXiv:2305.15393","landmark":true},{"id":29,"dir":"D4","short":"LucidDreamer","title":"LucidDreamer: Domain-free Generation of 3D Gaussian Splatting Scenes","authors":"Chung, J., Lee, S., Nam, H., Lee, J., & Lee, K. M.","venue":"IEEE TVCG","year":2024,"type":"代表研究","org":"首尔国立大学 (SNU)","sub_dir":"无领域限制的 3DGS 场景逐步补全","purpose":"解决开放世界复杂三维场景难以用固定资产库覆盖的问题，探索从单图或文本自由构建高保真 3D Gaussian Splatting 场景。","method":"交替执行深度引导的二维扩散补全（Dreaming）与三维点云对齐（Alignment），逐步将多视角外推图像提升为一致的 3DGS 场景。","companies":"空间计算、文旅展示与世界模型研发团队","app":"任意风格三维虚拟场景构建、单图扩展可漫游 3D 空间","url":"https://arxiv.org/abs/2311.13384","ref_id":"arXiv:2311.13384","landmark":false},{"id":30,"dir":"D4","short":"GraphDreamer","title":"GraphDreamer: Compositional 3D Scene Synthesis from Scene Graphs","authors":"Gao, G., Liu, W., Chen, A., Geiger, A., & Schölkopf, B.","venue":"CVPR","year":2024,"type":"代表研究","org":"马普智能系统研究所 (MPI-IS) / 图宾根大学","sub_dir":"基于场景图的解耦组合式三维生成","purpose":"解决多物体文本生成三维场景时极易出现的物体粘连、属性混淆与空间关系错乱问题。","method":"利用大模型将文本解析为物体节点与关系边的场景图，为每个节点分配独立隐式符号距离场（SDF）并在关系约束下联合优化，实现物体级解耦生成。","companies":"游戏与影视概念场景生成研究机构","app":"复杂多物体交互场景的可控生成与物体级独立编辑","url":"https://arxiv.org/abs/2312.00093","ref_id":"arXiv:2312.00093","landmark":false},{"id":31,"dir":"D4","short":"Holodeck","title":"Holodeck: Language Guided Generation of 3D Embodied AI Environments","authors":"Yang, Y., Sun, F.-Y., Weihs, L., VanderBilt, E., Herrasti, A., Han, W., Wu, J., Haber, N., Krishna, R., Liu, L., Callison-Burch, C., Yatskar, M., Kembhavi, A., & Clark, C.","venue":"CVPR","year":2024,"type":"经典奠基","org":"AI2 / 宾夕法尼亚大学 / 斯坦福大学 / 华盛顿大学","sub_dir":"语言引导的可交互三维仿真环境生成","purpose":"解决具身智能与游戏缺乏多样化、语义丰富且可直接物理交互的三维室内环境的问题。","method":"由 GPT-4 分步规划房间建筑、材质与物体空间约束关系，结合 Objaverse 资产检索与物理约束求解器自动生成无穿模的可交互 AI2-THOR 三维场景。","companies":"AI2、具身智能机器人公司、游戏关卡自动化团队","app":"机器人大规模多样化仿真训练环境生成、个性化室内场景搭建","url":"https://arxiv.org/abs/2312.09067","ref_id":"arXiv:2312.09067","landmark":true},{"id":32,"dir":"D4","short":"GALA3D","title":"GALA3D: Towards Text-to-3D Complex Scene Generation via Layout-guided Generative Gaussian Splatting","authors":"Zhou, X., Ran, X., Xiong, Y., He, J., Lin, Z., Wang, Y., Sun, D., & Yang, M.-H.","venue":"ICML","year":2024,"type":"代表研究","org":"加州大学默塞德分校 / 微软等","sub_dir":"布局引导的组合式 3DGS 复杂场景生成","purpose":"弥补单物体 3D 生成难以扩展至多物体复杂交互场景的不足，兼顾全局语义一致性与局部精细几何质量。","method":"利用 LLM 生成初始粗略三维布局，提出布局引导的 3D 高斯表征与自适应布局优化机制，结合实例-场景双路扩散先验联合优化物体位姿与几何。","companies":"微软、游戏与虚拟现实场景生成团队","app":"复杂多物体文本到三维场景生成、可编辑 3DGS 空间搭建","url":"https://arxiv.org/abs/2402.07207","ref_id":"arXiv:2402.07207","landmark":false},{"id":33,"dir":"D4","short":"SceneX","title":"SceneX: Procedural Controllable Large-scale Scene Generation via Large-language Models","authors":"Zhou, M., Wang, Y., Xu, Y., et al.","venue":"arXiv","year":2024,"type":"代表研究","org":"多模态与图形学研究团队","sub_dir":"大模型驱动的大尺度可控程序化场景生成","purpose":"解决现有大模型 3D 场景方法多局限于单一小房间、难以可控生成城市级或大面积自然场景的问题。","method":"构建大规模程序化资产与 Blender 脚本动作库，由 LLM 规划器依据用户指令自动编排地形、道路、建筑群与环境光照的程序化组装流程。","companies":"游戏大世界研发、自动驾驶与智慧城市数字孪生团队","app":"大尺度户外与城市三维场景自动构建、程序化世界快速定制","url":"https://arxiv.org/abs/2403.15698","ref_id":"arXiv:2403.15698","landmark":false},{"id":34,"dir":"D4","short":"I-Design","title":"I-Design: Personalized LLM Interior Designer","authors":"Çelen, A., Han, G., Schindler, K., Van Gool, L., Armeni, I., Obukhov, A., & Wang, X.","venue":"ECCV","year":2024,"type":"代表研究","org":"苏黎世联邦理工学院 (ETH Zurich) / 斯坦福大学","sub_dir":"多智能体协作个性化室内设计师","purpose":"将用户模糊的个性化室内审美偏好转化为结构合理、符合人体工学与空间美学的三维家装设计方案。","method":"设计建筑师、室内设计师、工程师与评审员等多个 LLM 智能体对话协作生成场景图，结合回溯算法优化物体绝对位姿并检索高保真三维资产渲染。","companies":"酷家乐（群核科技）、室内设计 SaaS 与家装电商平台","app":"个性化全屋软装智能设计、三维家装方案快速出图","url":"https://arxiv.org/abs/2404.02838","ref_id":"arXiv:2404.02838","landmark":false},{"id":35,"dir":"D4","short":"DreamScene","title":"DreamScene: 3D Gaussian-based Text-to-3D Scene Generation via Formation Pattern Sampling","authors":"Li, H., Shi, H., Zhang, W., Wu, W., Liao, Y., Wang, L., Lee, L.-h., & Zhou, P.","venue":"ECCV","year":2024,"type":"代表研究","org":"华中科技大学 / 相关研究团队","sub_dir":"形成模式采样的 3DGS 场景合成","purpose":"解决基于 3DGS 的文生场景容易出现几何细节模糊、多视角不一致与前景物体和背景环境脱节的问题。","method":"提出形成模式采样（FPS）平衡快速收敛与纹理细节，并结合渐进式相机视角采样策略将前景生成物体与背景环境无缝融合。","companies":"3D 内容创作与沉浸式数字展厅研发团队","app":"高一致性的开放域文本到 3DGS 场景生成、虚拟背景搭建","url":"https://arxiv.org/abs/2404.03575","ref_id":"arXiv:2404.03575","landmark":false},{"id":36,"dir":"D4","short":"SceneFactor","title":"SceneFactor: Factored Latent 3D Diffusion for Controllable 3D Scene Generation","authors":"Bokhovkin, A., Tulsiani, S., & Dai, A.","venue":"CVPR","year":2025,"type":"代表研究","org":"慕尼黑工业大学 (TUM) / 卡内基梅隆大学 (CMU)","sub_dir":"因子分解潜空间可控三维场景扩散","purpose":"克服端到端三维场景扩散模型难以局部编辑与扩展大房间布局的缺陷，实现语义与几何解耦的可控生成。","method":"将三维场景生成分解为粗粒度语义包围盒布局扩散与细粒度局部几何潜空间扩散两个阶段，支持交互式增删物体与无边界场景扩展。","companies":"TUM/CMU 合作产业界、游戏与室内场景生成平台","app":"可控三维室内场景生成、局部交互式家具替换与空间延展","url":"https://arxiv.org/abs/2412.01801","ref_id":"arXiv:2412.01801","landmark":false},{"id":37,"dir":"D4","short":"LayoutVLM","title":"LayoutVLM: Differentiable Optimization of 3D Layout via Vision-Language Models","authors":"Sun, F.-Y., Liu, W., Gu, S., Lim, D., Bhat, G., Tombari, F., Li, M., Haber, N., & Wu, J.","venue":"CVPR","year":2025,"type":"代表研究","org":"斯坦福大学 / Google","sub_dir":"视觉语言模型结合可微物理布局优化","purpose":"解决纯语言大模型在拥挤三维场景中容易产生穿模、朝向错误以及忽略视觉空间细节的问题。","method":"让 VLM 结合视觉标记预测数值初始位姿与可微空间关系目标函数，再通过梯度可微优化器联合满足物理防碰撞约束与语义对齐意图。","companies":"Google、斯坦福具身智能团队、室内与仿真场景研发团队","app":"高物理合理性复杂室内布局生成、具身智能仿真环境自动搭建","url":"https://arxiv.org/abs/2412.02193","ref_id":"arXiv:2412.02193","landmark":true},{"id":38,"dir":"D5","short":"PolyGen","title":"PolyGen: An Autoregressive Generative Model of 3D Meshes","authors":"Nash, C., Ganin, Y., Eslami, S. M. A., & Battaglia, P. W.","venue":"ICML","year":2020,"type":"经典奠基","org":"Google DeepMind","sub_dir":"自回归多边形网格生成奠基架构","purpose":"首次系统性验证用 Transformer 直接自回归建模三维多边形网格的顶点与面片概率分布，替代传统稠密体素与等值面提取路线。","method":"拆分为顶点模型（按坐标顺序预测顶点）与面片模型（利用指针网络依次选择顶点构成多边形面片）两个级联 Transformer。","companies":"Google DeepMind、游戏与原生网格算法团队","app":"原生多边形网格概率生成、可控低面数资产基础架构","url":"https://arxiv.org/abs/2002.10880","ref_id":"arXiv:2002.10880","landmark":true},{"id":39,"dir":"D5","short":"MeshGPT","title":"MeshGPT: Generating Triangle Meshes with Decoder-Only Transformers","authors":"Siddiqui, Y., Alliegro, A., Artemov, A., Tommasi, T., Sirigatti, D., Rosov, V., Dai, A., & Nießner, M.","venue":"CVPR","year":2024,"type":"经典奠基","org":"慕尼黑工业大学 (TUM) / 都灵理工大学 / Audi","sub_dir":"图卷积词表与仅解码器网格生成","purpose":"克服 Marching Cubes 等值面提取产生大量冗余杂乱三角面的缺陷，直接生成紧凑、锐利、贴近人类美术师布线的三角网格。","method":"利用图卷积 VQ-VAE 学习局部三角面几何与拓扑的离散词表，再用仅解码器 Transformer 自回归预测网格词元序列。","companies":"游戏引擎厂商、3D AIGC 拓扑研发团队","app":"美术师规范三角网格直接生成、低面数硬表面建模","url":"https://arxiv.org/abs/2311.15475","ref_id":"arXiv:2311.15475","landmark":true},{"id":40,"dir":"D5","short":"MeshXL","title":"MeshXL: Neural Coordinate Field for Generative 3D Foundation Models","authors":"Chen, S., Chen, X., Pang, A., Zeng, X., Cheng, W., Fu, Y., Yin, F., Wang, Y., Wang, Z., Zhang, C., Yu, J., & Yu, G.","venue":"NeurIPS","year":2024,"type":"代表研究","org":"上海科技大学 / 腾讯 ARC Lab 等","sub_dir":"神经坐标场与大规模原生网格预训练","purpose":"解决直接离散化网格坐标扩展性差的问题，构建可在百万级网格上扩展训练的自回归三维基础模型。","method":"提出融合显式离散坐标与隐式神经特征的神经坐标场（NeurCF），统一表征非结构化网格并支持文本与图像条件下的高质量生成。","companies":"腾讯、3D 基础模型研发团队","app":"大规模预训练 3D 原生网格生成、多条件美术资产创建","url":"https://arxiv.org/abs/2405.20853","ref_id":"arXiv:2405.20853","landmark":false},{"id":41,"dir":"D5","short":"MeshAnything","title":"MeshAnything: Artist-Created Mesh Generation with Autoregressive Transformers","authors":"Chen, Y., He, T., Huang, D., Ye, W., Chen, S., Tang, J., Chen, X., Cai, Z., Yang, L., Yu, G., Lin, G., & Zhang, C.","venue":"ICLR","year":2025,"type":"代表研究","org":"南洋理工大学 (NTU) / 上海 AI Lab","sub_dir":"形状条件驱动的美术规范重拓扑生成","purpose":"解决现有 3D 扩散/重建管线输出的稠密网格无法直接进入游戏引擎的问题，将重拓扑（Retopology）转化为条件网格生成任务。","method":"结合点云形状编码器与 VQ-VAE 自回归网格解码器，将任意输入稠密模型转化为面数减少数百倍但结构保真的美术师规范网格。","companies":"游戏美术管线、Tripo / Meshy / 腾讯混元 3D","app":"游戏与引擎直出资产自动重拓扑、扩散 3D 模型后处理精简","url":"https://arxiv.org/abs/2406.10163","ref_id":"arXiv:2406.10163","landmark":true},{"id":42,"dir":"D5","short":"MeshAnything V2","title":"MeshAnything V2: Artist-Created Mesh Generation With Adjacent Mesh Tokenization","authors":"Chen, Y., Wang, Y., Luo, Y., Wang, Z., Chen, Z., Zhu, J., Zhang, C., & Lin, G.","venue":"arXiv","year":2024,"type":"代表研究","org":"南洋理工大学 (NTU) / 腾讯等","sub_dir":"邻接网格词元化高效拓扑压缩","purpose":"大幅降低自回归网格序列长度，解决初代 MeshAnything 面数上限低、推理速度慢与训练收敛难的限制。","method":"提出邻接网格词元化（AMT），利用相邻三角面共享边的几何规律用单个顶点表示新增面片，使序列长度减半并将生成上限提升至 1600 面。","companies":"腾讯、游戏美术资产工具链与 3D AIGC 公司","app":"高效率自动化重拓扑、复杂游戏道具规范网格生成","url":"https://arxiv.org/abs/2408.02555","ref_id":"arXiv:2408.02555","landmark":true},{"id":43,"dir":"D5","short":"EdgeRunner","title":"EdgeRunner: Auto-regressive Auto-encoder for Artistic Mesh Generation","authors":"Tang, J., Li, Z., Hao, Z., Liu, X., Zeng, G., Liu, M.-Y., & Zhang, Q.","venue":"ICLR","year":2025,"type":"代表研究","org":"NVIDIA Research / 北京大学","sub_dir":"定长潜空间压缩的自回归网格自编码器","purpose":"打破自回归网格模型受限于变长序列难以结合潜空间扩散的问题，同时提升高分辨率艺术网格的面数上限。","method":"改进经典 EdgeBreaker 遍历算法实现紧凑一维词元化，并构建自回归自编码器将变长网格压缩至定长潜空间，支持 512³ 分辨率下最高 4000 面生成。","companies":"NVIDIA Research、3D 潜空间与拓扑研究团队","app":"高面数艺术网格生成、潜空间可控网格插值与编辑","url":"https://arxiv.org/abs/2409.18114","ref_id":"arXiv:2409.18114","landmark":false},{"id":44,"dir":"D5","short":"BPT","title":"Scaling Mesh Generation via Compressive Tokenization","authors":"Weng, H., Zhao, Z., Lei, B., Yang, X., Liu, J., Lai, Z., Chen, Z., Liu, Y., Jiang, J., Guo, C., Zhang, T., Gao, S., & Guo, C.","venue":"CVPR","year":2025,"type":"代表研究","org":"清华大学 / 腾讯混元等","sub_dir":"分块面片压缩词元化高面数网格生成","purpose":"解决高细节游戏与影视资产（8000+ 三角面）在自回归架构下显存与序列长度爆炸的瓶颈。","method":"提出分块与面片聚合词元化（BPT），通过空间分块索引与局部星形面片聚合将网格序列长度压缩约 75%，实现超过 8K 面的高质量条件生成。","companies":"腾讯混元 3D、高精游戏资产生产管线","app":"高细节高面数规范网格生成、点云/图像到高精拓扑资产","url":"https://arxiv.org/abs/2411.07025","ref_id":"arXiv:2411.07025","landmark":true},{"id":45,"dir":"D5","short":"LLaMA-Mesh","title":"LLaMA-Mesh: Unifying 3D Mesh Generation with Language Models","authors":"Wang, Z., Lorraine, J., Wang, Y., Su, H., Zhu, J., Fidler, S., & Zeng, X.","venue":"arXiv","year":2024,"type":"代表研究","org":"NVIDIA Research / 清华大学","sub_dir":"文本与原生 3D 网格统一大语言模型","purpose":"验证无需修改词表与额外专用编码器、直接把三维网格顶点与面片写成纯文本（OBJ 格式）微调预训练 LLM 的可行性。","method":"对顶点坐标做量化并采用文本化网格表征，在通用对话与 3D 网格数据上联合微调 LLaMA，使单一语言模型兼具 3D 理解、对话与原生网格生成能力。","companies":"NVIDIA Research、通用多模态大模型研究团队","app":"对话式原生 3D 网格生成与理解、统一多模态基座探索","url":"https://arxiv.org/abs/2411.09595","ref_id":"arXiv:2411.09595","landmark":true},{"id":46,"dir":"D5","short":"TreeMeshGPT","title":"TreeMeshGPT: Artistic Mesh Generation with Autoregressive Tree Sequencing","authors":"Lionar, S., Xu, J., & Lee, G. H.","venue":"CVPR","year":2025,"type":"代表研究","org":"新加坡国立大学 (NUS) / 海洋技术研究所","sub_dir":"自回归树序列化一致性法线网格生成","purpose":"解决传统按空间坐标线性排序导致相邻三角面法线翻转、局部拓扑断裂的问题。","method":"提出基于三角面邻接关系的动态生长自回归树序列（Autoregressive Tree Sequencing），确保网格从活动边局部连贯扩展，支持约 5500 面高质量生成。","companies":"游戏与图形学前沿研发团队","app":"法线高度一致的美术规范网格生成、复杂曲面自动布线","url":"https://arxiv.org/abs/2503.11629","ref_id":"arXiv:2503.11629","landmark":false},{"id":47,"dir":"D5","short":"MeshCraft","title":"MeshCraft: Exploring Efficient and Controllable Mesh Generation with Flow-based DiTs","authors":"He, X., Chen, J., Huang, D., et al.","venue":"arXiv","year":2025,"type":"代表研究","org":"清华大学 / 上海 AI Lab 等","sub_dir":"基于流匹配 DiT 的可控面数高效网格生成","purpose":"克服自回归网格生成逐词元串行解码速度慢、且难以精确指定输出面数预算的工程局限。","method":"采用 Transformer VAE 将离散三角面编码至连续潜空间，结合流匹配（Flow-based DiT）并行生成目标网格并支持按指定面数条件精准控制。","companies":"实时 3D 内容生成平台与游戏引擎团队","app":"可控面数预算的高速网格生成、多 LOD 层级资产自动产出","url":"https://arxiv.org/abs/2503.23022","ref_id":"arXiv:2503.23022","landmark":false},{"id":48,"dir":"D6","short":"DreamFusion","title":"DreamFusion: Text-to-3D using 2D Diffusion","authors":"Poole, B., Jain, A., Barron, J. T., & Mildenhall, B.","venue":"ICLR","year":2023,"type":"经典奠基","org":"Google Research / 加州大学伯克利分校","sub_dir":"分数蒸馏采样（SDS）文本生 3D 范式","purpose":"在缺乏大规模三维文本配对数据的背景下，探索仅利用预训练二维文生图扩散先验来优化三维神经辐射场的可行路径。","method":"提出分数蒸馏采样（Score Distillation Sampling, SDS），通过随机视角渲染 NeRF 并由 2D 扩散模型反向传播梯度更新三维几何与外观。","companies":"Google Research、早期 3D AIGC 行业探索者","app":"零样本开放词汇文生 3D 原型、跨模态 2D 先验蒸馏","url":"https://arxiv.org/abs/2209.14988","ref_id":"arXiv:2209.14988","landmark":true},{"id":49,"dir":"D6","short":"Zero-1-to-3","title":"Zero-1-to-3: Zero-shot One Image to 3D Object","authors":"Liu, R., Wu, R., Van Hoorick, B., Tokmakov, P., Zakharov, S., & Vondrick, C.","venue":"ICCV","year":2023,"type":"经典奠基","org":"哥伦比亚大学 / 丰田研究院 (TRI)","sub_dir":"相机位姿条件零样本新视角合成","purpose":"解决单张图像缺乏多视角几何信息导致三维重建模糊的问题，为后续多视角扩散与单图生 3D 管线奠定基础。","method":"在合成三维渲染数据上微调二维扩散模型，使其以相对相机旋转与平移为条件，从单张 RGB 图像零样本预测任意目标视角外观。","companies":"TRI、Stability AI、主流单图生 3D 商业管线","app":"单图多视角合成、单图三维物体重建前序模块","url":"https://arxiv.org/abs/2303.11328","ref_id":"arXiv:2303.11328","landmark":true},{"id":50,"dir":"D6","short":"LRM","title":"LRM: Large Reconstruction Model for Single Image to 3D","authors":"Hong, Y., Zhang, K., Gu, J., Bi, S., Zhou, Y., Liu, D., Liu, F., Sunkavalli, K., Bui, T., & Tan, H.","venue":"ICLR","year":2024,"type":"经典奠基","org":"Adobe Research / 澳大利亚国立大学","sub_dir":"大规模前馈单图三维重建 Transformer","purpose":"取代耗时数十分钟的单样本迭代优化（SDS），开启基于大规模三维数据训练的秒级前馈（Feed-Forward）三维重建时代。","method":"采用 5 亿参数纯 Transformer 架构将图像特征映射至三平面（Triplane）神经辐射场，在大规模三维数据集上端到端训练，约 5 秒完成单图重建。","companies":"Adobe Research、Tripo / Meshy / 腾讯等前馈 3D 引擎","app":"秒级单图转 3D 资产、大规模三维内容快速原型化","url":"https://arxiv.org/abs/2311.04400","ref_id":"arXiv:2311.04400","landmark":true},{"id":51,"dir":"D6","short":"InstantMesh","title":"InstantMesh: Efficient 3D Mesh Generation from a Single Image with Sparse-view Large Reconstruction Models","authors":"Xu, J., Cheng, W., Gao, Y., Wang, X., Gao, S., & Shan, Y.","venue":"arXiv","year":2024,"type":"代表研究","org":"腾讯 ARC Lab","sub_dir":"稀疏多视角前馈网格重建","purpose":"结合多视角扩散的强泛化能力与前馈重建的高速度，实现开源社区可直接落地的 10 秒级单图到带贴图三角网格生成。","method":"串联多视角扩散模型与稀疏视角 LRM，并将可微等值面提取（FlexiCubes）引入端到端训练，直接监督网格表面几何与纹理质量。","companies":"腾讯 ARC Lab、开源 3D 生成生态","app":"单图快速生成带贴图三维网格、3D Agent 异形资产调用工具","url":"https://arxiv.org/abs/2404.07191","ref_id":"arXiv:2404.07191","landmark":false},{"id":52,"dir":"D6","short":"MeshLRM","title":"MeshLRM: Large Reconstruction Model for High-Quality Meshes","authors":"Wei, X., Zhang, K., Bi, S., Tan, H., Luan, F., Deschaintre, V., Sunkavalli, K., Su, H., & Xu, Z.","venue":"ECCV","year":2024,"type":"代表研究","org":"Adobe Research / 加州大学圣迭戈分校 (UCSD)","sub_dir":"面向高质量网格的简化前馈重建架构","purpose":"改进 LRM 仅输出隐式体渲染场、导出网格质量不佳的问题，探索更简洁高效的端到端网格直接重建架构。","method":"采用极简纯 Transformer 结合射线嵌入与两阶段训练（先 NeRF 预热，再引入可微网格渲染微调），在 1 秒内从稀疏视角重建高保真网格。","companies":"Adobe Research、快速三维重建商用管线","app":"亚秒级稀疏视角高精网格重建、电商与游戏快速资产化","url":"https://arxiv.org/abs/2404.12385","ref_id":"arXiv:2404.12385","landmark":false},{"id":53,"dir":"D6","short":"CraftsMan","title":"CraftsMan: High-fidelity Mesh Generation with 3D Native Diffusion and Interactive Geometry Refiner","authors":"Li, W., Liu, J., Chen, R., Liang, Y., Chen, X., Tan, P., & Long, X.","venue":"CVPR","year":2025,"type":"代表研究","org":"香港科技大学 / 影眸等研究合作者","sub_dir":"原生 3D 扩散与交互式法线几何精修","purpose":"模仿人类建模师“先定粗模、再精雕细节”的工作流，兼顾原生 3D 扩散的全局结构合理性与表面高频雕刻细节。","method":"第一阶段用原生 3D 潜空间 DiT 快速生成规整粗几何，第二阶段引入基于法线图的几何精修器实现高保真表面细节增强与交互式局部雕刻。","companies":"商业 3D 生成平台、游戏角色与道具雕刻工具链","app":"高保真游戏模型粗模生成与交互式表面细节精修","url":"https://arxiv.org/abs/2405.14979","ref_id":"arXiv:2405.14979","landmark":false},{"id":54,"dir":"D6","short":"CLAY","title":"CLAY: A Controllable Large-scale Generative Model for Creating High-quality 3D Assets","authors":"Zhang, L., Wang, Z., Zhang, Q., Qiu, Q., Pang, A., Jiang, H., Yang, W., Xu, L., & Yu, J.","venue":"ACM TOG (SIGGRAPH)","year":2024,"type":"经典奠基","org":"上海科技大学 / 影眸科技 (Deemos)","sub_dir":"十亿级原生 3D 几何与 PBR 材质基础模型","purpose":"验证原生三维潜空间扩散 Transformer 在十亿参数规模下的扩展规律，生成可直接满足游戏与影视制作标准的几何与 PBR 材质。","method":"构建多分辨率神经场 VAE 与 1.5B 参数潜空间 DiT，支持文本、图像、体素与点云等多模态可控条件，并配套高分辨率 PBR 贴图生成模块。","companies":"影眸科技 (Deemos / Rodin)、游戏与影视制作工作室","app":"商业级高精度 3D 资产创作（Rodin 引擎核心架构）","url":"https://arxiv.org/abs/2406.13897","ref_id":"arXiv:2406.13897","landmark":true},{"id":55,"dir":"D6","short":"3DTopia-XL","title":"3DTopia-XL: Scaling High-quality 3D Asset Generation via Primitive Diffusion","authors":"Chen, Z., Tang, J., Dong, Y., Cao, Z., Hong, F., Lan, Y., Wang, T., Xie, H., Wu, T., Saito, S., Pan, L., Lin, D., & Liu, Z.","venue":"CVPR (Highlight)","year":2025,"type":"代表研究","org":"南洋理工大学 (NTU) / 上海 AI Lab","sub_dir":"基于三维基元扩散的 PBR 资产原生生成","purpose":"将几何与物理材质（PBR）统一编码在紧凑的三维基元表征中，实现端到端一次生成完整可渲染的图形引擎资产。","method":"提出基于稀疏体素基元的 PrimX 紧凑表征，联合编码局部 SDF 几何与反照率/粗糙度/金属度材质通道，并通过扩散 Transformer 大规模训练。","companies":"上海 AI Lab、游戏与数字孪生 PBR 资产团队","app":"端到端带 PBR 材质的引擎级 3D 资产快速生成","url":"https://arxiv.org/abs/2409.12957","ref_id":"arXiv:2409.12957","landmark":false},{"id":56,"dir":"D6","short":"TRELLIS","title":"Structured 3D Latents for Scalable and Versatile 3D Generation","authors":"Xiang, J., Lv, Z., Xu, S., Deng, Y., Wang, R., Zhang, B., Chen, D., Tong, X., & Yang, J.","venue":"CVPR (Highlight)","year":2025,"type":"经典奠基","org":"微软亚洲研究院 (MSRA) / 清华大学","sub_dir":"结构化三维潜空间统一多格式生成","purpose":"解决现有 3D 表征（纯向量集或单一隐式场）难以同时兼顾精细局部几何、高质量外观与多格式灵活导出的矛盾。","method":"提出将稀疏三维体素结构与预训练视觉基础模型密集特征融合的结构化潜空间（SLat），采用流匹配 Transformer 生成，可按需解码为 3DGS、辐射场或网格。","companies":"微软亚洲研究院、开源 3D 生成生态与众多商业化二开平台","app":"多格式通用 3D 资产生成、局部三维区域编辑与风格变体","url":"https://arxiv.org/abs/2412.01506","ref_id":"arXiv:2412.01506","landmark":true},{"id":57,"dir":"D6","short":"Hunyuan3D 2.0","title":"Hunyuan3D 2.0: Scaling Diffusion Models for High Resolution Textured 3D Assets Generation","authors":"Tencent Hunyuan3D Team (Zhao, Z., Lai, Z., Lin, Q., et al.)","venue":"arXiv","year":2025,"type":"代表研究","org":"腾讯混元 3D 团队","sub_dir":"解耦式高分辨率几何与纹理生成体系","purpose":"构建工业级开源高分辨率带纹理三维资产生成基座，缩小开源 3D 模型与闭源商业系统在细节锐度与贴图一致性上的差距。","method":"采用两阶段解耦架构：Hunyuan3D-DiT 基于向量集与流匹配生成高分辨率白模几何，Hunyuan3D-Paint 结合几何与视角条件生成高分辨率无缝纹理。","companies":"腾讯（混元 3D 开源与云端创作平台）","app":"游戏、电商与 3D 打印高精带贴图资产工业化生产","url":"https://arxiv.org/abs/2501.12202","ref_id":"arXiv:2501.12202","landmark":true},{"id":58,"dir":"D6","short":"TripoSG","title":"TripoSG: High-Fidelity 3D Shape Synthesis using Large-Scale Rectified Flow Models","authors":"Li, Y., Zou, Z.-X., Liu, Z., Wang, D., Liang, Y., Yu, Z., Liu, X., Guo, Y.-C., Liang, D., Ouyang, W., & Cao, Y.-P.","venue":"arXiv","year":2025,"type":"代表研究","org":"VAST AI Research (Tripo)","sub_dir":"大规模流匹配高保真三维几何合成","purpose":"系统验证数据清洗规模、混合几何监督 VAE 与大规模 Rectified Flow Transformer 对三维形状细节与锐利边缘的提升作用。","method":"在两百万级精筛高质量三维数据上训练混合监督（SDF、法线与 Eikonal 损失）3D VAE 与大规模流匹配 DiT，显著增强复杂轮廓与硬表面几何还原度。","companies":"VAST (Tripo)、商业 3D 生成与游戏资产工具链","app":"高几何保真度单图转 3D 白模、复杂道具与角色快速建模","url":"https://arxiv.org/abs/2502.06608","ref_id":"arXiv:2502.06608","landmark":true},{"id":59,"dir":"D7","short":"RigNet","title":"RigNet: Neural Rigging for Articulated Characters","authors":"Xu, Z., Zhou, Y., Kalogerakis, E., Landreth, C., & Singh, K.","venue":"ACM TOG (SIGGRAPH)","year":2020,"type":"经典奠基","org":"麻省大学阿默斯特分校 / Adobe Research / 多伦多大学","sub_dir":"端到端神经网络角色自动绑骨与蒙皮","purpose":"解决不同形态三维角色（人形、四足、奇幻生物）手工绑定骨骼与刷蒙皮权重耗时极长、且传统模板法无法跨形态泛化的问题。","method":"直接以三维网格为输入，利用图神经网络预测关节空间位置、层次化骨骼树连接拓扑及每个顶点的蒙皮权重分布。","companies":"Adobe (Mixamo)、游戏与动画制作工作室","app":"游戏与动画角色自动绑骨蒙皮、异形生物快速可驱动化","url":"https://arxiv.org/abs/2005.00559","ref_id":"arXiv:2005.00559","landmark":true},{"id":60,"dir":"D7","short":"TEXTure","title":"TEXTure: Text-Guided Texturing of 3D Shapes","authors":"Richardson, E., Metzer, G., Alaluf, Y., Giryes, R., & Cohen-Or, D.","venue":"SIGGRAPH","year":2023,"type":"经典奠基","org":"特拉维夫大学 (Tel Aviv University)","sub_dir":"迭代深度条件视图投影三维贴图绘制","purpose":"解决三维白模缺乏高效文本驱动贴图生成手段的问题，实现分钟级文本引导的纹理绘制、风格迁移与局部重绘。","method":"沿环绕视角迭代调用深度条件扩散模型绘制外观，并提出动态三分图（Keep / Refine / Generate）分区机制保证跨视角纹理衔接平滑。","companies":"游戏美术贴图工具、3D 内容创作平台","app":"白模文本自动上色、已有 3D 资产纹理风格迁移与局部改色","url":"https://arxiv.org/abs/2302.01721","ref_id":"arXiv:2302.01721","landmark":true},{"id":61,"dir":"D7","short":"Text2Tex","title":"Text2Tex: Text-driven Texture Synthesis via Diffusion Models","authors":"Chen, D. Z., Siddiqui, Y., Lee, H.-Y., Tulyakov, S., & Nießner, M.","venue":"ICCV","year":2023,"type":"代表研究","org":"慕尼黑工业大学 (TUM) / Snap Research","sub_dir":"动态视角规划渐进式纹理补全","purpose":"缓解多视角投影贴图在复杂遮挡区域产生拉伸变形与视角接缝的问题。","method":"设计自动视角选择策略，根据当前未着色表面覆盖率动态决定下一补全视角，并结合深度感知局部重绘生成高分辨率完整 UV 贴图。","companies":"Snap Research、三维资产自动贴图工作流","app":"复杂拓扑白模全自动 UV 贴图绘制、遮挡区域自适应修复","url":"https://arxiv.org/abs/2303.11396","ref_id":"arXiv:2303.11396","landmark":false},{"id":62,"dir":"D7","short":"MatFuse","title":"MatFuse: Controllable Material Generation with Diffusion Models","authors":"Vecchio, G., Sortino, R., Palazzo, S., & Spampinato, C.","venue":"CVPR","year":2024,"type":"代表研究","org":"卡塔尼亚大学 / Adobe Research 合作生态","sub_dir":"多条件可控 SVBRDF 物理材质扩散生成","purpose":"满足游戏与影视 PBR 管线对可平铺、物理准确材质贴图（漫反射、法线、粗糙度、镜面反射）的多模态可控创作需求。","method":"构建统一潜空间扩散模型，同时融合文本、草图、色板与参考图等多种条件信号，输出四通道物理渲染材质贴图并支持局部材质编辑。","companies":"Adobe Substance 3D、游戏引擎材质库平台","app":"工业与游戏级 PBR 材质贴图可控生成与风格定制","url":"https://arxiv.org/abs/2308.11408","ref_id":"arXiv:2308.11408","landmark":false},{"id":63,"dir":"D7","short":"SyncMVD","title":"Text-Guided Texturing by Synchronized Multi-View Diffusion","authors":"Liu, Y., Xie, M., Liu, H., & Wong, T.-T.","venue":"SIGGRAPH Asia","year":2024,"type":"代表研究","org":"香港中文大学 (CUHK)","sub_dir":"同步多视角扩散全局一致贴图生成","purpose":"根治顺序逐视角绘制（如 TEXTure）导致的误差累积与正背面风格不一致（多面伪影）问题。","method":"在扩散去噪的每一步中将多视角潜变量同步投影至三维共享纹理空间进行加权融合，再反投影回各视角继续去噪，强制达成全局纹理共识。","companies":"游戏美术自动化与 3D 贴图生成平台","app":"无接缝全局一致 3D 纹理生成、多视角风格对齐","url":"https://arxiv.org/abs/2311.12891","ref_id":"arXiv:2311.12891","landmark":false},{"id":64,"dir":"D7","short":"Paint3D","title":"Paint3D: Paint Anything 3D with Lighting-Less Texture Diffusion Models","authors":"Zeng, X., Chen, X., Qi, Z., Liu, W., Zhao, Z., Wang, Z., Fu, B., Liu, Y., & Yu, G.","venue":"CVPR","year":2024,"type":"代表研究","org":"腾讯 ARC Lab / 复旦大学","sub_dir":"无光照伪影的由粗到精三维贴图生成","purpose":"消除二维扩散模型直接生成纹理时自带的阴影与高光烘焙伪影，使贴图能够在游戏引擎实时动态光照下正确渲染。","method":"采用“粗略多视角投影采样 + UV 空间去光照精修扩散模型”两阶段框架，补齐遮挡空洞并剥离烘焙光照，输出 2K 高清纯净反照率贴图。","companies":"腾讯混元 3D、游戏引擎实时渲染管线","app":"实时动态光照引擎可用的高质量无阴影纹理贴图生产","url":"https://arxiv.org/abs/2312.13913","ref_id":"arXiv:2312.13913","landmark":true},{"id":65,"dir":"D7","short":"URDFormer","title":"URDFormer: A Pipeline for Constructing Articulated Simulation Environments from Real-World Images","authors":"Chen, Z., Walsman, A., Memmel, M., Mo, K., Fang, A., Vemuri, K., Wu, A., Fox, D., & Gupta, A.","venue":"RSS","year":2024,"type":"代表研究","org":"华盛顿大学 / NVIDIA","sub_dir":"真实图像到可交互 URDF 仿真环境构建","purpose":"将真实世界的室内与家具照片自动转化为带可开合抽屉、柜门关节结构的物理仿真模型，降低具身智能场景构建成本。","method":"训练预测部件结构与关节连接关系的 Transformer，将真实图像直接映射为标准 URDF 铰接体描述文件，并利用程序化合成数据大规模预训练。","companies":"NVIDIA、具身智能仿真平台与机器人研发团队","app":"Real-to-Sim 可交互家具建模、机器人开门/开抽屉训练环境","url":"https://arxiv.org/abs/2405.11656","ref_id":"arXiv:2405.11656","landmark":false},{"id":66,"dir":"D7","short":"Articulate-Anything","title":"Articulate-Anything: Automatic Modeling of Articulated Objects via a Vision-Language Foundation Model","authors":"Le, L., Xie, J., Liang, W., Wang, H.-J., Yang, Y., Ma, Y. J., Vedder, K., Krishna, A., Jayaraman, D., & Eaton, E.","venue":"ICLR","year":2025,"type":"代表研究","org":"宾夕法尼亚大学 (UPenn) 等","sub_dir":"基于 VLM 视觉自纠错的铰接体自动建模 Agent","purpose":"自动化构建可交互三维数字孪生（URDF），解决从文本、图像或视频中准确推断复杂物体旋转/平移关节轴线与运动范围的难题。","method":"构建 Actor-Critic 视觉语言智能体框架，由 VLM 编写关节程序并在仿真器中渲染运动过程，对比目标视频/图像自动诊断并迭代修正关节参数。","companies":"具身智能公司、机器人仿真与数字孪生资产团队","app":"多模态输入自动生成可交互 URDF 物体、机器人操作策略仿真训练","url":"https://arxiv.org/abs/2410.13882","ref_id":"arXiv:2410.13882","landmark":true},{"id":67,"dir":"D7","short":"MaterialAnything","title":"MaterialAnything: Fully-Automated PBR Material Generation with Diffusion Models","authors":"Huang, X., Wang, T., Liu, Z., & Wang, Q.","venue":"CVPR","year":2025,"type":"代表研究","org":"清华大学 / 香港中文大学等","sub_dir":"统一全自动三维 PBR 物理材质生成","purpose":"统一处理无贴图白模与已有光照纹理的模型，全自动产出可用于专业渲染引擎的完整 PBR 物理材质通道。","method":"基于预训练扩散架构引入置信度掩码与渐进式生成策略，在不同光照条件下稳定解耦并合成反照率、粗糙度、金属度与法线贴图。","companies":"游戏与影视 PBR 材质管线、3D AIGC 平台","app":"三维白模与扫描模型一键生成全套 PBR 物理材质","url":"https://arxiv.org/abs/2411.15138","ref_id":"arXiv:2411.15138","landmark":false},{"id":68,"dir":"D7","short":"UniRig","title":"One Model to Rig Them All: Diverse Skeleton Rigging with Autoregressive Models","authors":"Zhang, J.-P., et al. (VAST / 清华大学等)","venue":"SIGGRAPH","year":2025,"type":"代表研究","org":"清华大学 / VAST (Tripo)","sub_dir":"统一自回归骨骼树词元化通用绑骨模型","purpose":"解决现有自动绑骨工具局限于人形模板、面对动物、机甲与奇幻生物时骨骼拓扑预测失败的问题。","method":"提出紧凑的骨骼树词元化方案，利用大规模自回归模型统一预测任意类别 3D 资产的骨骼层次结构与蒙皮权重，实现通用一键绑骨。","companies":"VAST (Tripo)、游戏动画研发工作室","app":"全品类游戏角色/生物/机械资产自动化绑骨与动画驱动","url":"https://arxiv.org/abs/2504.12451","ref_id":"arXiv:2504.12451","landmark":true},{"id":69,"dir":"D7","short":"PartCrafter","title":"PartCrafter: Structured 3D Mesh Generation via Compositional Latent Diffusion Transformers","authors":"Lin, Y., et al.","venue":"NeurIPS","year":2025,"type":"代表研究","org":"北京大学 / 字节跳动等","sub_dir":"单图直出部件级可拆分组合网格生成","purpose":"打破常规单图生 3D 只能输出单一整体死网格的局限，直接生成由多个语义独立、几何完整的部件组成的可编辑三维资产。","method":"提出组合式潜空间扩散 Transformer，在一次前向去噪过程中同步生成物体的所有语义部件网格及其精确空间装配关系，并完整补全被遮挡内部几何。","companies":"字节跳动、游戏美术与可编辑 3D 资产创作平台","app":"单图生成部件级可拆分 3D 模型、局部部件替换与动画装配","url":"https://arxiv.org/abs/2506.05573","ref_id":"arXiv:2506.05573","landmark":true},{"id":70,"dir":"D8","short":"Objaverse","title":"Objaverse: A Universe of Annotated 3D Objects","authors":"Deitke, M., Schwenk, D., Salvador, J., Weihs, L., Michel, O., VanderBilt, E., Schmidt, L., Ehsani, K., Kembhavi, A., & Farhadi, A.","venue":"CVPR","year":2023,"type":"数据与基准","org":"AI2 (Allen Institute for AI) / 华盛顿大学","sub_dir":"大规模开源带标注三维物体基础数据集","purpose":"打破 ShapeNet 等早期数据集规模小、品类少、缺乏材质细节的瓶颈，为 3D 生成大模型与开放世界 3D 理解提供数据底座。","method":"汇集并清洗超过 80 万个带纹理与语义标注的开源 3D 模型，覆盖数万类日常与虚拟资产，直接催生了 Zero-1-to-3、LRM、Holodeck 等一系列工作。","companies":"全球所有 3D 生成、多模态与具身智能实验室","app":"3D 基础生成模型训练、3D Agent 场景资产检索库","url":"https://arxiv.org/abs/2212.08051","ref_id":"arXiv:2212.08051","landmark":true},{"id":71,"dir":"D8","short":"OpenShape","title":"OpenShape: Scaling Up 3D Shape Representation Towards Open-World Understanding","authors":"Liu, M., Shi, R., Kuang, K., Zhu, Y., Li, X., Han, S., Cai, H., Porikli, F., & Su, H.","venue":"NeurIPS","year":2023,"type":"代表研究","org":"加州大学圣迭戈分校 (UCSD) / 清华大学 / MIT","sub_dir":"开放世界三维点云-图文跨模态对齐表征","purpose":"建立类似 CLIP 的三维跨模态语义对齐空间，实现零样本开放词汇 3D 物体检索、分类与语义理解。","method":"融合 Objaverse 等多源数据集并借助大模型自动补全高质量三维文本描述，大规模对比学习对齐点云编码器与预训练图文特征空间。","companies":"3D 资产检索引擎、游戏素材库与 3D Agent 检索模块","app":"文本/图像跨模态检索 3D 资产、开放世界三维语义理解","url":"https://arxiv.org/abs/2305.10764","ref_id":"arXiv:2305.10764","landmark":false},{"id":72,"dir":"D8","short":"Objaverse-XL","title":"Objaverse-XL: A Universe of 10M+ 3D Objects","authors":"Deitke, M., Liu, R., Wallingford, M., Ngo, H., Michel, O., Kusupati, A., Fan, A., Laforte, C., Voleti, V., Gadre, S. Y., VanderBilt, E., Kembhavi, A., Vondrick, C., Gkioxari, G., Ehsani, K., Schmidt, L., & Farhadi, A.","venue":"NeurIPS (Datasets & Benchmarks)","year":2023,"type":"数据与基准","org":"AI2 / 哥伦比亚大学 / 华盛顿大学 / Caltech","sub_dir":"千万级开源三维资产与多源数据工程","purpose":"将开源三维数据规模推进至千万量级，支撑大规模 3D 基础模型的 Scaling Law 验证与跨领域泛化。","method":"整合来自 GitHub、Thingiverse、Sketchfab 等多源渠道的 1000 万+ 3D 物体（含 CAD、网格与扫描模型），提供统一过滤与渲染管线。","companies":"头部 3D AIGC 公司、大厂多模态 3D 预训练团队","app":"千万级 3D 生成模型预训练、大规模 3D 代码逆向数据原料","url":"https://arxiv.org/abs/2307.05663","ref_id":"arXiv:2307.05663","landmark":true},{"id":73,"dir":"D8","short":"3D-LLM","title":"3D-LLM: Injecting the 3D World into Large Language Models","authors":"Hong, Y., Zhen, H., Chen, P., Zheng, S., Du, Y., Chen, Z., & Gan, C.","venue":"NeurIPS (Spotlight)","year":2023,"type":"经典奠基","org":"麻省大学阿默斯特分校 / MIT-IBM Watson AI Lab","sub_dir":"三维世界注入大语言模型奠基架构","purpose":"使大语言模型直接接收三维点云与空间特征，统一完成三维场景描述、问答、定位与任务规划。","method":"利用多视角渲染提取二维视觉基础模型特征并反投影重建三维语义特征，结合三维位置编码接入 LLM，并构建 30 万+ 三维语言指令数据。","companies":"MIT-IBM、通用多模态与具身大模型研发团队","app":"三维场景问答与定位、3D Agent 底层空间认知模块","url":"https://arxiv.org/abs/2307.12981","ref_id":"arXiv:2307.12981","landmark":true},{"id":74,"dir":"D8","short":"PointLLM","title":"PointLLM: Empowering Large Language Models to Understand Point Clouds","authors":"Xu, R., Wang, X., Wang, T., Chen, Y., Pang, J., & Lin, D.","venue":"ECCV","year":2024,"type":"代表研究","org":"上海 AI Lab / 香港中文大学","sub_dir":"彩色点云端到端大语言模型理解","purpose":"不依赖多视角二维渲染代理，直接让大语言模型原生理解带颜色信息的三维物体点云并遵循复杂指令。","method":"构建 73 万+ 点云-文本指令微调数据集，采用两阶段对齐与指令微调策略将点云编码器接入 LLM，实现精准的三维物体细粒度描述与对话。","companies":"上海 AI Lab、三维视觉大模型团队","app":"三维资产自动语义标注、3D 模型质量与属性对话问答","url":"https://arxiv.org/abs/2308.16911","ref_id":"arXiv:2308.16911","landmark":false},{"id":75,"dir":"D8","short":"LEO","title":"An Embodied Generalist Agent in 3D World","authors":"Huang, J., Yong, S., Ma, X., Linghu, X., Li, P., Wang, Y., Li, Q., Zhu, S.-C., Jia, B., & Huang, S.","venue":"ICML","year":2024,"type":"代表研究","org":"北京通用人工智能研究院 (BIGAI) / 清华 / 北大","sub_dir":"三维世界通用具身感知-推理-行动智能体","purpose":"将三维物体与场景理解延伸至跨任务推理与物理行动，验证单一多模态模型在三维世界中的通用智能体能力。","method":"采用对象级三维点云与二维视角统一词元化，经大规模三维视觉-语言对齐与具身指令微调，统一支持场景问答、规划与机器人动作输出。","companies":"BIGAI、具身智能与通用多模态 Agent 研发团队","app":"三维环境通用任务规划、具身场景理解与交互决策","url":"https://arxiv.org/abs/2311.12871","ref_id":"arXiv:2311.12871","landmark":false},{"id":76,"dir":"D8","short":"GPTEval3D","title":"GPT-4V(ision) is a Human-Aligned Evaluator for Text-to-3D Generation","authors":"Wu, T., Yang, G., Li, Z., Zhang, K., Liu, Z., Guibas, L., Lin, D., & Wetzstein, G.","venue":"CVPR","year":2024,"type":"数据与基准","org":"斯坦福大学 / 香港中文大学 / 上海 AI Lab","sub_dir":"与人类审美对齐的 VLM 自动三维评测器","purpose":"解决 CLIP Score 等传统指标无法评估三维几何合理性与多视角一致性、而人工评测成本极高的评测瓶颈。","method":"利用多视角渲染图与成对比较提示词，通过 GPT-4V 从文本对齐、三维合理性、纹理细节等维度自动打分并计算与人类偏好高度一致的 Elo 排名。","companies":"各大 3D 生成团队的自动评测与 RL 奖励建模参考标准","app":"3D 生成模型自动化评测、3D Agent 视觉裁判与奖励设计","url":"https://arxiv.org/abs/2401.04092","ref_id":"arXiv:2401.04092","landmark":true},{"id":77,"dir":"D8","short":"SpatialVLM","title":"SpatialVLM: Endowing Vision-Language Models with Spatial Reasoning Capabilities","authors":"Chen, B., Xu, Z., Kirmani, S., Ichter, B., Sadigh, D., Guibas, L., & Xia, F.","venue":"CVPR","year":2024,"type":"经典奠基","org":"Google DeepMind / 斯坦福大学","sub_dir":"互联网规模度量级三维空间推理 VLM","purpose":"弥补二维图文预训练 VLM 缺乏真实三维距离、尺寸与相对方位度量推理能力的短板。","method":"构建自动化三维空间数据合成管线，从 1000 万张互联网图像中借助度量深度与分割模型提取 20 亿条三维空间 VQA 样本用于 VLM 训练。","companies":"Google DeepMind、多模态空间智能与机器人团队","app":"VLM 度量级三维距离/尺寸估计、3D Agent 空间误差精准诊断","url":"https://arxiv.org/abs/2401.12168","ref_id":"arXiv:2401.12168","landmark":true},{"id":78,"dir":"D8","short":"ShapeLLM","title":"ShapeLLM: Universal 3D Object Understanding for Embodied Interaction","authors":"Qi, Z., Dong, R., Zhang, S., Geng, H., Han, C., Ge, Z., Yi, L., & Ma, K.","venue":"ECCV","year":2024,"type":"代表研究","org":"清华大学 / 香港大学 / 北京大学","sub_dir":"面向具身交互的通用三维物体理解大模型","purpose":"提升大模型对三维物体部件结构、可操作性（Affordance）与细粒度几何特征的通用理解能力。","method":"提出多视角蒸馏增强的 ReCon++ 点云编码器，并结合包含部件与交互信息的指令数据集训练三维大语言模型。","companies":"具身智能操作团队、三维物体分析与检索平台","app":"三维物体部件与功能理解、交互式 3D 资产问答与定位","url":"https://arxiv.org/abs/2402.17766","ref_id":"arXiv:2402.17766","landmark":false},{"id":79,"dir":"D8","short":"SpatialRGPT","title":"SpatialRGPT: Grounded Spatial Reasoning in Vision Language Models","authors":"Cheng, A.-C., Yin, H., Fu, Y., Guo, Q., Yang, R., Kautz, J., Wang, X., & Liu, S.","venue":"NeurIPS","year":2024,"type":"代表研究","org":"NVIDIA Research / 加州大学圣迭戈分校 (UCSD)","sub_dir":"区域级三维场景图与深度插件空间推理","purpose":"使视觉语言模型能够针对用户指定的任意二维框/掩码区域，精准回答复杂的三维相对位置、高度与尺度推理问题。","method":"构建从二维图像自动提取三维场景图的区域空间数据管线，并在 VLM 中引入灵活的深度特征插件模块以支持区域级度量空间推理。","companies":"NVIDIA Research、空间计算与三维场景理解团队","app":"局部区域三维空间关系精确定位、3D 编辑与布局校验器","url":"https://arxiv.org/abs/2406.01584","ref_id":"arXiv:2406.01584","landmark":true},{"id":80,"dir":"D8","short":"VSI-Bench","title":"Thinking in Space: How Multimodal Large Language Models See, Remember, and Recall Spaces","authors":"Yang, J., Yang, S., Gupta, A. W., Han, R., Fei-Fei, L., & Xie, S.","venue":"CVPR","year":2025,"type":"数据与基准","org":"纽约大学 (NYU) / 斯坦福大学","sub_dir":"视频级视觉空间智能与认知地图评测基准","purpose":"系统评估多模态大模型从连续多视角视频中理解三维空间结构、构建隐式认知地图并回忆空间布局的真实能力。","method":"构建包含 5000+ 高质量问答对的 VSI-Bench，覆盖物体计数、绝对/相对距离、房间尺寸与路线规划等任务，揭示当前 MLLM 在空间记忆上的核心短板。","companies":"Google、OpenAI、World Labs 等空间智能基础模型评估团队","app":"多模态大模型空间智能标准评测、3D 认知地图能力诊断","url":"https://arxiv.org/abs/2412.14171","ref_id":"arXiv:2412.14171","landmark":true},{"id":81,"dir":"D1","short":"CodeGen-3D","title":"CodeGen-3D: A Benchmark for Evaluating LLMs in Zero-Shot and Iterative 3D Modeling in Blender","authors":"Ji, H., Aditya, K., Escalante, S., & Qiu, Y.","venue":"IEEE Access","year":2026,"type":"数据与基准","org":"圣何塞州立大学 (San José State University)","sub_dir":"Blender 代码生成与多轮自纠错基准","purpose":"量化评估大模型在零样本与多轮迭代场景下编写可执行 Blender Python（bpy）建模脚本的可靠性，揭示通用 LLM 一次直出脚本失败率极高（21%–92%）的痛点。","method":"构建基于 Objaverse 的 100 条多样化提示基准与标准化无头 Blender 六视角渲染评测管线，从脚本执行错误率、多视角 CLIP 对齐度与 VLM-as-a-Judge 偏好三维度对比，验证多轮自纠错 Agent 闭环可将错误率压低至 3%–4%。","companies":"Blender 开源社区、AIGC 3D 工具与评测团队","app":"程序化 3D 代码 Agent 评测、自动化脚本纠错管线基准测试","url":"https://doi.org/10.1109/ACCESS.2026.3654948","ref_id":"DOI:10.1109/ACCESS.2026.3654948","landmark":false},{"id":82,"dir":"D2","short":"VIGA","title":"Vision-as-Inverse-Graphics Agent via Interleaved Multimodal Reasoning","authors":"Yin, S., Ge, J., Wang, Z. Z., Li, X., Black, M. J., Darrell, T., Kanazawa, A., & Feng, H.","venue":"arXiv","year":2026,"type":"代表研究","org":"加州大学伯克利分校 / 马普所 (UC Berkeley / MPI-IS)","sub_dir":"交错多模态逆向图形学 3D Agent","purpose":"解决无需微调模型即可让视觉语言模型完成高精度 3D 逆向图形重建与交互式编辑的问题，直接对标并在 BlenderGym / BlenderBench 基准上验证复杂 3D 编辑能力。","method":"提出交错多模态推理（Interleaved Multimodal Reasoning）Agent 框架，将 3D 编辑建模为“代码生成 → 主动视角观察 → 视觉差异分析 → 迭代程序修正”的闭环逆向图形过程，在零微调条件下于 BlenderGym 等基准取得显著涨点。","companies":"游戏引擎 AI 研发、3D 内容创作平台、前沿具身与空间智能实验室","app":"免训练 3D 场景与资产视觉逆向编辑、Blender 自动化交互式调优","url":"https://arxiv.org/abs/2601.11109","ref_id":"arXiv:2601.11109","landmark":true},{"id":83,"dir":"D2","short":"BlenderFORGE","title":"BlenderFORGE: Framework for Optimizing Reactive 3D-Graphics Editing Ability of MLLMs","authors":"Guo, Z., Zhang, T., Rong, Y., Liu, Y., Guo, Y., Ni, J., Lu, L., Wu, Z., & Xu, D.","venue":"arXiv","year":2026,"type":"代表研究","org":"香港科技大学 / 商汤科技 (HKUST / SenseTime)","sub_dir":"开源 MLLM 沙盒强化学习 3D 编辑框架","purpose":"针对 BlenderGym 暴露的痛点——现有 3D 编辑 Agent 高度依赖闭源大模型 API 且缺乏端到端环境训练范式——探索让轻量级开源多模态模型具备响应式 3D 精准编辑能力。","method":"构建扰动式可扩展 3D 编辑数据生成管线（覆盖摆位、形态键、光照、材质四类任务）与隔离式 Blender 沙盒（确定性执行代码、渲染预览并计算奖励），采用“教师轨迹 SFT 冷启动 + 多轮工具交互强化学习（AgentLoop-RL）”两阶段训练，在部分评测指标上使 Qwen3-VL-8B / Qwen3.5-9B 等开源模型与若干零样本闭源基线表现相当或更优。","companies":"商汤科技、腾讯/字节/米哈游等 AIGC 3D 工具链研发团队","app":"端侧/私有化部署的 3D 编辑 Agent、开源多模态 3D 助手后训练","url":"https://arxiv.org/abs/2611.10768","ref_id":"arXiv:2611.10768","landmark":true},{"id":84,"dir":"D2","short":"VETR","title":"VETR: Verified Execution Trajectories for Refinement","authors":"Ma, Y., Ai, K., Dai, G., Yu, C., Wang, C., & Shen, H.","venue":"arXiv","year":2026,"type":"代表研究","org":"Execution-Grounded 3D Agent 研究团队","sub_dir":"基于执行轨迹验证的 3D 符号图形自我修正","purpose":"解决 BlenderGym / BlenderAlchemy 路线中“纯靠渲染图视觉监督容易产生深度歧义、难以定位哪一步代码修改失效或冲突”的瓶颈。","method":"提出执行接地（Execution-Grounded）自我改进机制，直接从 Blender 执行轨迹中递归提取可验证证据（追踪每条符号编辑操作是否生效、被覆盖或冲突），在不显著增加额外 LLM 调用的情况下实现更精准的 3D 符号图形推理与推理时修正。","companies":"3D DCC 软件插件与自动化管线、推理时优化研究团队","app":"高可靠 Blender 脚本多轮自动纠错、低成本推理时 3D 编辑加速","url":"https://arxiv.org/abs/2610.13098","ref_id":"arXiv:2610.13098","landmark":false},{"id":85,"dir":"D2","short":"Code4Scene","title":"Code4Scene: Benchmarking Coding Agents for Constructing and Editing 3D Scenes","authors":"Ye, X., Mantri, S. H., Chen, Z., Zhang, E., Zheng, Z., Li, Y., Chen, Y., Huang, T., & Qin, L.","venue":"arXiv","year":2026,"type":"数据与基准","org":"加州大学圣地亚哥分校 (UC San Diego / SimWorld-AI)","sub_dir":"游戏引擎（UE）级 3D 场景构建与编辑代码 Agent 基准","purpose":"将 BlenderGym 开创的“代码执行驱动 3D Agent 评测”从单一 DCC 软件扩展到真实工业级游戏引擎（Unreal Engine）的持久化复杂场景构建与精准局部编辑。","method":"设计“开放文本场景构建（Construction）”与“参考图引导的局部状态精准编辑（Editing）”两类核心设定，跳过仅看渲染图的表面打分，直接在 Unreal Engine 原生场景状态层面联合评测资产完整性、任务达成度与静态物理合理性；论文报告在已完整恢复目标的编辑中，仍有 34.2% 对场景其他部分带来了意外改动，凸显了局部编辑防误伤评测的重要性。","companies":"Epic Games、腾讯/网易等 3A 游戏关卡管线与仿真平台","app":"游戏引擎 3D 场景代码 Agent 选型评测、自动化关卡白盒与编辑验证","url":"https://arxiv.org/abs/2609.36777","ref_id":"arXiv:2609.36777","landmark":true},{"id":86,"dir":"D4","short":"WorldClaw","title":"WorldClaw: Agentic 3D Open-World Generation at Scale","authors":"Tencent Hunyuan 3D Team","venue":"arXiv","year":2026,"type":"代表研究","org":"腾讯混元 3D 团队 (Tencent Hunyuan)","sub_dir":"多 Agent 编排的大规模可编辑 3D 开放世界生成","purpose":"突破传统单物体 3D 生成及视频/3DGS 场景不可编辑的局限，探索如何从单句开放文本生成大尺度、且每个物体均为独立游戏就绪实例的 3D 开放世界。","method":"将开放世界生成重构为粗到细的多 Agent 编排问题：依次调度意图规划 Agent、全局地形高度场与语义材质生成、区域资产实例重建（结合 Hunyuan3D 等工具）以及基于 Blender 渲染的视觉检查修复闭环（消除悬空、穿模与尺度失调），输出可直接导入 Unity/UE 的独立 PBR 资产与场景。","companies":"腾讯混元、游戏开放世界制作团队、数字孪生与元宇宙内容平台","app":"游戏大世界关卡原型自动搭建、可二次编辑的 3D 开放环境生产管线","url":"https://arxiv.org/abs/2608.05248","ref_id":"arXiv:2608.05248","landmark":true}]};
+const dirMap = Object.fromEntries(DATA.directions.map(d => [d.id, d]));
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function typeBadge(p) {
+  let cls = "badge";
+  if (p.type === "经典奠基") cls += " badge-classic";
+  else if (p.type === "数据与基准") cls += " badge-bench";
+  let html = `<span class="${cls}">${esc(p.type)}</span>`;
+  if (p.landmark) html += `<span class="badge badge-landmark">标杆</span>`;
+  return html;
+}
+
+function renderMetrics() {
+  const total = DATA.papers.length;
+  const recent = DATA.papers.filter(p => p.year >= 2024).length;
+  const landmarks = DATA.papers.filter(p => p.landmark).length;
+  document.getElementById("metricsBar").innerHTML = `
+    <div class="metric-card"><div class="metric-val">${total} 篇</div><div class="metric-label">核验学术文献（含 ${landmarks} 篇核心标杆工作）</div></div>
+    <div class="metric-card"><div class="metric-val">${DATA.directions.length} 个</div><div class="metric-label">大模型 3D 建模与 3D Agent 核心技术方向</div></div>
+    <div class="metric-card"><div class="metric-val">${DATA.jobs.length} 类</div><div class="metric-label">工业界主流招聘岗位与能力要求映射</div></div>
+    <div class="metric-card"><div class="metric-val">${recent} 篇</div><div class="metric-label">2024–2026 年最新顶会与前沿工作占比 ${Math.round(recent/total*100)}%</div></div>
+  `;
+}
+
+function buildPaperRows(papers, showDirCol) {
+  return papers.map(p => {
+    const d = dirMap[p.dir];
+    const colspan = showDirCol ? 7 : 6;
+    return `
+      <tr class="paper-row" data-pid="${p.id}">
+        <td>${p.id}</td>
+        <td>
+          <div class="p-short">${esc(p.short)}</div>
+          <div class="p-meta">${esc(p.venue)} · ${p.year}</div>
+          <div style="margin-top:4px;">${typeBadge(p)}</div>
+        </td>
+        ${showDirCol ? `<td><div style="font-weight:500;color:var(--text);">${esc(d.code)} ${esc(d.name)}</div><div class="p-meta">${esc(p.sub_dir)}</div></td>` : `<td><div style="font-weight:500;color:var(--text);">${esc(p.sub_dir)}</div></td>`}
+        <td>${esc(p.purpose)}</td>
+        <td>
+          <div style="color:var(--text);font-weight:500;">${esc(p.org)}</div>
+          <div class="p-meta">${esc(p.companies)}</div>
+        </td>
+        <td>${esc(p.app)}</td>
+        <td><a class="ext-link" href="${esc(p.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(p.ref_id)} ↗</a></td>
+      </tr>
+      <tr class="detail-row" data-detail-for="${p.id}">
+        <td colspan="${colspan}">
+          <div class="detail-box">
+            <div class="detail-full detail-title">${esc(p.title)}</div>
+            <div class="detail-full"><span class="detail-k">作者：</span>${esc(p.authors)}（${esc(p.venue)}, ${p.year}）</div>
+            <div><span class="detail-k">细分方向：</span>${esc(p.sub_dir)}</div>
+            <div><span class="detail-k">主要机构与关联企业：</span>${esc(p.org)} ｜ ${esc(p.companies)}</div>
+            <div class="detail-full"><span class="detail-k">研究目的：</span>${esc(p.purpose)}</div>
+            <div class="detail-full"><span class="detail-k">核心方法与贡献：</span>${esc(p.method)}</div>
+            <div class="detail-full"><span class="detail-k">实际应用场景：</span>${esc(p.app)}</div>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function jumpToDirection(did) {
+  switchTab("directions");
+  const wrap = document.getElementById("wrap-" + did);
+  if (wrap && wrap.classList.contains("collapsed")) {
+    wrap.classList.remove("collapsed");
+    const btn = document.querySelector(`[data-toggle-dir="${did}"] span`);
+    const count = DATA.papers.filter(p => p.dir === did).length;
+    if (btn) btn.textContent = `收起该方向全部 ${count} 篇支撑论文`;
+  }
+  const target = document.getElementById("dir-" + did);
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderDirections() {
+  const sideNav = document.getElementById("sideNav");
+  const dirList = document.getElementById("dirList");
+
+  sideNav.innerHTML = DATA.directions.map(d => `
+    <a class="side-link" href="#dir-${d.id}">
+      <span class="side-code">${d.code}</span>
+      <span>${esc(d.name)}</span>
+    </a>
+  `).join("");
+
+  dirList.innerHTML = DATA.directions.map((d, idx) => {
+    const dp = DATA.papers.filter(p => p.dir === d.id);
+    const expanded = idx === 0;
+    return `
+      <article class="dir-card" id="dir-${d.id}">
+        <div class="dir-head">
+          <div>
+            <div class="dir-title-row">
+              <span class="dir-num">${d.code}</span>
+              <h2 class="dir-name">${esc(d.name)}</h2>
+            </div>
+            <div class="dir-en">${esc(d.en)}</div>
+          </div>
+          <span class="count-pill">${dp.length} 篇支撑论文</span>
+        </div>
+
+        <p class="dir-desc">${esc(d.summary)}</p>
+        <div class="dir-problem"><strong>核心研究问题：</strong>${esc(d.core_problem)}</div>
+
+        <div class="overview-grid">
+          <div class="ov-box">
+            <div class="ov-label">代表性标杆工作</div>
+            <div class="pill-wrap">
+              ${d.landmarks.map(l => `<span class="pill">${esc(l)}</span>`).join("")}
+            </div>
+          </div>
+          <div class="ov-box">
+            <div class="ov-label">对应企业与典型产品</div>
+            <ul class="comp-list">
+              ${d.companies.map(c => `<li><span class="comp-name">${esc(c.name)}</span>（${esc(c.region)}）：${esc(c.product)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="ov-box">
+            <div class="ov-label">实际应用场景</div>
+            <ul class="app-list">
+              ${d.applications.map(a => `<li>${esc(a)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+
+        <div class="papers-toggle-bar">
+          <button class="toggle-btn" data-toggle-dir="${d.id}">
+            <span>${expanded ? "收起" : "展开"}该方向全部 ${dp.length} 篇支撑论文</span>
+          </button>
+          <span style="font-size:12px;color:var(--text-muted);">点击表内任意行可查看核心方法与论文全称</span>
+        </div>
+
+        <div class="papers-wrap ${expanded ? "" : "collapsed"}" id="wrap-${d.id}">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:42px;">#</th>
+                <th style="width:148px;">工作简称 / 出处</th>
+                <th style="width:150px;">细分方向</th>
+                <th>研究目的</th>
+                <th style="width:160px;">机构 / 关联企业</th>
+                <th style="width:155px;">实际应用</th>
+                <th style="width:88px;">原文</th>
+              </tr>
+            </thead>
+            <tbody>${buildPaperRows(dp, false)}</tbody>
+          </table>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  dirList.querySelectorAll("[data-toggle-dir]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-toggle-dir");
+      const wrap = document.getElementById("wrap-" + id);
+      const isCollapsed = wrap.classList.toggle("collapsed");
+      const count = DATA.papers.filter(p => p.dir === id).length;
+      btn.querySelector("span").textContent = (isCollapsed ? "展开" : "收起") + `该方向全部 ${count} 篇支撑论文`;
+    });
+  });
+}
+
+function renderJobs() {
+  const jobGrid = document.getElementById("jobGrid");
+  jobGrid.innerHTML = DATA.jobs.map(j => `
+    <article class="ind-card">
+      <div class="ind-head">
+        <div>
+          <h3>${esc(j.title)}</h3>
+          <div class="en">${esc(j.en)}</div>
+        </div>
+        <span class="demand-pill">${esc(j.demand)}</span>
+      </div>
+      <div>
+        <div class="ov-label">典型招聘团队与企业</div>
+        <div class="pill-wrap">
+          ${j.teams.map(t => `<span class="pill">${esc(t)}</span>`).join("")}
+        </div>
+      </div>
+      <div>
+        <div class="ov-label">核心岗位职责</div>
+        <ul class="app-list">
+          ${j.duties.map(x => `<li>${esc(x)}</li>`).join("")}
+        </ul>
+      </div>
+      <div>
+        <div class="ov-label">任职要求与加分项</div>
+        <ul class="app-list">
+          ${j.requirements.map(x => `<li>${esc(x)}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="job-advice"><strong>硕士切入与备战建议：</strong>${esc(j.entry_advice)}</div>
+      <div>
+        <div class="ov-label">对应技术方向（点击跳转查看支撑论文）</div>
+        <div class="pill-wrap">
+          ${j.tech_dirs.map(did => {
+            const d = dirMap[did];
+            return `<a class="dir-jump" data-jump-dir="${did}">${d.code} ${esc(d.name)}</a>`;
+          }).join("")}
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  jobGrid.querySelectorAll("[data-jump-dir]").forEach(el => {
+    el.addEventListener("click", () => jumpToDirection(el.getAttribute("data-jump-dir")));
+  });
+}
+
+function renderIndustries() {
+  const indGrid = document.getElementById("indGrid");
+  indGrid.innerHTML = DATA.industries.map(ind => {
+    const paperCount = DATA.papers.filter(p => ind.tech_dirs.includes(p.dir)).length;
+    return `
+      <article class="ind-card">
+        <div class="ind-head">
+          <div>
+            <h3>${esc(ind.name)}</h3>
+            <div class="en">${esc(ind.en)}</div>
+          </div>
+          <span class="count-pill">相关技术方向共收录 ${paperCount} 篇</span>
+        </div>
+        <p class="ind-scale">${esc(ind.scale)}</p>
+        <div>
+          <div class="ov-label">代表企业与平台</div>
+          <div class="pill-wrap">
+            ${ind.companies.map(c => `<span class="pill">${esc(c)}</span>`).join("")}
+          </div>
+        </div>
+        ${ind.evidence && ind.evidence.length ? `
+        <div>
+          <div class="ov-label">公开产品与生产案例</div>
+          <ul class="app-list">
+            ${ind.evidence.map(ev => `<li>${esc(ev)}</li>`).join("")}
+          </ul>
+        </div>` : ""}
+        <div>
+          <div class="ov-label">典型落地场景</div>
+          <ul class="app-list">
+            ${ind.scenarios.map(s => `<li>${esc(s)}</li>`).join("")}
+          </ul>
+        </div>
+        <div>
+          <div class="ov-label">核心支撑技术方向（点击跳转）</div>
+          <div class="pill-wrap">
+            ${ind.tech_dirs.map(did => {
+              const d = dirMap[did];
+              return `<a class="dir-jump" data-jump-dir="${did}">${d.code} ${esc(d.name)}</a>`;
+            }).join("")}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  indGrid.querySelectorAll("[data-jump-dir]").forEach(el => {
+    el.addEventListener("click", () => jumpToDirection(el.getAttribute("data-jump-dir")));
+  });
+}
+
+function renderDatabase() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const dir = document.getElementById("filterDir").value;
+  const type = document.getElementById("filterType").value;
+  const year = document.getElementById("filterYear").value;
+  const onlyLandmark = document.getElementById("filterLandmark").checked;
+
+  const filtered = DATA.papers.filter(p => {
+    if (dir && p.dir !== dir) return false;
+    if (type && p.type !== type) return false;
+    if (onlyLandmark && !p.landmark) return false;
+    if (year === "older" && p.year > 2022) return false;
+    if (year && year !== "older" && String(p.year) !== year) return false;
+    if (q) {
+      const d = dirMap[p.dir];
+      const hay = [p.short, p.title, p.authors, p.venue, p.org, p.sub_dir, p.purpose, p.method, p.companies, p.app, d.name].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("dbCount").textContent = `当前显示 ${filtered.length} / ${DATA.papers.length} 篇文献`;
+  document.getElementById("dbBody").innerHTML = filtered.length
+    ? buildPaperRows(filtered, true)
+    : `<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--text-muted);">未找到匹配的文献，请调整筛选条件。</td></tr>`;
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + tabName));
+}
+
+// Delegated row expand/collapse across all tables
+document.addEventListener("click", (e) => {
+  const row = e.target.closest("tr.paper-row");
+  if (!row) return;
+  const detail = row.nextElementSibling;
+  if (detail && detail.classList.contains("detail-row")) {
+    detail.classList.toggle("open");
+  }
+});
+
+function renderTimeline() {
+  const BRANCHES = [
+    { id: "all", label: "全部脉络", color: "#111827" },
+    { id: "trunk", label: "共同基建（主干）", color: "#475569" },
+    { id: "code", label: "分支 A：程序化与代码建模", color: "#2563EB" },
+    { id: "agent", label: "分支 B：3D Agent 与 BlenderGym 脉络", color: "#7C3AED" },
+    { id: "scene", label: "分支 C：场景布局与开放世界", color: "#059669" },
+    { id: "gen", label: "分支 D：底层 3D 生成基座", color: "#D97706" }
+  ];
+  const branchColor = Object.fromEntries(BRANCHES.map(b => [b.id, b.color]));
+
+  const ERAS = [
+    { x: 0, w: 235, title: "2018 – 2022", sub: "神经程序化萌芽期" },
+    { x: 235, w: 235, title: "2023", sub: "数据基建与 LLM 破冰" },
+    { x: 470, w: 245, title: "2024", sub: "视觉闭环与单物体成熟" },
+    { x: 715, w: 250, title: "2025", sub: "基准确立与物理约束" },
+    { x: 965, w: 245, title: "2026 H1", sub: "免训练推理扩展与商业管线" },
+    { x: 1210, w: 270, title: "2026 H2", sub: "沙盒 RL、游戏引擎与世界编排" }
+  ];
+
+  const NODES = [
+    {
+      id: "csg", x: 20, y: 245, branch: "trunk", date: "2018 – 2020", tag: "主干起点",
+      title: "CSGNet → ShapeAssembly", desc: "首次证明 3D 形状可用紧凑程序/DSL 表达与编辑",
+      org: "UMass / Brown / Stanford", venue: "CVPR / SIGGRAPH", paperShort: "CSGNet",
+      why: "传统网格/体素像一张拍扁的 JPG，改一个部位极其困难。这批奠基工作提出把 3D 物体表达成可执行的“程序代码”，为后来 LLM 写 Blender 代码埋下伏笔。",
+      breakthrough: "确立了“3D 建模 = 程序生成与结构化层级表达”的范式，解决了可编辑性的根本命题。",
+      next: "当时还依赖专门训练的小神经网络，泛化弱；直到 2023 年大模型和百万级 3D 数据出现，才全面爆发。"
+    },
+    {
+      id: "objaverse", x: 255, y: 315, branch: "trunk", date: "2023.07", tag: "资产数据底座",
+      title: "Objaverse / Objaverse-XL", desc: "千万级开源 3D 资产库，支撑检索复用与生成模型训练",
+      org: "AI2 / UW", venue: "CVPR / NeurIPS", paperShort: "Objaverse-XL",
+      why: "3D 领域此前只有几万个模型的 ShapeNet，难以支撑大规模训练与开放词汇资产检索。Objaverse 补齐了通用 3D 资产底座。",
+      breakthrough: "提供 80 万到 1000 万级带材质/多视角的开源 3D 对象，成为资产检索（如 Holodeck）与 3D 生成模型（如 TripoSR）的核心数据支撑。",
+      next: "注意：早期部分室内布局工作（如 2023.05 的 LayoutGPT）使用的是 3D-FRONT 而非 Objaverse；随后 Holodeck 等明确通过检索 Objaverse 资产构建开放词汇场景。"
+    },
+    // Branch A: Procedural & Code
+    {
+      id: "infinigen", x: 255, y: 72, branch: "code", date: "2023.06", tag: "程序化",
+      title: "Infinigen / Indoors", desc: "100% Blender 程序化生成无限多样性自然与室内世界",
+      org: "Princeton", venue: "CVPR 2023/2024", paperShort: "Infinigen",
+      why: "手工建模太贵，Infinigen 证明用纯 Blender Python 节点与规则就能生成照片级、几何精确的 3D 场景。",
+      breakthrough: "建立了高质量程序化 3D 生成器与合成数据管线，无版权且天然带完美几何真值。",
+      next: "缺点是规则全靠人类专家手写；下一步自然是让 LLM 自动去写和改这些 Blender 脚本。"
+    },
+    {
+      id: "3dgpt", x: 492, y: 72, branch: "code", date: "2023.10", tag: "LLM+Blender",
+      title: "3D-GPT", desc: "多角色 LLM 协作调用 Blender 程序化建模接口",
+      org: "NTU / S-Lab", venue: "3DV 2025", paperShort: "3D-GPT",
+      why: "人写 Blender 脚本门槛太高，3D-GPT 首次拆出“任务分发 + 概念构思 + 代码生成”三个 Agent 协作调 Blender API。",
+      breakthrough: "验证了 LLM 无需微调就能作为程序化 3D 建模的语义前端，实现自然语言驱动建模。",
+      next: "但单靠文本开环生成容易算错空间位置，且无法直接从已有 3D 物体逆向生成代码。"
+    },
+    {
+      id: "meshcoder", x: 735, y: 72, branch: "code", date: "2025.08", tag: "逆向代码",
+      title: "MeshCoder", desc: "将 3D 点云逆向翻译为可编辑的 Blender bpy 代码",
+      org: "上海 AI Lab / 商汤等", venue: "arXiv 2025", paperShort: "MeshCoder",
+      why: "Tripo/Hunyuan 生成的网格虽然好看但不可编辑；MeshCoder 探索把已有 3D 形状反编译成可读、可调参的 Python 脚本。",
+      breakthrough: "打通了“3D 几何 → 结构化代码”的逆向链路，让任意资产都能接入程序化修改。",
+      next: "随着越来越多模型开始写 Blender 代码，社区迫切需要统一评测“到底谁写的代码不报错且画得准”。"
+    },
+    {
+      id: "codegen3d", x: 985, y: 72, branch: "code", date: "2026.01", tag: "代码基准",
+      title: "CodeGen-3D", desc: "Blender 代码生成与多轮自纠错基准（错误率 92%→3%）",
+      org: "SJSU", venue: "IEEE Access 2026", paperShort: "CodeGen-3D",
+      why: "系统量化“LLM 直接写 3D 代码到底有多容易翻车”，对比零样本直出与多轮自纠错 Agent 闭环。",
+      breakthrough: "用 100 题六视角渲染基准证明：单次直出失败率高达 21%–92%，引入执行反馈自纠错可压低至 3%–4%。",
+      next: "印证了 3D 代码生成必须与“闭环视觉/执行反馈”（分支 B）深度融合。"
+    },
+    // Branch B: 3D Agent & BlenderGym Lineage (CORE!)
+    {
+      id: "alchemy", x: 492, y: 245, branch: "agent", date: "2024.03–04", tag: "视觉闭环雏形",
+      title: "SceneCraft & BlenderAlchemy", desc: "引入 VLM 看渲染图反思，多轮迭代修正 Blender 脚本",
+      org: "Stanford (Guibas) 等", venue: "ICML / ECCV 2024", paperShort: "BlenderAlchemy",
+      why: "3D-GPT 这类开环方法像“闭着眼睛画画”。BlenderAlchemy 首次让 VLM 看自己渲染出的画面，像人类美术一样反复试错、调参、微调代码。",
+      breakthrough: "确立了“写代码 → 渲染截图 → VLM 评估 → 迭代搜索”的 3D 视觉编辑 Agent 经典闭环。",
+      next: "大家都在各自挑好看的 Demo 展示，缺少一个客观、统一的考试卷来衡量 3D 编辑 Agent 的真实水平。"
+    },
+    {
+      id: "bgym", x: 735, y: 245, branch: "agent", date: "2025.04", tag: "重要评测节点 ★",
+      title: "BlenderGym", desc: "CVPR'25 Highlight：3D 图形编辑 VLM 评测基准与推理扩展",
+      org: "Stanford (Leonidas Guibas)", venue: "CVPR 2025 Highlight", paperShort: "BlenderGym",
+      why: "填补 3D Agent 评测空白：覆盖摆位、打光、材质、形态键、程序几何五大任务（245 组起止场景），并系统研究 3D 编辑中的推理期扩展（Inference Scaling）。",
+      breakthrough: "揭示了顶级闭源 VLM 在基础 3D 编辑上仍明显弱于人类，且验证器（Verifier）本身的算力分配决定推理扩展上限。",
+      next: "成为 3D 图形编辑的重要评测节点：后续研究分别围绕“在其上评测免训练推理（VIGA / VETR）”“针对其闭源依赖做开源沙盒训练（BlenderFORGE）”与“延伸到游戏引擎态评测（Code4Scene）”三条脉络推进。"
+    },
+    {
+      id: "viga", x: 985, y: 172, branch: "agent", date: "2026.01", tag: "子线 B1：免训练推理",
+      title: "VIGA", desc: "交错多模态逆向图形 Agent，免微调刷新 BlenderGym",
+      org: "UC Berkeley / MPI-IS", venue: "arXiv 2026", paperShort: "VIGA",
+      why: "紧跟 BlenderGym 提出的问题：不花钱微调模型，仅靠更聪明的“边看、边想、边写代码”交错推理，能把 3D 逆向编辑推多高？",
+      breakthrough: "在零微调条件下，通过主动视觉观察与交错多模态思考，在 BlenderGym / BlenderBench 取得大幅提点。",
+      next: "但纯靠看渲染图依然存在 3D 深度歧义和“不知道哪行代码没生效”的盲区，引出了 VETR。"
+    },
+    {
+      id: "vetr", x: 1235, y: 172, branch: "agent", date: "2026.10", tag: "子线 B1：轨迹验证",
+      title: "VETR", desc: "执行轨迹验证自修正：从符号执行日志抓冲突与失效编辑",
+      org: "Execution-Grounded 3D Team", venue: "arXiv 2026", paperShort: "VETR",
+      why: "解决 BlenderGym / VIGA 路线中“光看渲染图容易误判、多轮调用 LLM 太贵”的痛点。",
+      breakthrough: "递归解析 Blender 执行轨迹，精确追踪哪些符号编辑生效、被覆盖或冲突，用极低额外模型开销显著提升修正精度。",
+      next: "非常适合个人/小团队在 M5 Max 上做免训练的“确定性状态检查 + VLM 纠错”项目参考！"
+    },
+    {
+      id: "bforge", x: 1235, y: 278, branch: "agent", date: "2026.11", tag: "子线 B2：开源沙盒 RL",
+      title: "BlenderFORGE", desc: "隔离式 Blender 沙盒 + SFT/AgentLoop-RL，部分指标与闭源相当",
+      org: "HKUST / 商汤科技", venue: "arXiv 2026", paperShort: "BlenderFORGE",
+      why: "针对此前 3D 编辑 Agent 依赖闭源 API 且缺乏交互训练环境的痛点，探索开源 MLLM 的后训练范式。",
+      breakthrough: "用扰动管线自动造题 + 隔离 Blender 沙盒算奖励 + 多轮工具强化学习（AgentLoop-RL），在部分评测指标上使 Qwen3-VL-8B / Qwen3.5-9B 等开源模型与若干零样本闭源基线表现相当或更优。",
+      next: "阅读结果时需同时关注任务范围（四类编辑）、指标与零样本闭源对手，避免过度外推到任意复杂场景。"
+    },
+    {
+      id: "code4scene", x: 1235, y: 384, branch: "agent", date: "2026.09", tag: "子线 B3：引擎态评测",
+      title: "Code4Scene", desc: "UE 引擎级场景构建与编辑基准（完整恢复中 34.2% 误伤他物）",
+      org: "UC San Diego (SimWorld-AI)", venue: "arXiv 2026", paperShort: "Code4Scene",
+      why: "把代码驱动 3D Agent 评测从单资产渲染延伸到 Unreal Engine 持久化场景，关注引擎原生状态与局部编辑防误伤。",
+      breakthrough: "直接基于 UE 场景状态评测资产完整度、任务达成度与静态物理；报告在已完整恢复目标的编辑中，仍有 34.2% 给场景其他部分带来了意外改动。",
+      next: "极佳的选题切口：在相同调用预算下比较「仅看渲染图 / 仅查引擎状态 / 两者结合」，同时记录目标完成率与无关对象误改率。"
+    },
+    // Branch C: Scene Layout & Open-World
+    {
+      id: "layoutgpt", x: 255, y: 492, branch: "scene", date: "2023.05", tag: "布局起点 (3D-FRONT)",
+      title: "LayoutGPT", desc: "在 3D-FRONT 上验证 LLM 可直接充当室内空间布局规划器",
+      org: "UCSB / Google", venue: "NeurIPS 2023", paperShort: "LayoutGPT",
+      why: "探索语言模型本身是否具备“沙发靠墙、茶几在前”等室内空间常识；室内实验基于 3D-FRONT 基准，早于 Objaverse-XL。",
+      breakthrough: "用类 CSS 文本格式输出 3D 包围盒坐标，无需专门训练布局网络即可生成较合理的房间格局。",
+      next: "纯文本坐标容易穿模、悬空，且受限于固定室内数据集；后续 Holodeck 转向结合 Objaverse 资产检索与引擎约束求解。"
+    },
+    {
+      id: "holodeck", x: 492, y: 492, branch: "scene", date: "2024.01", tag: "可交互场景",
+      title: "Holodeck", desc: "LLM 驱动 Unity / AI2-THOR 生成可交互 3D 室内场景",
+      org: "UPenn / AI2 / UW", venue: "CVPR 2024", paperShort: "Holodeck",
+      why: "为了给具身智能和游戏提供海量可交互环境，Holodeck 把 LLM 规划、Objaverse 检索和空间约束求解串成了一条完整管线。",
+      breakthrough: "首次让大模型自动化产出能直接进 Unity 跑物理和导航的开放词汇室内环境。",
+      next: "但在高密度摆放和复杂物理接触（如桌面摆满小物件）时，仍容易出现穿模和朝向错误。"
+    },
+    {
+      id: "layoutvlm", x: 735, y: 492, branch: "scene", date: "2025.04", tag: "物理约束优化 ★",
+      title: "LayoutVLM", desc: "CVPR'25：VLM 语义表示 + 可微物理/几何优化器消除穿模",
+      org: "Stanford (吴佳俊) / Google", venue: "CVPR 2025", paperShort: "LayoutVLM",
+      why: "直面“让大模型直接吐绝对坐标一定会穿模”的顽疾，把“大模型懂语义”和“数学优化懂几何”拆开各司其职。",
+      breakthrough: "让 VLM 在带视觉标记的图上输出相对约束关系，再交给可微优化器求解最终位姿，大幅提升物理合理性。",
+      next: "单房间室内布局逐渐成熟后，2026 年的终极战场升级为“大规模、全要素可编辑的 3D 开放世界”。"
+    },
+    {
+      id: "worldclaw", x: 1235, y: 492, branch: "scene", date: "2026.08", tag: "大厂开放世界编排 ★",
+      title: "WorldClaw (Hy3D)", desc: "腾讯混元：多 Agent 编排大规模、独立可编辑 3D 开放世界",
+      org: "腾讯混元 3D 团队", venue: "arXiv 2026", paperShort: "WorldClaw",
+      why: "视频模型和 3DGS 生成的世界是一坨“改不了的像素/高斯点”；游戏和仿真需要每个建筑、树木、地形都独立可编辑。",
+      breakthrough: "用粗到细多 Agent 编排“意图规划 → 地形高度场 → 调用 Hunyuan3D 造独立 PBR 资产 → Blender 渲染巡检修复”，实现四条路线的大汇流。",
+      next: "代表了 2026 工业界最强共识：底层生成模型负责造零件，3D Agent 负责场景编排与验收闭环。"
+    },
+    // Branch D: Foundation 3D Generation
+    {
+      id: "triposr", x: 492, y: 605, branch: "gen", date: "2023–2024", tag: "原生网格与秒级重建",
+      title: "MeshGPT / TripoSR", desc: "自回归原生 Mesh Token 与单图 0.5 秒前馈 3D 重建",
+      org: "TUM / Stability & VAST", venue: "CVPR 2024 / arXiv", paperShort: "MeshGPT",
+      why: "早期基于 NeRF/SDS 优化的 3D 生成动辄几十分钟且拓扑稀碎，工业界根本没法用。",
+      breakthrough: "TripoSR 把单图生 3D 压进 1 秒内，MeshGPT 开创直接预测干净三角面片 Token 的原生网格路线。",
+      next: "速度解决后，行业开始卷超高精度几何细节、统一潜空间表征与真实 PBR 贴图。"
+    },
+    {
+      id: "trellis", x: 735, y: 605, branch: "gen", date: "2024.12–2025", tag: "开源基座标杆",
+      title: "TRELLIS & Hunyuan3D 2.0", desc: "结构化潜变量 SLAT 与高精 DiT+Paint，开源基座迈入可用期",
+      org: "微软 MSRA / 腾讯混元", venue: "CVPR 2025 / 开源", paperShort: "TRELLIS",
+      why: "需要一种既能输出高质量网格、又能统一兼容 3DGS/辐射场、且带精细纹理的开源 3D 基础架构。",
+      breakthrough: "TRELLIS（MIT 协议）与 Hunyuan3D 系列成为全球学术界与开发者本地部署/二次开发的绝对基座。",
+      next: "单物体生成能力触顶后，商业公司和开源生态全面转向“管线就绪（重拓扑/绑定）”并接入 Agent 工作流。"
+    },
+    {
+      id: "industry3d", x: 985, y: 605, branch: "gen", date: "2025–2026", tag: "产业成熟 → 汇流 Agent",
+      title: "Tripo / Meshy / Rodin 管线化", desc: "从“单物体生成”演进为 Agent 工具箱里的 PBR 资产供给站",
+      org: "VAST / Meshy / 影眸等", venue: "商业产品与 API 生态", paperShort: "Hunyuan3D 2.0",
+      why: "2026 年大家不再稀罕“一句话出一张椅子预览图”，而是要求直接进 Unity/UE 且可被 MCP / Agent 按需调用。",
+      breakthrough: "通过智能重拓扑、PBR 贴图、骨骼绑定与标准 API，底层 3D 生成模型成为 WorldClaw 与引擎级 Agent 的造零件底座。",
+      next: "虚线汇流所示：单物体生成不再是终点，而是 3D Agent 组装复杂场景和游戏关卡的上游工具。"
+    }
+  ];
+
+  const EDGES = [
+    // Branch A: Procedural & Code
+    { from: "csg", to: "infinigen", branch: "code", label: "程序化范式延续" },
+    { from: "infinigen", to: "3dgpt", branch: "code", label: "LLM 调程序接口" },
+    { from: "3dgpt", to: "meshcoder", branch: "code", dashed: true, label: "逆向转代码问题" },
+    { from: "meshcoder", to: "codegen3d", branch: "code", dashed: true, label: "bpy 代码基准化" },
+    // Branch B: 3D Agent & BlenderGym
+    { from: "infinigen", to: "alchemy", branch: "agent", label: "引入视觉反馈闭环" },
+    { from: "alchemy", to: "bgym", branch: "agent", label: "沉淀为评测基准" },
+    { from: "bgym", to: "viga", branch: "agent", dashed: true, label: "在其上评测" },
+    { from: "viga", to: "vetr", branch: "agent", label: "轨迹验证改进" },
+    { from: "bgym", to: "bforge", branch: "agent", dashed: true, label: "针对闭源痛点训练" },
+    { from: "bgym", to: "code4scene", branch: "agent", dashed: true, label: "延伸至引擎态评测" },
+    // Branch C: Scene Layout & Open-World (LayoutGPT uses 3D-FRONT; Holodeck retrieves from Objaverse!)
+    { from: "objaverse", to: "holodeck", branch: "scene", dashed: true, label: "检索其资产" },
+    { from: "layoutgpt", to: "holodeck", branch: "scene", label: "扩展至交互引擎" },
+    { from: "holodeck", to: "layoutvlm", branch: "scene", label: "可微物理防穿模" },
+    { from: "layoutvlm", to: "worldclaw", branch: "scene", label: "扩展至开放世界" },
+    // Branch D: Foundation 3D Generation
+    { from: "objaverse", to: "triposr", branch: "gen", dashed: true, label: "3D 训练数据" },
+    { from: "triposr", to: "trellis", branch: "gen", label: "结构化潜空间升级" },
+    { from: "trellis", to: "industry3d", branch: "gen", label: "管线化与 PBR 成熟" },
+    // 2026 Convergence (dashed)
+    { from: "industry3d", to: "worldclaw", branch: "gen", dashed: true, label: "作为资产工具调用" },
+    { from: "industry3d", to: "code4scene", branch: "gen", dashed: true, label: "上游资产供给" }
+  ];
+
+  const nodeMap = Object.fromEntries(NODES.map(n => [n.id, n]));
+  let activeBranch = "all";
+  let selectedId = "bgym";
+
+  // Build legend
+  const legend = document.getElementById("tlLegend");
+  legend.innerHTML = BRANCHES.map(b => `
+    <button class="tl-branch-btn ${b.id === activeBranch ? "active" : ""}" data-tl-branch="${b.id}">
+      <span class="tl-dot" style="background:${b.color};"></span>${esc(b.label)}
+    </button>
+  `).join("");
+
+  // Compute ancestors + descendants for path highlighting
+  function getLineage(id) {
+    const set = new Set([id]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      EDGES.forEach(e => {
+        if (set.has(e.to) && !set.has(e.from)) { set.add(e.from); changed = true; }
+      });
+    }
+    const desc = new Set([id]);
+    changed = true;
+    while (changed) {
+      changed = false;
+      EDGES.forEach(e => {
+        if (desc.has(e.from) && !desc.has(e.to)) { desc.add(e.to); changed = true; }
+      });
+    }
+    desc.forEach(x => set.add(x));
+    return set;
+  }
+
+  function draw() {
+    const stage = document.getElementById("tlStage");
+    const lineage = selectedId ? getLineage(selectedId) : null;
+    const NODE_W = 196;
+    const NODE_H = 74;
+
+    const bandsHtml = ERAS.map(era => `
+      <div class="tl-era-band" style="left:${era.x}px;width:${era.w}px;">
+        <div class="tl-era-label">${esc(era.title)}<span class="tl-era-sub">${esc(era.sub)}</span></div>
+      </div>
+    `).join("");
+
+    const edgesSvg = EDGES.map(e => {
+      const a = nodeMap[e.from];
+      const b = nodeMap[e.to];
+      const x1 = a.x + NODE_W;
+      const y1 = a.y + NODE_H / 2;
+      const x2 = b.x;
+      const y2 = b.y + NODE_H / 2;
+      const dx = Math.max(40, (x2 - x1) * 0.5);
+      const d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      const col = branchColor[e.branch] || "#64748B";
+
+      let cls = "tl-edge" + (e.dashed ? " dashed" : "");
+      if (activeBranch !== "all") {
+        if (e.branch !== activeBranch && e.branch !== "trunk") cls += " dim";
+        else cls += " hl";
+      } else if (lineage) {
+        if (lineage.has(e.from) && lineage.has(e.to)) cls += " hl";
+        else cls += " dim";
+      }
+
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const isDim = cls.includes("dim");
+      const labelOpacity = isDim ? 0.16 : 0.95;
+      let labelSvg = "";
+      if (e.label) {
+        const bw = e.label.length * 10.5 + 10;
+        labelSvg = `
+          <g opacity="${labelOpacity}">
+            <rect x="${mx - bw / 2}" y="${my - 9}" width="${bw}" height="17" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="0.9"></rect>
+            <text class="tl-edge-label" x="${mx}" y="${my + 3}" text-anchor="middle">${esc(e.label)}</text>
+          </g>`;
+      }
+      return `<path class="${cls}" d="${d}" stroke="${col}" marker-end="url(#arr-${e.branch})"></path>${labelSvg}`;
+    }).join("");
+
+    const defsSvg = BRANCHES.map(b => `
+      <marker id="arr-${b.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="${b.color}"></path>
+      </marker>
+    `).join("");
+
+    const nodesHtml = NODES.map(n => {
+      const col = branchColor[n.branch];
+      let cls = "tl-node";
+      if (n.id === selectedId) cls += " selected";
+      if (activeBranch !== "all") {
+        if (n.branch !== activeBranch && n.branch !== "trunk") cls += " dim";
+      } else if (lineage && !lineage.has(n.id)) {
+        cls += " dim";
+      }
+      return `
+        <div class="${cls}" data-tl-node="${n.id}" style="left:${n.x}px;top:${n.y}px;border-left-color:${col};">
+          <div class="tl-node-top">
+            <span class="tl-node-date">${esc(n.date)}</span>
+            <span class="tl-node-tag" style="color:${col};">${esc(n.tag)}</span>
+          </div>
+          <div class="tl-node-title">${esc(n.title)}</div>
+          <div class="tl-node-desc">${esc(n.desc)}</div>
+        </div>
+      `;
+    }).join("");
+
+    stage.innerHTML = `${bandsHtml}<svg class="tl-svg" viewBox="0 0 1480 705"><defs>${defsSvg}</defs>${edgesSvg}</svg>${nodesHtml}`;
+
+    stage.querySelectorAll("[data-tl-node]").forEach(el => {
+      el.addEventListener("click", () => {
+        selectedId = el.getAttribute("data-tl-node");
+        activeBranch = "all";
+        legend.querySelectorAll(".tl-branch-btn").forEach(b => b.classList.toggle("active", b.dataset.tlBranch === "all"));
+        draw();
+        renderInspector();
+      });
+    });
+  }
+
+  function renderInspector() {
+    const n = nodeMap[selectedId];
+    if (!n) return;
+    const col = branchColor[n.branch];
+    const matchedPaper = DATA.papers.find(p => p.short === n.paperShort);
+    document.getElementById("tlSelectionHint").textContent = `当前选中：${n.title}（${n.date} · ${n.tag}）`;
+
+    const actionBtns = matchedPaper
+      ? `<a class="ext-link" href="${esc(matchedPaper.url)}" target="_blank" rel="noopener">查看原文 (${esc(matchedPaper.ref_id)}) ↗</a>
+         <button class="btn-ghost" style="width:auto;" id="tlJumpDb">在 86 篇文献总库中定位 →</button>`
+      : "";
+
+    document.getElementById("tlInspector").innerHTML = `
+      <div class="tl-ins-head">
+        <div>
+          <div class="tl-ins-title" style="border-left:4px solid ${col};padding-left:10px;">${esc(n.title)}</div>
+          <div class="tl-ins-sub">${esc(n.date)} ｜ ${esc(n.venue)} ｜ ${esc(n.org)}</div>
+        </div>
+        <div class="tl-ins-actions">${actionBtns}</div>
+      </div>
+      <div class="tl-ins-grid">
+        <div class="tl-ins-box">
+          <h4>为什么会出现这个节点（承上）</h4>
+          <p>${esc(n.why)}</p>
+        </div>
+        <div class="tl-ins-box">
+          <h4>核心技术突破</h4>
+          <p>${esc(n.breakthrough)}</p>
+        </div>
+        <div class="tl-ins-box">
+          <h4>局限与后续分叉（启下）</h4>
+          <p>${esc(n.next)}</p>
+        </div>
+      </div>
+    `;
+
+    const jumpBtn = document.getElementById("tlJumpDb");
+    if (jumpBtn && matchedPaper) {
+      jumpBtn.addEventListener("click", () => {
+        switchTab("database");
+        document.getElementById("searchInput").value = matchedPaper.short;
+        document.getElementById("filterDir").value = "";
+        document.getElementById("filterType").value = "";
+        document.getElementById("filterYear").value = "";
+        document.getElementById("filterLandmark").checked = false;
+        renderDatabase();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  }
+
+  legend.querySelectorAll(".tl-branch-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeBranch = btn.dataset.tlBranch;
+      legend.querySelectorAll(".tl-branch-btn").forEach(b => b.classList.toggle("active", b === btn));
+      draw();
+    });
+  });
+
+  draw();
+  renderInspector();
+}
+
+// Init
+renderMetrics();
+renderDirections();
+renderTimeline();
+renderJobs();
+renderIndustries();
+
+const filterDir = document.getElementById("filterDir");
+DATA.directions.forEach(d => {
+  const opt = document.createElement("option");
+  opt.value = d.id;
+  opt.textContent = `${d.code} ${d.name}`;
+  filterDir.appendChild(opt);
+});
+renderDatabase();
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+document.querySelectorAll(".bridge-chip[data-jump-dir]").forEach(el => {
+  el.addEventListener("click", () => jumpToDirection(el.getAttribute("data-jump-dir")));
+});
+
+["searchInput", "filterDir", "filterType", "filterYear", "filterLandmark"].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener(id === "searchInput" ? "input" : "change", renderDatabase);
+});
+
+document.getElementById("btnResetFilters").addEventListener("click", () => {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("filterDir").value = "";
+  document.getElementById("filterType").value = "";
+  document.getElementById("filterYear").value = "";
+  document.getElementById("filterLandmark").checked = false;
+  renderDatabase();
+});
+
+document.getElementById("btnExpandAll").addEventListener("click", () => {
+  DATA.directions.forEach(d => {
+    const wrap = document.getElementById("wrap-" + d.id);
+    if (wrap) wrap.classList.remove("collapsed");
+    const count = DATA.papers.filter(p => p.dir === d.id).length;
+    const btn = document.querySelector(`[data-toggle-dir="${d.id}"] span`);
+    if (btn) btn.textContent = `收起该方向全部 ${count} 篇支撑论文`;
+  });
+});
+
+document.getElementById("btnCollapseAll").addEventListener("click", () => {
+  DATA.directions.forEach(d => {
+    const wrap = document.getElementById("wrap-" + d.id);
+    if (wrap) wrap.classList.add("collapsed");
+    const count = DATA.papers.filter(p => p.dir === d.id).length;
+    const btn = document.querySelector(`[data-toggle-dir="${d.id}"] span`);
+    if (btn) btn.textContent = `展开该方向全部 ${count} 篇支撑论文`;
+  });
+});
+</script>
+</body>
+</html>
