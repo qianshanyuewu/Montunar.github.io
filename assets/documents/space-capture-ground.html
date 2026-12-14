@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在地面演示卫星捕获 · DLR OOS-SIM 与双臂托架交接</title>
+<meta name="description" content="看两段 DLR 官方视频，了解 OOS-SIM 如何模拟自由漂浮。再用五幅分步示意图，比较车臂与固定 UR5 通过托架交接卫星模型的实机方案。">
+<link rel="canonical" href="https://qianshanyuewu.github.io/Montunar.github.io/assets/documents/space-capture-ground.html">
+<link rel="icon" href="data:,">
+<style>
+/* Shared layout and components from mobile-robotics-atlas.html, embedded for offline use. */
+:root {
+  --bg: #F8F9FA;
+  --surface: #FFFFFF;
+  --surface-subtle: #F3F4F6;
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+  --text: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
+  --accent: #1D4ED8;
+  --accent-soft: #EFF6FF;
+  --accent-border: #BFDBFE;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.brand h1 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.brand p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Tabs */
+.tabs {
+  display: inline-flex;
+  background: var(--surface-subtle);
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Main Container */
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+}
+
+/* Summary Metrics Bar */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+.metric-val {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.metric-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.dir-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.sidebar {
+  position: sticky;
+  top: 84px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 8px;
+}
+.sidebar-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 4px 10px 8px;
+}
+.side-link {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.4;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.side-link:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+.side-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.side-actions {
+  margin-top: 10px;
+  padding: 10px 10px 2px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.btn-ghost {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.12s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--surface-subtle);
+}
+
+/* Direction Cards */
+.dir-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.dir-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  scroll-margin-top: 86px;
+}
+.dir-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.dir-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.dir-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dir-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+.dir-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+.dir-en {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+.count-pill {
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.filter-jump-btn {
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease;
+}
+.filter-jump-btn:hover { background: #DBEAFE; }
+
+.dir-desc {
+  margin-top: 14px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+}
+.dir-problem {
+  margin-top: 8px;
+  padding: 9px 12px;
+  background: var(--bg);
+  border-left: 3px solid var(--border-strong);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.dir-problem strong { color: var(--text); font-weight: 600; }
+
+/* Chapter overview */
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1.1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.ov-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.ov-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+.pill-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pill {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.12s ease;
+}
+.app-list {
+  list-style: disc;
+  padding-left: 16px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Figure controls */
+.papers-toggle-bar {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.toggle-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.12s ease;
+}
+.toggle-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+/* Minimalist Data Table */
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+table.data-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg);
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+table.data-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--text-secondary);
+}
+table.data-table tbody tr.paper-row {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+table.data-table tbody tr.paper-row:hover {
+  background: #F9FAFB;
+}
+.p-short {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+.p-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+/* Literature database */
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.search-input {
+  flex: 1 1 260px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+}
+.search-input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.filter-select {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12.5px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.db-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.db-status {
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.db-scroll { overflow-x: auto; }
+
+
+body{font-size:15px;line-height:1.8;color:#334155}
+a{color:var(--accent);text-decoration:none;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.topbar-inner,.container{max-width:1120px}
+.brand p{font-size:13px}
+.tabs{align-items:stretch}
+.tab-btn{text-align:center;white-space:nowrap}
+.tab-btn:hover{text-decoration:none}
+.tab-btn[aria-current]{box-shadow:0 1px 3px #1725541a;background:white;color:var(--accent)}
+section{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:clamp(18px,3vw,32px);scroll-margin-top:var(--offset,108px)}
+section+section{margin-top:22px}
+h1,h2,h3,strong,b{color:var(--text)}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.45;letter-spacing:-.025em;margin:6px 0 10px;text-wrap:balance}
+h3{font-size:17px;line-height:1.6}
+.eyebrow{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.04em}
+.eyebrow span{color:#9a4d10;background:#fff5e7;border:1px solid #fbe2ba;padding:3px 8px;border-radius:5px;font-size:12px;margin-left:10px}
+.split{display:grid;grid-template-columns:1.18fr 1fr;gap:clamp(18px,2.6vw,32px);align-items:center;margin:20px 0}
+figure{border-radius:8px;border:1px solid #dce4ee;overflow:hidden;background:#f8fbff}
+figure svg{display:block;width:100%;height:auto}
+figcaption{background:#eff5fd;padding:10px 14px;font-size:13px;color:#384f70;line-height:1.65}
+.explain p{margin-top:6px}
+.explain h3:not(:first-child){margin-top:14px}
+.videos,.checks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.videos article{display:flex;align-items:start;gap:14px;border:1px solid var(--border);border-radius:8px;padding:17px 18px;line-height:1.65}
+.play{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;margin-top:2px}
+.play:hover{background:#dceaff}
+.videos h3 a{font-size:16px}
+.videos p,.checks p{font-size:14px;margin:5px 0}
+.videos small,.refs{font-size:13px;color:var(--text-secondary)}
+.refs{margin-top:15px;display:flex;gap:5px 18px;flex-wrap:wrap}
+.refs a{color:#385886;text-decoration:underline;text-decoration-color:#b1c2db}
+.flow{display:flex;flex-direction:column;gap:5px}
+.flow button{display:grid;grid-template-columns:24px 1fr;text-align:left;background:transparent;font:inherit;line-height:1.55;gap:2px 7px;padding:10px 12px;border:1px solid transparent;border-radius:7px;cursor:pointer;color:#45556b}
+.flow button strong{font-size:15px}
+.flow button span{grid-column:2;font-size:13.5px}
+.flow button i{font:600 13px/1.8 ui-monospace,monospace;color:#60738e}
+.flow button:hover{background:#f8fafc}
+.flow button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-border)}
+.flow button[aria-pressed=true] :is(strong,i){color:var(--accent)}
+.label{font-size:13px;color:var(--text-secondary);margin:0 0 3px 12px}
+#step-detail{display:none}
+.note{border-left:3px solid #699be6;border-radius:0 6px 6px 0;background:#f2f7ff;padding:11px 15px;margin:16px 0}
+.checks{border-top:1px solid var(--border);padding-top:18px;gap:12px 28px}
+.checks p{line-height:1.8}
+footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;padding:18px 2px 0}
+@media(max-width:820px){
+ .split,.videos,.checks{grid-template-columns:minmax(0,1fr)}
+ figure{width:100%;max-width:590px;margin:auto}
+ .topbar-inner{gap:8px;padding:10px 16px}
+ .tab-btn{padding:5px 10px}
+ .container{padding:14px 12px 36px}
+ .demo-view{gap:12px;align-items:start}
+ .flow{gap:4px}
+ .compact .flow{display:grid;grid-template-columns:repeat(5,1fr)}
+ .compact .flow button{display:block;text-align:center;padding:10px 0;border-color:var(--border);position:relative}
+ .compact .flow button[aria-pressed=true]{border-color:#86aff6}
+ .compact .flow button :is(strong,span){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .compact .label,.compact #step-detail{grid-column:1/-1;margin:0}
+ .compact #step-detail{display:block;margin-top:5px;font-size:14px;min-height:7.2em}
+ .compact #step-detail strong{display:block}
+ .videos article{padding:13px;gap:10px}
+}
+@media(max-width:660px){
+ .brand p{display:none}
+ .brand h1{font-size:16px}
+ .tabs{width:100%}
+ .tab-btn{flex:1;padding:4px 3px;font-size:13px}
+ .topbar-inner{gap:7px}
+ .play{width:30px;height:30px}
+ .split{margin:16px 0}
+ .eyebrow{letter-spacing:0}
+ section{padding:16px 14px}
+}
+@media print{
+ .topbar{position:static}.tabs,.label,footer{display:none}
+ .container{padding:0}body{background:white}
+ section{break-before:page;border:none;padding:6px}
+ section:first-of-type{break-before:auto}
+ .split{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <div class="brand"><h1>在地面演示卫星捕获</h1><p>空间机械臂非合作目标抓取　·　地面实验</p></div>
+  <nav class="tabs" aria-label="地面实验与调研">
+    <a class="tab-btn" href="#dlr">DLR 仿真平台</a>
+    <a class="tab-btn" href="#demo">实机 Demo 方案</a>
+    <a class="tab-btn" href="space-capture-survey.html">调研报告 ↗</a>
+  </nav>
+</div></header>
+<main class="container">
+<section id="dlr" aria-labelledby="dlr-title">
+  <div class="eyebrow">01　德国航空航天中心（DLR）</div>
+  <h2 id="dlr-title">OOS-SIM 如何让卫星在地面上“漂浮”？</h2>
+  <p>夹爪轻推一颗漂浮的卫星，卫星就可能改变速度和转向。德国航空航天中心的在轨服务仿真平台（On-Orbit Servicing Simulator，简称 OOS-SIM）把实体机械臂和计算机中的动力学模型连起来，在地面研究如何接近、抓取并稳定翻滚的目标。</p>
+  <div class="split">
+    <figure>
+      <svg viewBox="0 0 540 302" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="左侧工业臂托举服务星，服务星上的蓝色轻量臂向右伸出，接近由另一台工业臂承载的目标星">
+ <defs>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#d7e3f3"/></pattern>
+  <pattern id="panel" width="11" height="10" patternUnits="userSpaceOnUse"><rect width="11" height="10" fill="#3d6599" stroke="#bfd6f3" stroke-width=".9"/></pattern>
+  <g id="bearing" stroke="#75472c" stroke-width="2"><circle r="17" fill="#f8a353"/><circle r="10" fill="#fff2df"/><circle r="4" fill="#c46d27" stroke="none"/></g>
+  <g id="carrier" stroke-linejoin="round">
+   <path d="M85 234 46 150 141 187 141 160" stroke="#92502b" fill="none" stroke-width="28"/>
+   <path d="M85 234 46 150 141 187 141 160" stroke="#ffb569" fill="none" stroke-width="23"/>
+   <path d="M85 230 46 150 141 187" stroke="#ea893e" fill="none" stroke-width="8"/>
+   <path d="M36 258V247H57L65 223H101L114 247H130V258Z" fill="#ed933e" stroke="#92502b" stroke-width="2"/>
+   <use href="#bearing" x="85" y="229"/><use href="#bearing" x="46" y="150"/><use href="#bearing" x="141" y="187"/>
+   <rect x="119" y="151" width="44" height="12" rx="2" fill="#485c75"/><rect x="126" y="153" width="30" height="3" fill="#9aafc8"/>
+  </g>
+  <g id="joint"><circle r="10" fill="#e8f3ff" stroke="#214687" stroke-width="2.6"/><circle r="4" fill="#4575cc"/></g>
+ </defs>
+ <rect width="540" height="302" fill="url(#dots)"/>
+ <path d="M15 259H525" stroke="#a0b5cf" stroke-width="2"/>
+ <use href="#carrier"/><use href="#carrier" transform="translate(540 0) scale(-1 1)"/>
+ <g stroke-width="2" stroke-linejoin="round" stroke="#405b7f">
+  <rect x="98" y="108" width="85" height="43" rx="4" fill="#e1ebf7"/>
+  <path d="M104 119H151M104 126H151M104 133H151" stroke="#9baeC7"/>
+  <rect x="155" y="93" width="24" height="15" rx="2" fill="#426db0"/>
+  <path d="M167 94 208 52 270 80 302 80" fill="none" stroke="#224b91" stroke-width="15"/>
+  <path d="M167 94 208 52 270 80 302 80" fill="none" stroke="#739fed" stroke-width="10"/>
+  <use href="#joint" x="167" y="94"/><use href="#joint" x="208" y="52"/><use href="#joint" x="270" y="80"/>
+  <rect x="297" y="66" width="15" height="28" rx="3" fill="#344a69"/>
+  <path d="M309 73 326 64H339M309 87 326 96H339" stroke-width="5" fill="none"/>
+  <path d="M390 136H408V151H390Z" fill="#9dacbf"/>
+  <path d="M357 53H434V137H357Z" fill="#ffdc8f" stroke="#926017"/>
+  <path d="M364 60H426V130H364ZM364 60 426 130M426 60 364 130" fill="none" stroke="#d6a24c"/>
+  <circle cx="395" cy="94" r="14" fill="#fff5cf" stroke="#976424"/><circle cx="395" cy="94" r="7" fill="#b17d30" stroke="none"/>
+  <path d="M357 80H344M344 74V86M434 94H451" stroke-width="5"/>
+  <rect x="451" y="73" width="73" height="42" fill="url(#panel)"/>
+ </g>
+ <g font-size="16" font-weight="550" text-anchor="middle">
+  <text x="255" y="27" fill="#1e50a6">轻量抓取臂</text>
+  <text x="395" y="34" fill="#7a511a">目标星</text>
+  <text x="91" y="80" fill="#354f72">服务星</text>
+  <path d="M90 87V94L114 108M243 34 231 53" stroke="#7893af" stroke-width="1.5" fill="none"/>
+  <text x="107" y="286" fill="#854417">KR120 · 服务星侧</text>
+  <text x="433" y="286" fill="#854417">KR120 · 目标星侧</text>
+ </g>
+</svg>
+
+      <figcaption>两台大型工业臂分别带动服务星和目标星。真正伸向目标的，是服务星上那条蓝色的轻量臂。图中尺寸与姿态仅作示意。</figcaption>
+    </figure>
+    <div class="explain">
+      <h3>三条机械臂怎样分工？</h3>
+      <p>两台 KUKA KR120 各自承载一侧的模型，复现两颗卫星的相对运动。服务星上的七自由度轻量臂 LWR IV+ 带着双目相机和夹爪，负责观察目标、靠近抓取部位并接触。</p>
+      <h3>如果夹爪碰到了目标呢？</h3>
+      <p>力和力矩传感器测出接触作用，计算机据此推算卫星接下来怎样平移、旋转。工业臂按计算结果移动模型，下一次接触测量又会更新计算。这种让实体设备与仿真实时相互影响的方法叫作<strong>硬件在环仿真</strong>。</p>
+    </div>
+  </div>
+  <h3>两段官方视频</h3>
+  <div class="videos">
+    <article>
+      <a class="play" href="https://www.youtube.com/watch?v=E-bB70QPUec" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 观看 OOS 实验平台"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2 14 8 4 14Z" fill="currentColor"/></svg></a>
+      <div><h3><a href="https://www.youtube.com/watch?v=E-bB70QPUec" target="_blank" rel="noopener noreferrer">OOS 实验平台实拍 ↗</a></h3>
+        <p>先认出两台支撑卫星的工业臂，再找出执行抓取的轻量臂。注意观察相机和夹爪装在哪里。</p>
+        <small>YouTube · 4 分 17 秒　<a href="https://www.dlr.de/en/rm/media/videos/oos-experimental-facility" target="_blank" rel="noopener noreferrer">DLR 介绍页 ↗</a></small></div>
+    </article>
+    <article>
+      <a class="play" href="https://www.youtube.com/watch?v=ADS-qGI5kOc" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 观看在轨服务全流程仿真"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2 14 8 4 14Z" fill="currentColor"/></svg></a>
+      <div><h3><a href="https://www.youtube.com/watch?v=ADS-qGI5kOc" target="_blank" rel="noopener noreferrer">从交会接近到机械臂捕获 ↗</a></h3>
+        <p>跟随一次完整的模拟任务，了解地面控制中心、近距离交会平台 EPOS 2.0 和 OOS-SIM 如何配合。</p>
+        <small>YouTube · DLR　<a href="https://www.dlr.de/en/rb/media/videos-1/vidoe-on-orbit-servicing-end-to-end-simulation" target="_blank" rel="noopener noreferrer">DLR 介绍页 ↗</a></small></div>
+    </article>
+  </div>
+  <div class="refs"><span>平台资料</span>
+    <a href="https://www.dlr.de/en/rm/research/robotic-systems/multi-arm/oos-sim" target="_blank" rel="noopener noreferrer">设备照片与参数 ↗</a>
+    <a href="https://elib.dlr.de/116801/1/DeStefano_poster_iros17.pdf" target="_blank" rel="noopener noreferrer">DLR 系统结构与控制流程图 ↗</a>
+    <a href="https://elib.dlr.de/229294/1/root.pdf#page=47" target="_blank" rel="noopener noreferrer">接触力怎样传回仿真模型 ↗</a>
+  </div>
+</section>
+<section id="demo" aria-labelledby="demo-title">
+  <div class="eyebrow">02　实机 Demo 方案<span>设计阶段 · 待实测</span></div>
+  <h2 id="demo-title">运动中夹住模型，停稳后再交接</h2>
+  <p>车臂机器人 A 的底盘在实验期间固定，臂端托架载着轻量卫星模型沿直线移动。固定基座 UR5（B）从上方跟随模型顶部的把手。第一版要检验夹爪能否在运动中夹住把手，停稳后独立提起模型。</p>
+  <div class="split demo-view">
+    <figure>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 338" role="img" aria-label="卫星模型置于 A 臂的托架上，B 臂从上方夹取顶部把手，试提确认后托架撤离。仅示意末端相对位置。">
+ <rect width="540" height="338" fill="url(#dots)"/>
+ <g id="tray" transform="translate(-55 0)" stroke="#176859" stroke-width="2" stroke-linejoin="round">
+  <path d="M-55 265H233L246 249H292L271 288H-55" fill="#b0e2d8"/>
+  <path d="M-55 282H264L281 256" stroke="#58b39f" stroke-width="6" fill="none"/>
+  <rect x="219" y="244" width="102" height="14" rx="3" fill="#55b6a2"/>
+  <path d="M196 223H206V235H334V223H344V245H196Z" fill="#e2f6ee"/>
+  <path d="M220 235H320" stroke-width="4"/>
+  <circle cx="212" cy="274" r="19" fill="#d9f3ed"/><circle cx="212" cy="274" r="10" fill="#6ec6af"/>
+ </g>
+ <g id="model" transform="translate(-55 0)" stroke="#8b5920" stroke-width="2" stroke-linejoin="round">
+  <path d="M218 154H322V233H218Z" fill="#ffe1a3"/>
+  <path d="M225 161H315V226H225ZM225 161 315 226M315 161 225 226" stroke="#dda950" fill="none"/>
+  <circle cx="270" cy="193" r="18" fill="#fff6d8"/><circle cx="270" cy="193" r="9" fill="#cf902f" stroke="none"/>
+  <path d="M218 193H201M322 193H339" stroke="#425d7b" stroke-width="5"/>
+  <rect x="134" y="175" width="67" height="36" fill="url(#panel)" stroke="#425d7b"/>
+  <rect x="339" y="175" width="67" height="36" fill="url(#panel)" stroke="#425d7b"/>
+  <path d="M253 154V147H260V116H251V108H289V116H280V147H287V154Z" fill="#e3a74f"/>
+ </g>
+ <g id="tool" transform="translate(-17 -45)" stroke="#274d88" stroke-width="2" stroke-linejoin="round">
+  <path d="M270 72V53H620V79H293V87H251V72Z" fill="#cbddff"/>
+  <path d="M300 71H610" stroke-width="6" stroke="#719ee8"/>
+  <circle cx="309" cy="66" r="18" fill="#e4efff"/><circle cx="309" cy="66" r="9" fill="#78a6ee"/>
+  <rect x="212" y="80" width="116" height="18" rx="3" fill="#6091e5"/>
+  <g id="left-pad" transform="translate(-34 0)">
+   <path d="M233 98H245V120L257 122V139L233 135Z" fill="#cbddff"/><path d="M258 120V141" stroke-width="4" stroke="#172f54"/>
+  </g>
+  <g id="right-pad" transform="translate(34 0)">
+   <path d="M307 98H295V120L283 122V139L307 135Z" fill="#cbddff"/><path d="M282 120V141" stroke-width="4" stroke="#172f54"/>
+  </g>
+ </g>
+ <g font-size="16" font-weight="600">
+  <text x="20" y="318" fill="#176859">A　车臂托架</text>
+  <text x="516" y="104" text-anchor="end" fill="#214f99">B　UR5 夹爪</text>
+  <g id="travel" fill="#825419">
+   <text x="356" y="318">模型移动方向</text>
+   <path d="M466 312H513" stroke="#97672a" stroke-width="2.5"/><path d="M509 306 521 312 509 318Z"/>
+  </g>
+ </g>
+</svg>
+
+      <figcaption aria-live="polite" id="load">01 / 05　模型由托架承重。夹爪在上方对准把手。</figcaption>
+    </figure>
+    <div class="flow" role="group" aria-label="切换托架交接步骤">
+      <p class="label">选择步骤，查看两侧末端和承重关系</p>
+      <button type="button" aria-pressed="true" data-load="模型由托架承重。夹爪在上方对准把手。"><i>01</i><strong>对准把手</strong><span>A 托着模型移动。B 跟踪把手的位置和速度，保持接近间隙。</span></button>
+      <button type="button" aria-pressed="false" data-load="夹爪正在合拢，重量仍由托架承担。"><i>02</i><strong>运动中闭爪</strong><span>对准、同速且仍有减速余量时，B 才闭爪。错过时机就放弃本次抓取。</span></button>
+      <button type="button" aria-pressed="false" data-load="夹爪已合拢，两臂同步减速。托架留在模型下方。"><i>03</i><strong>同步随动，平稳减速</strong><span>夹住后两臂继续同向移动一段，再协调减速至静止。A 保持支撑。</span></button>
+      <button type="button" aria-pressed="false" data-load="B 试提，观察模型是否随夹爪离架。A 留在下方。"><i>04</i><strong>停稳后试提</strong><span>核对夹爪开度和物体检测反馈，再在托架上方小幅试提，独立观察是否离架、打滑或卡住。</span></button>
+      <button type="button" aria-pressed="false" data-load="确认完全脱离且抓持稳定后，B 独立承重，A 才能撤离。"><i>05</i><strong>确认脱离，托架退出</strong><span>B 稳定夹持模型，且模型与托架有足够净空，A 才按验证过的路径退出。</span></button>
+      <div id="step-detail" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="note"><strong>为什么采用托架？</strong> 如果两只夹爪都把模型夹死，两臂的微小位置偏差就可能让它们相互推拉。托架从下方承重，给模型留出向上脱离的路径。侧边限位过紧、摩擦过大或两臂不同步，仍可能把模型卡住。</div>
+  <div class="checks">
+    <div><h3>怎样知道接稳了？</h3>
+    <p>先做静止取放和无接触跟随，再验证动态闭爪。将两臂的实际位姿、速度和夹爪反馈与侧面录像对时，分别记录闭爪、同步减速、离架和独立保持。夹空、误碰、滑移和中止都要计入。</p>
+    <p>如果接口只能发出开合指令，就缺少抓持证据。未确认接稳前保留支撑，不能按预设时间撤架。</p></div>
+    <div><h3>上机前还要确认什么？</h3>
+    <p>核实夹爪配置、模型质量与重心、底盘固定、两臂基座标定和全程净空。由现场安全人员评估防坠、区域隔离、联动停机及通信中断时的处置，验证通过后再进行双臂试验。</p>
+    <p>这里用已知轨迹和末端反馈辅助跟随。托架承担重力，实验只能检验地面交接，不能据此推断自由漂浮卫星受力后的运动或在轨抓取成功率。</p></div>
+  </div>
+  <div class="refs"><span>设计参考</span>
+    <a href="https://www.mdpi.com/2313-7673/11/5/298" target="_blank" rel="noopener noreferrer">双臂闭链与内力 ↗</a>
+    <a href="https://assets.robotiq.com/website-assets/support_documents/document/2F-85_2F-140_Instruction_Manual_e-Series_PDF_20190227.pdf#page=54" target="_blank" rel="noopener noreferrer">Robotiq 夹爪物体检测 ↗</a>
+    <a href="https://www.universal-robots.com/articles/ur/application-installation/connecting-an-emergency-stop-device-vs-a-safeguard-protective-device/" target="_blank" rel="noopener noreferrer">UR 急停与防护停机 ↗</a>
+  </div>
+</section>
+<footer><a href="space-capture-atlas.html">← 返回研究图谱</a><a href="space-capture-survey.html#p1">逐页汇报（7 页）↗</a></footer>
+</main>
+<script>
+const bar = document.querySelector('.topbar');
+const demo = document.getElementById('demo');
+const menu = document.querySelectorAll('nav a[href^="#"]');
+function highlight() {
+  const onDemo = demo.getBoundingClientRect().top <= bar.offsetHeight + 32 ||
+    (scrollY > 0 && Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight);
+  const active = onDemo ? 1 : 0;
+  menu[active].setAttribute('aria-current','location');
+  menu[1-active].removeAttribute('aria-current');
+}
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--offset', (bar.offsetHeight + 16) + 'px');
+  highlight();
+}).observe(bar);
+window.addEventListener('scroll',highlight,{passive:true});
+highlight();
+
+// Schematic snapshots only. Coordinates are drawing units, not robot commands.
+const steps = [...document.querySelectorAll('.flow button')];
+const part = id => document.getElementById(id);
+function showStep(i) {
+  steps.forEach((button, index) => button.setAttribute('aria-pressed', index === i));
+  const x = [-55,-25,22,22,22][i];
+  const lift = [0,0,0,19,41][i];
+  const opening = [34,21,0,0,0][i];
+  part('tray').setAttribute('transform', 'translate('+(i === 4 ? -126 : x)+' 0)');
+  part('model').setAttribute('transform', 'translate('+x+' '+(-lift)+')');
+  part('tool').setAttribute('transform', 'translate('+(i === 0 ? x+38 : x)+' '+(i === 0 ? -45 : -lift)+')');
+  part('left-pad').setAttribute('transform','translate('+(-opening)+' 0)');
+  part('right-pad').setAttribute('transform','translate('+opening+' 0)');
+  part('travel').style.display = i < 3 ? '' : 'none';
+  part('load').textContent = '0'+(i+1)+' / 05　'+steps[i].dataset.load;
+  part('step-detail').replaceChildren(steps[i].querySelector('strong').cloneNode(true), steps[i].querySelector('span').textContent);
+}
+steps.forEach((button,i) => button.addEventListener('click',() => showStep(i)));
+showStep(0);
+demo.classList.add('compact');
+</script>
+</body>
+</html>
