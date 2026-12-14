@@ -1,0 +1,1150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://qianshanyuewu.github.io/Montunar.github.io/assets/documents/space-capture-survey.html"><meta name="description" content="结合三类空间任务和 12 篇代表论文，梳理非合作目标抓取的研究背景、技术路线与五个难点。支持逐页汇报和闭爪时机演示。"><title>空间非合作目标抓取调研报告</title><link rel="icon" href="data:,"><style>/* Shared layout and components from mobile-robotics-atlas.html, embedded for offline use. */
+:root {
+  --bg: #F8F9FA;
+  --surface: #FFFFFF;
+  --surface-subtle: #F3F4F6;
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+  --text: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
+  --accent: #1D4ED8;
+  --accent-soft: #EFF6FF;
+  --accent-border: #BFDBFE;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.brand h1 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.brand p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Tabs */
+.tabs {
+  display: inline-flex;
+  background: var(--surface-subtle);
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Main Container */
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+}
+
+/* Summary Metrics Bar */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+.metric-val {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.metric-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.dir-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.sidebar {
+  position: sticky;
+  top: 84px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 8px;
+}
+.sidebar-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 4px 10px 8px;
+}
+.side-link {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.4;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.side-link:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+.side-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.side-actions {
+  margin-top: 10px;
+  padding: 10px 10px 2px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.btn-ghost {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.12s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--surface-subtle);
+}
+
+/* Direction Cards */
+.dir-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.dir-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  scroll-margin-top: 86px;
+}
+.dir-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.dir-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.dir-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dir-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+.dir-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+.dir-en {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+.count-pill {
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.filter-jump-btn {
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease;
+}
+.filter-jump-btn:hover { background: #DBEAFE; }
+
+.dir-desc {
+  margin-top: 14px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+}
+.dir-problem {
+  margin-top: 8px;
+  padding: 9px 12px;
+  background: var(--bg);
+  border-left: 3px solid var(--border-strong);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.dir-problem strong { color: var(--text); font-weight: 600; }
+
+/* Chapter overview */
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1.1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.ov-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.ov-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+.pill-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pill {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.12s ease;
+}
+.app-list {
+  list-style: disc;
+  padding-left: 16px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Figure controls */
+.papers-toggle-bar {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.toggle-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.12s ease;
+}
+.toggle-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+/* Minimalist Data Table */
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+table.data-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg);
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+table.data-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--text-secondary);
+}
+table.data-table tbody tr.paper-row {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+table.data-table tbody tr.paper-row:hover {
+  background: #F9FAFB;
+}
+.p-short {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+.p-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+/* Literature database */
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.search-input {
+  flex: 1 1 260px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+}
+.search-input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.filter-select {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12.5px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.db-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.db-status {
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.db-scroll { overflow-x: auto; }
+
+[hidden] { display:none !important }
+button, input, select { color:inherit; font:inherit }
+button { border:0; background:transparent; cursor:pointer }
+a { color:var(--accent); text-decoration:none }
+a:hover { text-decoration:underline }
+.survey-link { color:var(--accent); text-align:center; white-space:nowrap }
+.survey-link:hover { text-decoration:none; background:var(--accent-soft); color:var(--accent) }
+@media(max-width:860px) {
+  .updated { display:none }
+}
+@media(min-width:581px) and (max-width:860px) {
+  .tabs:has(.survey-link) .tab-btn { padding-inline:7px }
+}
+@media(max-width:400px) {
+  .tabs:has(.survey-link) .tab-btn span { display:none }
+}
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+h2 { font-size:18px; font-weight:600 }
+h3 { font-size:15px; font-weight:600; color:var(--text) }
+small, .small, .mut, .meta, .english, .category, .no { font-size:12px; color:var(--text-muted) }
+p + p, .small, .mut, .note, .sources { margin-top:8px }
+.side-link { width:100%; text-align:left }
+.side-link[aria-current], .side-link[aria-current] .side-code { color:var(--accent); background:var(--accent-soft); font-weight:600 }
+.dir-name button { text-align:left }
+.dir-name button:hover { color:var(--accent) }
+.caret { width:24px; height:26px; color:var(--text-muted); display:grid; place-items:center; border-radius:6px }
+.caret:hover { background:var(--surface-subtle) }
+.caret::after { content:""; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg) translate(-1px,-1px) }
+.caret[aria-expanded=true]::after { transform:rotate(225deg) translate(-1px,-1px) }
+.dir-card > div[id] { margin-top:16px; font-size:13px; color:var(--text-secondary) }
+.dir-list, .dir-card, .box, .duo > *, .treedata > * { min-width:0 }
+.above, .navsmall, .sources { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.above { justify-content:space-between }
+.lead { margin:6px 0 14px; color:var(--text-secondary); font-size:13px }
+.sub:not(.duo) { font-size:15px; margin:20px 0 10px; color:var(--text); padding-top:14px; border-top:1px dashed var(--border) }
+.note { margin-top:14px; border-radius:6px; padding:10px 14px; background:var(--accent-soft); font-size:12.5px }
+.note strong { color:var(--accent) }
+.no, .id, .years { font:12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace }
+.cite { display:inline-block; margin:2px 0 2px 5px; font:11.5px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; padding:0 5px; border-radius:4px; background:var(--surface); color:var(--accent); border:1px solid var(--accent-border) }
+.cite:hover, #delay button:hover, .scenechoices button:hover, .tree button:hover { background:var(--accent-soft); border-color:var(--accent) }
+.sources { font-size:12px; gap:6px }
+.sources .cite { margin:0 }
+.scenechoices, .method, .duo, .treedata { display:grid; gap:12px }
+.scenechoices { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.scenechoices button, .method > div, .scene, .call, .treedata, .inside, .tree button {
+  border:1px solid var(--border); background:var(--bg); border-radius:8px; padding:12px 14px; text-align:left }
+.scenechoices b { font-size:14px; color:var(--text) }
+.scenechoices small, .tree small, .item small { display:block; margin-top:2px }
+.scenechoices button[aria-pressed=true], .tree button[aria-pressed=true], #delay button[aria-pressed=true] {
+  border-color:var(--accent-border); background:var(--accent-soft); color:var(--accent) }
+.scenechoices button[aria-pressed=true] b, .tree button[aria-pressed=true] small { color:var(--accent) }
+.scene { background:var(--surface); margin-top:12px }
+.scene .no { float:right; font-size:11px }
+.scene p { margin-top:6px }
+.method { grid-template-columns:repeat(5,minmax(0,1fr)) }
+.method .no, .id { color:var(--accent); font-weight:600 }
+.method > div { display:flex; flex-wrap:wrap; align-content:start; padding:12px; font-size:12.5px }
+.method :is(.no,h3,p) { width:100% }
+.method p { margin:6px 0 }
+.method .cite { margin:2px 4px 0 0 }
+.method b { font-size:12px; color:var(--text) }
+.checks, .alignment { font-size:14px }
+.checks-title [data-cite] { margin:0 }
+.checks-title, .check-grid h4, .alignment h4 { color:var(--text) }
+.glossary { margin-top:10px; color:var(--text-secondary) }
+.glossary summary { color:var(--accent) }
+.glossary dt { font-weight:600; color:var(--text); margin-top:10px }
+.glossary dd { margin-top:2px }
+#planning, .dir-card { scroll-margin-top:90px }
+.alignment .align-result { text-wrap:pretty }
+.align-controls button { min-height:32px }
+.time-control { flex-wrap:wrap }
+.time-control input { width:0 }
+.expanded > strong { display:block; margin-bottom:6px }
+.tree-wrap { overflow:auto; padding:4px }
+.tree { position:relative; min-width:710px; display:grid; grid-template-columns:90px repeat(4,minmax(0,1fr)); gap:12px 20px; align-items:stretch }
+.tree svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.tree path { stroke:#b3c7e8 }
+.tree button { position:relative; padding:8px 10px; background:var(--surface); font-weight:500; font-size:12.5px }
+.tree small { font-size:11px; margin:0 0 3px }
+.branch { align-self:center; font-weight:600; color:var(--text) }
+.treedata { margin-top:12px; grid-template-columns:1fr 1.5fr; gap:18px; font-size:12.5px }
+.treedata h3 { margin-top:4px }
+.treedata .cite { margin:8px 0 0 }
+.inside { background:var(--surface); margin-top:14px; padding:16px }
+.stack { margin-top:12px }
+.data-table td:first-child { width:22%; font-weight:600 }
+.data-table td:first-child .cite { font-weight:400; margin:4px 4px 0 0 }
+#delay button, [data-close] { border:1px solid var(--border); border-radius:6px; padding:5px 10px; font-size:12px }
+.duo { grid-template-columns:1.3fr 1fr; margin-top:14px; gap:20px; align-items:center }
+.number { font-size:21px; font-weight:600; color:var(--accent); margin:2px 0 6px }
+.compact { font-size:12.5px }
+.bar { display:grid; grid-template-columns:96px minmax(0,1fr) 50px; gap:8px; align-items:center; font-variant-numeric:tabular-nums; margin:12px 0; font-size:12.5px }
+.bar b { text-align:right; color:var(--text) }
+.rail { height:10px; border-radius:3px; overflow:hidden; background:var(--surface-subtle) }
+.rail i { display:block; height:100%; border-radius:3px }
+.scale { display:flex; justify-content:space-between; margin:0 58px 0 104px; font-size:10px; color:var(--text-muted) }
+#library, #resources { border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); padding:22px 24px }
+.selects { display:flex; flex-wrap:wrap; gap:8px }
+.search-input { min-width:0 }
+.count { margin:16px 0 8px; font-size:12px; color:var(--text-muted) }
+.lib { border-top:1px solid var(--border) }
+.lib details { border-bottom:1px solid var(--border) }
+summary { cursor:pointer }
+.lib summary, .item { display:grid; align-items:center; padding:12px; font-size:13px; gap:14px }
+.lib summary { grid-template-columns:44px 44px minmax(0,1fr) 102px 14px }
+.lib summary::-webkit-details-marker { display:none }
+.lib summary::after { content:'＋'; color:var(--text-muted) }
+.lib [open] summary::after { content:'−' }
+.lib summary:hover, .lib [open] summary { background:var(--bg) }
+.category { text-align:right }
+.english, .expanded { overflow-wrap:anywhere }
+.expanded, .scope { padding:14px; font-size:13px; color:var(--text-secondary) }
+.expanded p, .scope p { margin:10px 0 }
+.expanded strong { color:var(--text) }
+.scope { margin-top:16px; background:var(--bg); border-radius:8px }
+.item { grid-template-columns:1fr 2fr 62px; border-bottom:1px solid var(--border); color:var(--text-secondary) }
+.item b { color:var(--text) }
+dialog { margin:auto; width:min(600px,93%); padding:22px; max-height:90vh; border:1px solid var(--border); border-radius:12px; color:var(--text); box-shadow:0 14px 45px #11182724 }
+dialog::backdrop { background:#11182752 }
+dialog h3 { margin:8px 0 2px; font-size:18px }
+dialog .expanded { padding:14px 0 0; margin-top:14px; border-top:1px solid var(--border) }
+@media(max-width:1120px) {
+  .dir-layout { grid-template-columns:180px minmax(0,1fr); gap:16px }
+  .dir-card { padding:18px }
+  .method { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(max-width:960px) {
+  .topbar-inner { gap:8px; padding:12px 16px }
+  .brand p { font-size:11px }
+  .tab-btn { padding:6px 10px }
+  .container { padding:14px 16px 40px }
+  .metrics { gap:8px; margin-bottom:12px }
+  .metric-card { padding:10px 12px }
+  .metric-val { font-size:19px }
+  .dir-layout { display:block }
+  .sidebar { position:static; padding:5px; margin-bottom:12px }
+  .side-actions, .sidebar-title { display:none }
+  #chapters { display:grid; grid-template-columns:repeat(4,1fr) }
+  .side-link { justify-content:center; padding:6px 2px; gap:5px }
+  .dir-list { gap:12px }
+}
+@media(max-width:760px) {
+  #planning, .dir-card { scroll-margin-top:122px }
+  .duo, .treedata { grid-template-columns:minmax(0,1fr); gap:12px }
+  .dir-head { gap:8px }
+  .dir-name { font-size:16px }
+  .count-pill { display:none }
+  .dir-card, #library, #resources { padding:14px }
+  .scenechoices button { padding:10px }
+  .scenechoices { gap:8px }
+  .lib summary { grid-template-columns:34px 36px minmax(0,1fr) 14px; gap:8px; padding:10px 0 }
+  .category { display:none }
+  .item { grid-template-columns:1fr auto; gap:6px; padding:12px 0 }
+  .item p { grid-row:2; grid-column:1/-1 }
+  .selects { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #q { grid-column:1/-1 }
+  .selects button { justify-content:center; grid-column:1/-1 }
+  .filter-select { min-width:0; max-width:100% }
+}
+@media(max-width:580px) {
+  .container { padding:10px 10px 32px }
+  .topbar-inner { padding:10px 12px }
+  .brand h1 { font-size:15px }
+  .brand p { font-size:10.5px }
+  .tabs { width:100% }
+  .tab-btn { padding:6px 0; flex:auto; font-size:12px; white-space:nowrap }
+  .metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .metric-card { padding:8px 10px }
+  .metric-label { font-size:11px; margin:0 }
+  .side-link { font-size:12px; white-space:nowrap }
+  .side-code { display:none }
+  .dir-title-row { gap:6px; flex-wrap:nowrap; align-items:baseline }
+  .dir-num { font-size:11px; padding:1px 4px }
+  .dir-name { font-size:14px }
+  .dir-head { position:relative; padding-right:24px; flex-wrap:wrap }
+  .caret { position:absolute; right:0; top:0 }
+  .count-pill { display:inline-flex }
+  .dir-en { font-size:11px }
+  .dir-head-right { flex-basis:100% }
+  .dir-desc { font-size:13px }
+  .scenechoices { grid-template-columns:1fr }
+  .scenechoices button { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px; padding:7px 10px }
+  .scenechoices b { font-size:13px }
+  .scenechoices small { font-size:11px; margin:0 }
+  .scene .no { display:none }
+  .method { grid-template-columns:1fr; gap:8px }
+  .inside { padding:12px }
+  .navsmall { gap:4px }
+  #delay button { font-size:11px; padding:5px 7px }
+  .bar { grid-template-columns:84px minmax(0,1fr) 44px; gap:5px; font-size:11.5px }
+  .scale { margin:0 49px 0 89px }
+  .stack :is(table, tbody, tr) { display:block }
+  .stack thead { display:none }
+  .stack table td { display:block; border:0; padding:6px 0 }
+  .stack table td:first-child { width:100%; border-top:1px solid var(--border); padding-top:12px; color:var(--text) }
+  .stack td[data-label]::before { content:attr(data-label); color:var(--text-muted); display:block; font-size:11px; font-weight:600 }
+  .lib summary { grid-template-columns:1fr 1fr 14px; gap:4px }
+  .lib summary div { grid-column:1/-1; grid-row:2 }
+  .years { text-align:right }
+}
+@media(max-width:300px) {
+  .tab-btn span { display:none }
+  #chapters { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .brand h1 { font-size:13px }
+  .brand p { display:none }
+  .container { padding:8px 6px 24px }
+  .topbar-inner { padding:8px }
+  .dir-card, #library, #resources { padding:10px }
+  .dir-head-right { gap:4px; flex-wrap:wrap }
+  .count-pill, .filter-jump-btn { font-size:11px; padding:3px 6px }
+  .dir-name { font-size:13px }
+  .dir-num { display:none }
+  .dir-en { font-size:10px }
+  .dir-head { padding-right:20px }
+  .scene, .inside, .call { padding:8px }
+  .bar { grid-template-columns:74px minmax(0,1fr) 40px; font-size:10.5px }
+  .scale { display:none }
+}
+@media print {
+  .topbar { position:static }
+  .tabs, .sidebar, .caret, .filter-jump-btn, .selects { display:none }
+  .dir-layout { display:block }
+  .tree { min-width:0 }
+  .scene, .inside, .method > div, .lib details, .item { break-inside:avoid }
+}
+a.tab-btn{text-align:center}
+a.tab-btn:hover,.metric-card:hover,.side-link:hover,.btn-ghost:hover,.filter-jump-btn:hover{text-decoration:none}
+.metric-card:hover{border-color:var(--accent-border)}
+.metrics a{color:var(--text)}
+.side-actions a{display:block}
+.sidebar{top:var(--top,90px)}
+.dir-card,article{scroll-margin-top:var(--top,90px)}
+.dir-title-row .mut{margin:0}
+.dir-head{align-items:center}
+article{padding:19px 0 0}
+article+article{border-top:1px solid var(--border);margin-top:21px}
+article h3,#sources h3{font-size:17px;margin-bottom:10px;line-height:1.4}
+.overline{display:none}
+.intro,.insight{line-height:1.8;color:#37465a}
+.intro{margin:8px 0 14px}
+.insight{border-left:3px solid #87aff4;background:#f2f7ff;padding:10px 14px;margin:14px 0 0;border-radius:0 6px 6px 0}
+.figure{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:20px;align-items:center;margin:4px 0 15px}
+.figure svg{display:block;width:100%;max-height:247px}
+.figure .intro{margin-top:0}
+table.data-table{font-size:inherit;table-layout:fixed;width:100%;border-spacing:0;border:1px solid var(--border);border-radius:7px;border-collapse:separate;overflow:hidden}
+table.data-table :is(th,td){font-size:14px;line-height:1.65;padding:10px 12px;text-align:left;vertical-align:top;white-space:normal}
+table.data-table th:first-child{width:20%}
+table.data-table tbody th{border-top:0;font-weight:550;background:transparent;color:var(--text);border-bottom:1px solid var(--border)}
+table.data-table tbody tr:last-child>*{border:0}
+table.data-table tr:hover{background:#f9fbff}
+.help{margin:5px 2px;color:var(--text-muted);font-size:12px;line-height:1.7}
+.term{display:inline;padding:0;color:#214e8e;line-height:inherit;text-decoration:underline dotted #6389bb;text-underline-offset:4px;cursor:help}
+.term:hover,.term:focus-visible{color:var(--accent);background:var(--accent-soft)}
+#definition{width:min(460px,92%);padding:20px 22px}
+#term-title{margin:0}
+#term-description{margin-top:12px;line-height:1.85;font-size:15px;color:#37465a}
+table.works th:first-child{width:36%}
+.paper-name{display:block;text-wrap:balance;font-weight:600;line-height:1.45;color:var(--text)}
+.paper-name .cite{margin:0 4px 1px 0;vertical-align:.08em}
+.paper-original{display:block;text-wrap:balance;color:#51637b;font-size:13px;font-weight:400;line-height:1.36;margin-top:4px;overflow-wrap:anywhere}
+.paper-original:hover{color:var(--accent)}
+.trace{float:right;margin-top:12px;color:var(--text-secondary);font-size:12px}
+.evidence{white-space:nowrap;margin-right:6px}
+.deck .paper-original{font-size:max(13px,.82em)}
+.deck .works :is(th,td){line-height:1.48}
+.deck article .trace{margin-top:8px}
+article{display:flow-root}
+#sources ul{list-style:none}
+#sources li{padding:10px 2px;border-top:1px solid var(--border)}
+#sources small{display:block;margin:3px 0 0}
+#sources h3{margin-top:22px}
+#sources .cite{margin-left:0}
+#pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;font-size:14px}
+#pager span{color:var(--text-muted);font-size:13px}
+#pager button{padding:8px 19px;border:1px solid var(--border-strong);border-radius:6px;background:white}
+#pager #next{background:var(--accent);border-color:var(--accent);color:white}
+#pager button:disabled{opacity:.45;cursor:default}
+.deck :is(.sidebar,.metrics,.dir-head){display:none}
+.deck .dir-layout{display:block}
+.deck .container{max-width:1230px;padding:20px 24px 24px}
+.deck .dir-card{padding:clamp(18px,2vw,30px)}
+.deck article{font-size:clamp(16px,min(1.32vw,2vh),20px);border:0;margin:0;padding:0}
+.deck .overline{display:block;color:var(--accent);font-size:.85em;font-weight:600}
+.deck article h3{font-size:1.58em;margin:5px 0 14px}
+.deck article :is(th,td){font-size:1em;line-height:1.55}
+.deck .cite{font-size:.76em}
+.deck .figure svg{max-height:275px}
+@media(max-height:960px) and (min-width:701px){
+.deck .container{padding-top:12px}.deck .dir-card{padding:16px 24px}
+.deck article h3{margin:2px 0 7px}
+.deck article :is(th,td){padding:7px 10px}
+.deck .intro,.deck .insight{margin:8px 0}
+}
+@media(max-width:960px){
+#chapters{grid-template-columns:repeat(3,minmax(0,1fr))}
+.figure{gap:12px}.figure svg{max-height:205px}
+#pager span{display:none}
+}
+@media(max-width:700px){
+.trace,.deck article .trace{float:none;display:flex;flex-wrap:wrap;gap:2px;margin-top:10px}
+.figure{display:flex;flex-direction:column;gap:12px}
+.figure svg{max-height:180px}
+.dir-title-row .mut,.side-code{display:none}
+.dir-head{padding-right:0;flex-wrap:wrap}
+.deck .container{padding:10px}.deck .dir-card{padding:14px}
+.deck article h3{font-size:19px}
+.side-link{font-size:12px;white-space:normal;text-align:center}
+table.data-table,table.data-table tbody,table.data-table tr{display:block;table-layout:auto}
+table.data-table thead{display:none}
+table.data-table tbody th:first-child,table.data-table tbody td{display:block;width:100%;padding:7px 10px;border:0}
+table.data-table tbody th:first-child{background:#f6f8fb}
+table.data-table td:before{content:attr(data-label);display:block;font-size:11px;color:var(--text-muted)}
+table.data-table tbody td:last-child{padding-bottom:12px}
+#sources small{margin-left:0}
+#pager button{padding:7px 12px}
+}
+@media print{
+.metrics,.overline,#pager,.filter-jump-btn{display:none!important}
+article{break-inside:avoid}.dir-card{break-inside:auto;border:none}
+}
+@media (min-width:701px) and (max-height:800px), (min-width:701px) and (max-width:960px) and (max-height:960px){
+.deck .topbar-inner{padding-top:7px;padding-bottom:7px}
+.deck .container{padding:8px 22px}
+.deck .dir-card{padding:12px 20px}
+.deck #pager{margin-top:8px}
+.deck article :is(th,td){padding:6px 9px}
+}
+@media (min-width:961px) and (max-height:800px){
+  .deck #p4 .paper-original{line-height:1.25}
+  .deck #p4 :is(th,td){padding-block:4px}
+}
+@media (min-width:961px) and (min-height:961px){
+  .deck #p4 .works :is(th,td){padding-block:8px}
+}
+
+/* The three quantities have different denominators and units. */
+.checks{background:#f2f7ff;border-left:3px solid #87aff4;margin-top:12px;border-radius:0 6px 6px 0;padding:10px 14px 13px}
+.checks-title{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:.95em;font-weight:600}
+.checks-title span{font-size:.88em;font-weight:400;color:#52627a;margin-left:auto}
+.check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
+.check-grid>div{padding:0 14px;border-left:1px solid #cbdcf5}
+.check-grid>div:first-child{padding-left:0;border:0}
+.check-grid>div:last-child{padding-right:0}
+.check-grid h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-weight:600}
+.check-grid h4 b{color:var(--accent);font-size:1.18em}
+.check-grid p{color:#38465d;font-size:.96em;line-height:1.55;margin-top:4px}
+.alignment{display:grid;grid-template-columns:40% 1fr;gap:22px;align-items:start;margin-top:14px}
+.alignment section{min-width:0}
+.alignment h4{font-size:1.05em;margin-bottom:8px;font-weight:600}
+.alignment svg{display:block;width:100%;margin:8px auto}
+.alignment section:first-child svg{max-height:202px}
+.alignment .offset{max-width:485px}
+.alignment p{font-size:.98em;color:#37465a;line-height:1.65}
+.alignment section+section{padding-left:22px;border-left:1px solid var(--border)}
+.align-controls{display:inline-flex;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:3px;margin-bottom:9px;gap:3px}
+.align-controls button{padding:4px 13px;font-size:.9em;color:#475569;border-radius:5px}
+.align-controls [aria-pressed=true]{color:#fff;background:var(--accent)}
+.time-control{display:flex;align-items:center;gap:12px;font-size:.93em;margin-top:7px}
+.time-control output{color:var(--accent);font-weight:600;min-width:5em;text-align:right;font-variant-numeric:tabular-nums}
+.time-control input{flex:1;min-width:50px;accent-color:var(--accent);cursor:pointer;height:24px}
+.alignment .align-result{color:#132f57;font-weight:600;margin-top:6px;min-height:3.3em}
+.example-note{padding-top:10px;margin-top:8px;border-top:1px solid var(--border);font-size:.87em;color:#586880;line-height:1.6}
+@media (min-width:961px) and (max-height:960px){
+  .checks{padding:7px 12px 9px;margin-top:9px}
+  .check-grid{margin-top:5px}
+  .check-grid p{line-height:1.43;font-size:.9em}
+  .check-grid h4{font-size:.95em}
+  .check-grid h4 b{font-size:1.12em}
+  .alignment{margin-top:10px}
+  .alignment .offset{max-height:108px}
+}
+@media (max-width:960px){
+  .check-grid{display:block;margin-top:2px}
+  .check-grid>div,.check-grid>div:first-child{display:grid;grid-template-columns:155px 1fr;gap:12px;align-items:center;padding:9px 0;border:0;border-top:1px solid #cfdef6}
+  .check-grid h4{display:block}
+  .check-grid h4 b{display:block}
+  .check-grid p{margin:0}
+  .checks-title{padding-bottom:6px}
+  .alignment{gap:14px}
+  .alignment section+section{padding-left:14px}
+}
+@media (min-width:701px) and (max-width:960px){
+  .deck .checks{margin-top:8px;padding:6px 12px}
+  .deck .check-grid>div,.deck .check-grid>div:first-child{padding-block:5px}
+  .deck .check-grid h4,.deck .check-grid p{font-size:.94em;line-height:1.45}
+  .deck .works .paper-original{line-height:1.26}
+}
+@media (max-width:700px){
+  .checks-title span{margin-left:0}
+  .check-grid>div,.check-grid>div:first-child{display:block}
+  .check-grid h4,.check-grid h4 b{display:inline}
+  .check-grid h4 b{margin-right:6px}
+  .check-grid p{margin-top:5px}
+  .alignment{grid-template-columns:1fr}
+  .alignment section+section{padding:14px 0 0;border-left:0;border-top:1px solid var(--border)}
+  .time-control{gap:7px}
+  .align-controls button{padding:5px 9px}
+}
+</style></head>
+<body><header class="topbar"><div class="topbar-inner">
+<div class="brand"><h1>空间非合作目标抓取调研报告</h1><p><a href="space-capture-atlas.html">研究图谱</a>　·　<a href="../../posts/space-capture-exploration/">博客原文</a></p></div>
+<nav class="tabs" aria-label="阅读模式">
+<a class="tab-btn" href="#report">调研报告</a><a class="tab-btn" id="start" href="#p1">逐页汇报</a>
+<a class="tab-btn" href="#sources">本次选读</a><a class="tab-btn" href="#library">44 篇文献库</a></nav>
+</div></header><main class="container">
+<div id="report">
+<div class="metrics">
+<a class="metric-card" href="#s1"><div class="metric-val">3 类任务</div><div class="metric-label">在轨转位、绕飞观测与舱内抓取</div></a>
+<a class="metric-card" href="#sources"><div class="metric-val">12 篇论文</div><div class="metric-label">从 44 篇文献中选读</div></a>
+<a class="metric-card" href="#s2"><div class="metric-val">3 条路线</div><div class="metric-label">感知与预测、接近规划、接触控制</div></a>
+<a class="metric-card" href="#s3"><div class="metric-val">5 个难点</div><div class="metric-label">感知、预测、规划、接触与保持</div></a></div>
+<div class="dir-layout"><nav class="sidebar" aria-label="调研目录"><div class="sidebar-title">调研目录</div><div id="chapters"><a class="side-link" href="#s1"><span class="side-code">01</span>研究背景与意义</a><a class="side-link" href="#s2"><span class="side-code">02</span>代表论文及技术路线</a><a class="side-link" href="#s3"><span class="side-code">03</span>五个环节的难点</a></div>
+<div class="side-actions"><a class="btn-ghost" href="#sources">查看文献与任务记录</a>
+<p class="help">点击虚线下划线查看术语解释，点击论文编号查看作者与方法。</p></div></nav>
+<div class="dir-list"><section id="s1" class="dir-card">
+      <div class="dir-head"><div class="dir-title-row"><span class="dir-num">01</span>
+      <h2 class="dir-name">研究什么？</h2><span class="mut">研究背景与意义</span></div>
+      <a class="filter-jump-btn" href="#p1">从这里汇报 ↗</a></div><article id="p1" data-index="0">
+        <div class="overline">01　研究什么？</div>
+        <h3>机械臂要抓住一个无法配合的目标</h3><div class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 208" role="img" aria-label="固定在服务星上的机械臂接近旋转卫星，抓取点沿虚线弧改变位置">
+ <defs>
+  <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".85" fill="#d8e1f0"/></pattern>
+  <pattern id="cells" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#d1e1fc" stroke="#6681b7" stroke-width="1"/></pattern>
+  <g id="pivot" fill="#e0ecff" stroke="#38526f" stroke-width="2"><circle r="10"/><circle r="4" fill="white"/></g>
+  <path id="wing" d="M-20 -36H20V-88H-20Z" fill="url(#cells)" stroke="#486794" stroke-width="1.5"/>
+  <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6" fill="#245fd6"/></marker>
+ </defs>
+ <rect width="440" height="208" fill="url(#dots)"/>
+ <g fill="#526981" font-size="12" text-anchor="middle">
+  <text x="82" y="28">服务星机械臂</text><text x="358" y="190">自旋目标</text>
+ </g>
+ <g stroke-linejoin="round" stroke="#38526f">
+  <path d="M12 181V152H114L130 166V181Z" fill="#e1ebf7" stroke-width="2"/>
+  <path d="M22 162H99M22 169H85M50 152V130H78V152" fill="#cfdef0" stroke-width="2"/>
+  <path d="M64 132L108 68 186 89 225 125" stroke-width="17" fill="none"/>
+  <path d="M64 132L108 68 186 89 225 125" stroke-width="13" stroke="#cfdff2" fill="none"/>
+  <path d="M64 127L107 65 185 85 225 121" stroke-width="3" stroke="white" fill="none"/>
+  <use href="#pivot" x="64" y="132"/><use href="#pivot" x="108" y="68"/><use href="#pivot" x="186" y="89"/><use href="#pivot" x="225" y="125"/>
+  <path d="M234 125H244V110H263M244 125V140H263" fill="none" stroke-width="5"/>
+ </g>
+ <g transform="translate(340 99) rotate(28)">
+  <use href="#wing"/><use href="#wing" transform="rotate(180)"/>
+  <rect x="-8" y="-36" width="16" height="72" stroke="#486794" fill="#b7c8e7"/>
+  <rect x="-33" y="-27" width="66" height="54" rx="4" fill="#edf3fc" stroke="#38526f" stroke-width="2"/>
+  <path d="M-33 0H-57M-12 0H12M0 -12V12" fill="none" stroke="#38526f" stroke-width="2"/>
+  <circle r="7" fill="#fff" stroke="#38526f" stroke-width="2"/>
+  <circle cx="-57" r="5" fill="#245fd6"/>
+ </g>
+ <path d="M290 71A57 57 0 0 0 290 126" fill="none" stroke="#245fd6" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+ <circle cx="292" cy="130" r="6" fill="#fff" stroke="#245fd6" stroke-width="2" stroke-dasharray="3 2"/>
+ <g fill="#1d4ed8" font-size="12"><path d="M287 66L271 45H237M288 138L271 166H248" fill="none" stroke="#245fd6"/><text x="199" y="40">当前抓取点</text><text x="184" y="171">预测位置</text></g>
+</svg>
+<div><p class="intro">欧洲航天局指出，碰撞会产生新碎片，主动清除有助于抑制在轨物体数量增长。<a class="cite" target="_blank" rel="noopener noreferrer" href="https://www.esa.int/et/articles/esa-space-environment-report-2026">M1 ↗</a> 失效卫星可能一边漂移一边旋转。即使知道抓取点在卫星上的位置，机械臂仍要估计它何时转到可达区域，并在接触后控制两者的相对运动。<button class="cite" data-id="A07" title="空间机器人操作与捕获综述" aria-label="查看文献 A07 空间机器人操作与捕获综述">A07</button><button class="cite" data-id="A10" title="面向在轨捕获的空间机器人路径规划与控制综述" aria-label="查看文献 A10 面向在轨捕获的空间机器人路径规划与控制综述">A10</button></p><p class="insight">“非合作”指服务方不能依赖目标主动报告状态、保持姿态或配合对接。即使知道目标上哪里能抓，机械臂仍要自己判断何时靠近、怎样接触，以及接触后能否抓稳。<button class="cite" data-id="A07" title="空间机器人操作与捕获综述" aria-label="查看文献 A07 空间机器人操作与捕获综述">A07</button><button class="cite" data-id="B07" title="翻滚卫星的长期运动预测与灵巧捕获分析" aria-label="查看文献 B07 翻滚卫星的长期运动预测与灵巧捕获分析">B07</button></p></div></div><table class="data-table"><thead><tr><th scope="col">任务需求</th><th scope="col">机械臂要完成什么</th><th scope="col">为什么需要稳定抓持</th></tr></thead><tbody><tr><th scope="row">在轨维修 <button class="cite" data-id="A10" title="面向在轨捕获的空间机器人路径规划与控制综述" aria-label="查看文献 A10 面向在轨捕获的空间机器人路径规划与控制综述">A10</button></th><td data-label="机械臂要完成什么">接近故障航天器，控制相对运动。</td><td data-label="为什么需要稳定抓持">为检查、维修和后续操作提供稳定的相对位置与姿态。</td></tr><tr><th scope="row">主动清除 <a class="cite" target="_blank" rel="noopener noreferrer" href="https://www.esa.int/et/articles/esa-space-environment-report-2026">M1 ↗</a><button class="cite" data-id="A07" title="空间机器人操作与捕获综述" aria-label="查看文献 A07 空间机器人操作与捕获综述">A07</button></th><td data-label="机械臂要完成什么">捕获失控卫星或废弃火箭部件。</td><td data-label="为什么需要稳定抓持">受控转移或离轨需要持续传递力和力矩。碰撞可能把目标推远。</td></tr></tbody></table></article><article id="p2" data-index="1">
+        <div class="overline">01　研究什么？</div>
+        <h3>从靠近到抓稳，现有任务分别做到了哪一步？</h3><p class="intro">空间站机械臂已经能移动整艘飞船，为什么抓一颗失效卫星仍然困难？对照三个案例，看看目标能否配合，机械臂又做到了哪一步。</p><table class="data-table"><thead><tr><th scope="col">任务与环境</th><th scope="col">实际完成的动作</th><th scope="col">验证了哪一步</th></tr></thead><tbody><tr><th scope="row">天舟二号转位 <a class="cite" target="_blank" rel="noopener noreferrer" href="https://www.cmse.gov.cn/xwzx/202201/t20220106_49225.html">M2 ↗</a></th><td data-label="实际完成的动作">机械臂先抓住天舟二号，飞船随后才与核心舱解锁。机械臂拖动飞船转位，再把它送回原位对接。</td><td data-label="验证了哪一步">验证了在轨搬运大质量飞船的能力。抓取时，飞船还连在空间站上。</td></tr><tr><th scope="row">ADRAS-J <button class="term" data-term="绕飞观测" aria-haspopup="dialog" aria-label="解释术语 绕飞观测">绕飞观测</button> <a class="cite" target="_blank" rel="noopener noreferrer" href="https://www.jaxa.jp/press/2024/07/20240730-1_j.html">M3 ↗</a></th><td data-label="实际完成的动作">2024 年 7 月 15 日和 16 日，ADRAS-J 卫星绕着废弃的 H-IIA 火箭上面级飞行，与它相距约 50 米，从不同角度连续拍照。</td><td data-label="验证了哪一步">验证了在轨接近并观察非合作目标的能力。两次观测都没有接触或抓取目标。</td></tr><tr><th scope="row">舱内漂浮物抓取 <button class="cite" data-id="C13" title="接触不等于捕获——空间自由漂浮物体稳定抓取的基准评测与学习" aria-label="查看文献 C13 接触不等于捕获——空间自由漂浮物体稳定抓取的基准评测与学习">C13</button></th><td data-label="实际完成的动作">在模拟的航天器舱内，固定安装的机械臂追踪漂浮物，闭爪后继续检查物体是否留在指间。</td><td data-label="验证了哪一步">仿真能区分碰到和抓稳。舱外自由漂浮的服务星还会因机械臂运动而移动、转动。</td></tr></tbody></table><p class="insight">真正抓取舱外失效卫星时，这几步要连续完成。机械臂先靠观测找到移动的抓取点，再按时到达，接触改变了目标运动后还要抓稳。下面沿着这个过程看代表论文。</p></article></section><section id="s2" class="dir-card">
+      <div class="dir-head"><div class="dir-title-row"><span class="dir-num">02</span>
+      <h2 class="dir-name">别人做到了什么程度？</h2><span class="mut">代表论文及技术路线</span></div>
+      <a class="filter-jump-btn" href="#p3">从这里汇报 ↗</a></div><article id="p3" data-index="2">
+        <div class="overline">02　别人做到了什么程度？</div>
+        <h3>感知与预测怎样找到未来的抓取点？</h3><p class="intro">相机记录的是拍摄时刻的<button class="term" data-term="位姿" aria-haspopup="dialog" aria-label="解释术语 位姿">位姿</button>，也就是位置和朝向。机械臂根据新画面不断修正动作，这叫<button class="term" data-term="视觉伺服" aria-haspopup="dialog" aria-label="解释术语 视觉伺服">视觉伺服</button>。画面中断时，它还得预测抓取点会移到哪里。<button class="cite" data-id="B05" title="面向在轨服务的自适应视觉伺服" aria-label="查看文献 B05 面向在轨服务的自适应视觉伺服">B05</button><button class="cite" data-id="B07" title="翻滚卫星的长期运动预测与灵巧捕获分析" aria-label="查看文献 B07 翻滚卫星的长期运动预测与灵巧捕获分析">B07</button></p><table class="data-table works"><thead><tr><th scope="col">代表论文</th><th scope="col">方法与数据</th><th scope="col">验证结果与适用范围</th></tr></thead><tbody><tr><th scope="row"><span class="paper-name"><button class="cite" data-id="B01" title="SPEED+：新一代航天器跨域位姿估计数据集" aria-label="查看文献 B01 SPEED+：新一代航天器跨域位姿估计数据集">B01</button> SPEED+：新一代航天器跨域位姿估计数据集</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2110.03101">SPEED+: Next-Generation Dataset for Spacecraft Pose Estimation across Domain Gap</a></th><td data-label="方法与数据">斯坦福大学的 Tae Ha Park 等人与欧洲航天局合作发布了 SPEED+。其中 59,960 张 Tango 卫星合成图按 8∶2 划分为训练集和验证集。</td><td data-label="验证结果与适用范围">斯坦福大学空间交会实验室实拍半尺寸 Tango 模型，得到 9,531 张<button class="term" data-term="硬件在环" aria-haspopup="dialog" aria-label="解释术语 硬件在环">硬件在环</button>图像，检验算法从合成图换到实拍图后还能否准确定位。</td></tr><tr><th scope="row"><span class="paper-name"><button class="cite" data-id="B05" title="面向在轨服务的自适应视觉伺服" aria-label="查看文献 B05 面向在轨服务的自适应视觉伺服">B05</button> 面向在轨服务的自适应视觉伺服</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2409.05295">Adaptive Visual Servoing for On-Orbit Servicing</a></th><td data-label="方法与数据">用<button class="term" data-term="点云配准" aria-haspopup="dialog" aria-label="解释术语 点云配准">点云配准</button>把实测三维点与模型对齐。对齐误差过大时，暂停使用这帧观测，靠运动模型预测。</td><td data-label="验证结果与适用范围">四组地面试验的交会位置误差为 1.8 至 3.1 cm，均在该装置 4 cm 的捕获范围内。</td></tr><tr><th scope="row"><span class="paper-name"><button class="cite" data-id="B07" title="翻滚卫星的长期运动预测与灵巧捕获分析" aria-label="查看文献 B07 翻滚卫星的长期运动预测与灵巧捕获分析">B07</button> 翻滚卫星的长期运动预测与灵巧捕获分析</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.cja.2025.103766">Long-term motion prediction and dexterous capturing analysis for tumbling satellites</a></th><td data-label="方法与数据">先估计目标的运动参数，再随观测更新预测，选择抓取部位和时刻。</td><td data-label="验证结果与适用范围">仿真和实验中，研究者调整基座，让抓取点进入手爪能灵活调整朝向的区域，即<button class="term" data-term="灵巧工作空间" aria-haspopup="dialog" aria-label="解释术语 灵巧工作空间">灵巧工作空间</button>。</td></tr></tbody></table><p class="insight">能从图像中认出卫星，只回答了“它现在在哪里”。机械臂还得知道伸手时抓取点会转到哪里，手腕能否对准它。</p><div class="trace">SPEED+　<a class="evidence" target="_blank" rel="noopener noreferrer" href="https://zenodo.org/records/5588480">数据集作者与划分 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://kelvins.esa.int/pose-estimation-2021/challenge/">Tango 模型与试验台 ↗</a></div></article><article id="p4" data-index="3">
+        <div class="overline">02　别人做到了什么程度？</div>
+        <h3>规划怎样把预测变成可执行的接近动作？</h3><p class="intro">规划接近轨迹时需要同时考虑关节限制、避碰和末端相对速度要求。服务星自由漂浮时，机械臂运动还会改变基座的位置和姿态。<button class="cite" data-id="A01" title="基于广义雅可比矩阵的空间机械臂分解运动速率控制" aria-label="查看文献 A01 基于广义雅可比矩阵的空间机械臂分解运动速率控制">A01</button><button class="cite" data-id="A07" title="空间机器人操作与捕获综述" aria-label="查看文献 A07 空间机器人操作与捕获综述">A07</button><button class="cite" data-id="A10" title="面向在轨捕获的空间机器人路径规划与控制综述" aria-label="查看文献 A10 面向在轨捕获的空间机器人路径规划与控制综述">A10</button></p><table class="data-table works"><thead><tr><th scope="col">代表论文</th><th scope="col">主要方法</th><th scope="col">验证到了哪一步</th></tr></thead><tbody><tr><th scope="row"><span class="paper-name"><button class="cite" data-id="A01" title="基于广义雅可比矩阵的空间机械臂分解运动速率控制" aria-label="查看文献 A01 基于广义雅可比矩阵的空间机械臂分解运动速率控制">A01</button> 基于广义雅可比矩阵的空间机械臂分解运动速率控制</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/70.34766">Resolved motion rate control of space manipulators with generalized Jacobian matrix</a></th><td data-label="主要方法">用动量守恒推导<button class="term" data-term="广义雅可比矩阵" aria-haspopup="dialog" aria-label="解释术语 广义雅可比矩阵">广义雅可比矩阵</button>，把关节速度换算成末端速度，同时计入基座的移动和转动。</td><td data-label="验证到了哪一步">建立了接触前的速度关系。目标受到多大的接触力、是否滑移，还需单独建模。</td></tr><tr><th scope="row"><span class="paper-name"><button class="cite" data-id="A05" title="空间机械臂对在轨翻滚目标的最优捕获" aria-label="查看文献 A05 空间机械臂对在轨翻滚目标的最优捕获">A05</button> 空间机械臂对在轨翻滚目标的最优捕获</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/s10846-016-0417-1">Optimal Capture of a Tumbling Object in Orbit Using a Space Manipulator</a></th><td data-label="主要方法">先选一个对服务星姿态扰动较小的捕获时刻，再规划按时到达的轨迹。</td><td data-label="验证到了哪一步">动力学仿真考虑了起点和终点的估计误差，重点考察首次接触对基座的影响。</td></tr><tr><th scope="row"><span class="paper-name"><button class="cite" data-id="X01" title="双臂协同捕获翻滚空间目标——接触前的视觉引导非线性模型预测控制" aria-label="查看文献 X01 双臂协同捕获翻滚空间目标——接触前的视觉引导非线性模型预测控制">X01</button> 双臂协同捕获翻滚空间目标——接触前的视觉引导非线性模型预测控制</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://www.mdpi.com/2076-0825/15/10/499">Vision-Guided Nonlinear Model Predictive Control for Coordinated Dual-Manipulator Pre-Contact Capture of Tumbling Space Targets</a></th><td data-label="主要方法">单个相机观察两个抓取点。双臂用非线性<button class="term" data-term="模型预测控制" aria-haspopup="dialog" aria-label="解释术语 模型预测控制">模型预测控制</button>反复预测、规划和调整接近轨迹。</td><td data-label="验证到了哪一步">固定基座仿真只检查双臂能否安全接近目标。到达预定位置后，试验在接触前结束。</td></tr></tbody></table><aside class="checks" aria-label="双臂规划论文的三组试验">
+            <div class="checks-title">双臂规划的三组试验 <button class="cite" data-id="X01" title="双臂协同捕获翻滚空间目标——接触前的视觉引导非线性模型预测控制" aria-label="查看文献 X01 双臂协同捕获翻滚空间目标——接触前的视觉引导非线性模型预测控制">X01</button><span>三组试验都没有测量闭爪后的抓稳率</span></div>
+            <div class="check-grid"><div><h4><b>94.5%</b> 预测范围可靠吗？</h4><p>每次给两个抓取点各画一个预测范围。3 秒后，100 次仿真的 200 个真实位置中，189 个落在范围内，接近预期的 95%。</p></div><div><h4><b>19 / 30</b> 双臂能安全靠近吗？</h4><p>另测 30 个场景，只有 19 个满足全部要求。双臂要同时对准各自的抓取点，相对线速度达标，全程保持安全间距。</p></div><div><h4><b>1.234 秒</b> 计算跟得上吗？</h4><p>仿真假设每 0.10 秒更新一次。另用 10 个场景计时，串行计算一次平均用掉 12.3 个更新周期，赶不上这个频率。</p></div></div></aside></article><article id="p5" data-index="4">
+        <div class="overline">02　别人做到了什么程度？</div>
+        <h3>接触后，减小冲击能保证抓住目标吗？</h3><p class="intro">手爪碰到卫星时，接触力会改变卫星的运动。研究者既要设法让目标转得慢一些，也就是<button class="term" data-term="消旋" aria-haspopup="dialog" aria-label="解释术语 消旋">消旋</button>，还要让机械臂保留继续抓取的活动空间。<button class="cite" data-id="A02" title="空间机器人对翻滚卫星的捕获" aria-label="查看文献 A02 空间机器人对翻滚卫星的捕获">A02</button><button class="cite" data-id="C01" title="双臂在轨机器人可靠捕获空间碎片——消旋与包络" aria-label="查看文献 C01 双臂在轨机器人可靠捕获空间碎片——消旋与包络">C01</button></p><table class="data-table works"><thead><tr><th scope="col">代表论文</th><th scope="col">机械臂如何应对接触</th><th scope="col">控制目标与实验结果</th></tr></thead><tbody><tr><th scope="row"><span class="paper-name"><button class="cite" data-id="A02" title="空间机器人对翻滚卫星的捕获" aria-label="查看文献 A02 空间机器人对翻滚卫星的捕获">A02</button> 空间机器人对翻滚卫星的捕获</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://astro.mech.tohoku.ac.jp/~yoshida/paperlist/IROS06-671.pdf">On the Capture of Tumbling Satellite by a Space Robot</a></th><td data-label="机械臂如何应对接触">接触时采用<button class="term" data-term="阻抗控制" aria-haspopup="dialog" aria-label="解释术语 阻抗控制">阻抗控制</button>，让手爪像装了弹簧和阻尼器一样，碰到目标后能适度退让。</td><td data-label="控制目标与实验结果">接近前先调节动量，接触后再重新分配，尽量减小服务星的姿态偏移。</td></tr><tr><th scope="row"><span class="paper-name"><button class="cite" data-id="C04" title="非合作卫星消旋中机械臂自适应变导纳控制方法的地面验证" aria-label="查看文献 C04 非合作卫星消旋中机械臂自适应变导纳控制方法的地面验证">C04</button> 非合作卫星消旋中机械臂自适应变导纳控制方法的地面验证</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1038/s41598-025-86271-w">Ground validation of manipulator adaptive variable admittance control method for detumbling a space noncooperative satellite</a></th><td data-label="机械臂如何应对接触"><button class="term" data-term="六维力传感器" aria-haspopup="dialog" aria-label="解释术语 六维力传感器">六维力传感器</button>测量三个方向的力和力矩。<button class="term" data-term="变导纳控制" aria-haspopup="dialog" aria-label="解释术语 变导纳控制">变导纳控制</button>根据受力调整手爪跟随目标的速度。</td><td data-label="控制目标与实验结果">地面实验中，机械臂抓住对接环后，模拟卫星的转速从 2°/s 降到约 0.089°/s。</td></tr><tr><th scope="row"><span class="paper-name"><button class="cite" data-id="C01" title="双臂在轨机器人可靠捕获空间碎片——消旋与包络" aria-label="查看文献 C01 双臂在轨机器人可靠捕获空间碎片——消旋与包络">C01</button> 双臂在轨机器人可靠捕获空间碎片——消旋与包络</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2405.00943">Space Debris Reliable Capturing by a Dual-Arm Orbital Robot: Detumbling and Caging</a></th><td data-label="机械臂如何应对接触"><button class="term" data-term="平面气浮实验" aria-haspopup="dialog" aria-label="解释术语 平面气浮实验">平面气浮实验</button>用气膜减小摩擦。双臂可以直接围住目标，或先多次接触让它减速，再形成<button class="term" data-term="包络" aria-haspopup="dialog" aria-label="解释术语 包络">包络</button>，限制它逃出。</td><td data-label="控制目标与实验结果">在这组对照中，先消旋使峰值接触力从 4.4 N 降到 0.48 N。目标转慢了，双臂却没能围住它。</td></tr></tbody></table><p class="insight">为什么没能围住？右臂在减速时接近<button class="term" data-term="奇异位形" aria-haspopup="dialog" aria-label="解释术语 奇异位形">奇异位形</button>，手爪很难再沿需要的方向移动。论文图 11、12 和 14 记录了这一过程。相同参数在仿真中成功，在地面实验中却失败了。<button class="cite" data-id="C01" title="双臂在轨机器人可靠捕获空间碎片——消旋与包络" aria-label="查看文献 C01 双臂在轨机器人可靠捕获空间碎片——消旋与包络">C01</button></p></article></section><section id="s3" class="dir-card">
+      <div class="dir-head"><div class="dir-title-row"><span class="dir-num">03</span>
+      <h2 class="dir-name">目前还存在什么问题？</h2><span class="mut">五个环节的难点</span></div>
+      <a class="filter-jump-btn" href="#p7">从这里汇报 ↗</a></div><article id="p7" data-index="5">
+        <div class="overline">03　目前还存在什么问题？</div>
+        <h3>五个环节中，误差如何传到下一步？</h3><p class="intro">以一颗缓慢自旋、带有可识别抓取部位的失效卫星为例。每个环节都有自己的失败条件，也有不同的观测量可以用来定位问题。<button class="cite" data-id="A07" title="空间机器人操作与捕获综述" aria-label="查看文献 A07 空间机器人操作与捕获综述">A07</button><button class="cite" data-id="A10" title="面向在轨捕获的空间机器人路径规划与控制综述" aria-label="查看文献 A10 面向在轨捕获的空间机器人路径规划与控制综述">A10</button></p><table class="data-table"><thead><tr><th scope="col">环节</th><th scope="col">可能怎样失败</th><th scope="col">判断时应检查什么</th></tr></thead><tbody><tr><th scope="row">感知 <button class="cite" data-id="B01" title="SPEED+：新一代航天器跨域位姿估计数据集" aria-label="查看文献 B01 SPEED+：新一代航天器跨域位姿估计数据集">B01</button><button class="cite" data-id="B05" title="面向在轨服务的自适应视觉伺服" aria-label="查看文献 B05 面向在轨服务的自适应视觉伺服">B05</button></th><td data-label="可能怎样失败">反光、阴影和手爪遮挡会令局部特征消失。错误位姿可能被当成真实运动。</td><td data-label="判断时应检查什么">抓取部位是否可见，观测有多旧，位姿误差及连续失效时长。</td></tr><tr><th scope="row">预测 <button class="cite" data-id="B05" title="面向在轨服务的自适应视觉伺服" aria-label="查看文献 B05 面向在轨服务的自适应视觉伺服">B05</button><button class="cite" data-id="B07" title="翻滚卫星的长期运动预测与灵巧捕获分析" aria-label="查看文献 B07 翻滚卫星的长期运动预测与灵巧捕获分析">B07</button></th><td data-label="可能怎样失败">自旋使偏离质心的抓取点沿弧线运动。角速度估错后，预测越远，位置可能偏得越多。</td><td data-label="判断时应检查什么">按不同预测时长报告抓取点位置、姿态和速度误差。</td></tr><tr><th scope="row">规划 <button class="cite" data-id="A01" title="基于广义雅可比矩阵的空间机械臂分解运动速率控制" aria-label="查看文献 A01 基于广义雅可比矩阵的空间机械臂分解运动速率控制">A01</button><button class="cite" data-id="A05" title="空间机械臂对在轨翻滚目标的最优捕获" aria-label="查看文献 A05 空间机械臂对在轨翻滚目标的最优捕获">A05</button><button class="cite" data-id="X01" title="双臂协同捕获翻滚空间目标——接触前的视觉引导非线性模型预测控制" aria-label="查看文献 X01 双臂协同捕获翻滚空间目标——接触前的视觉引导非线性模型预测控制">X01</button></th><td data-label="可能怎样失败">末端能到达某点，却可能来不及同速，或者到达后只剩很小的避碰空间。</td><td data-label="判断时应检查什么">末端与抓取点的相对速度、关节余量、最小间隙和实际求解耗时。</td></tr><tr><th scope="row">接触 <button class="cite" data-id="A02" title="空间机器人对翻滚卫星的捕获" aria-label="查看文献 A02 空间机器人对翻滚卫星的捕获">A02</button><button class="cite" data-id="C01" title="双臂在轨机器人可靠捕获空间碎片——消旋与包络" aria-label="查看文献 C01 双臂在轨机器人可靠捕获空间碎片——消旋与包络">C01</button></th><td data-label="可能怎样失败">一侧手指先碰到目标，若推力没有通过质心，目标就可能改变转速，让另一侧手指夹空。</td><td data-label="判断时应检查什么">首次碰撞的力与持续时间、两侧接触顺序、目标速度变化。</td></tr><tr><th scope="row">稳定保持 <button class="cite" data-id="C01" title="双臂在轨机器人可靠捕获空间碎片——消旋与包络" aria-label="查看文献 C01 双臂在轨机器人可靠捕获空间碎片——消旋与包络">C01</button><button class="cite" data-id="C04" title="非合作卫星消旋中机械臂自适应变导纳控制方法的地面验证" aria-label="查看文献 C04 非合作卫星消旋中机械臂自适应变导纳控制方法的地面验证">C04</button><button class="cite" data-id="C13" title="接触不等于捕获——空间自由漂浮物体稳定抓取的基准评测与学习" aria-label="查看文献 C13 接触不等于捕获——空间自由漂浮物体稳定抓取的基准评测与学习">C13</button></th><td data-label="可能怎样失败">目标减速时仍可能滑移、脱离或碰到夹爪其他部件。降低转速也可能耗尽调整余量。</td><td data-label="判断时应检查什么">末段受力、相对位姿漂移、非预期接触、残余角速度和重试次数。</td></tr></tbody></table><p class="insight">表中检查项是依据上述论文归纳的比较维度。双臂包围、双指夹持和单点消旋的成功条件各不相同，不能共用一个力阈值。</p></article><article id="p8" data-index="6">
+        <div class="overline">03　目前还存在什么问题？</div>
+        <h3>跟上了质心，为什么还会夹空？</h3><p class="intro">夹爪要夹住卫星上的一根短柱，称为抓取销。发出闭爪指令时，夹爪正对抓取销，销在质心正上方 0.50 m。卫星质心以 0.10 m/s 向右移动，卫星同时以 0.20 rad/s 逆时针自旋。</p><div class="alignment">
+  <section aria-labelledby="at-start">
+    <h4 id="at-start">① 刚发出指令时，销往哪边走？</h4>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 386 240" role="img" aria-label="卫星质心以每秒零点一米向右移动，位于质心上方的点因旋转获得等大向左的速度">
+ <defs>
+  <marker id="tip1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7" fill="#245fd6"/></marker>
+  <marker id="tip2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7" fill="#0f766e"/></marker>
+ </defs>
+ <rect x="103" y="68" width="153" height="146" rx="12" stroke="#879bbd" fill="#eef4fd" stroke-width="1.5"/>
+ <g fill="none" stroke="#8296b3"><circle cx="180" cy="141" r="73" stroke-dasharray="4 4"/><path d="M180 68V141" stroke-width="2"/></g>
+ <circle cx="180" cy="141" r="5" fill="#245fd6"/>
+ <circle cx="180" cy="68" r="6" fill="#0f766e"/>
+ <path d="M180 141H309" stroke-width="3" stroke="#245fd6" marker-end="url(#tip1)"/>
+ <path d="M180 68H51" stroke-width="3" stroke="#0f766e" marker-end="url(#tip2)"/>
+ <path d="M255 87A90 90 0 0 0 201 53" stroke="#0f766e" stroke-width="1.6" marker-end="url(#tip2)" fill="none"/>
+ <g font-size="15"><text x="24" y="49" fill="#0f766e">自旋分量 0.10 m/s</text><text x="234" y="164" fill="#245fd6">平移 0.10 m/s</text>
+ <text x="258" y="67" fill="#0f766e">0.20 rad/s</text><text x="158" y="26">抓取销</text><text x="120" y="110">0.50 m</text><text x="138" y="147">质心</text></g>
+</svg>
+
+    <p>平移让销向右运动，自旋让销以 0.20 × 0.50 = 0.10 m/s 向左运动。两项抵消，<strong>这一瞬间销静止。只跟质心的夹爪却在向右走。</strong></p>
+  </section>
+  <section aria-labelledby="at-close">
+    <h4 id="at-close">② 等到手指合拢，销还在夹取范围内吗？</h4>
+    <div class="align-controls" role="group" aria-label="比较两种跟随方式">
+      <button type="button" id="track-center" aria-pressed="true">只跟质心</button>
+      <button type="button" id="track-pin" aria-pressed="false">跟随抓取销</button>
+    </div>
+    <p>以夹爪中心为零点。假设销中心要落在蓝区内（±5 mm）才能夹住。</p>
+    <svg class="offset" viewBox="0 0 440 111" role="img" aria-labelledby="offset-desc">
+      <title id="offset-desc">夹爪中心为零，销中心在左侧约 10 毫米处</title>
+      <rect x="20" y="34" width="400" height="42" rx="4" fill="#f1f4f8"/>
+      <rect x="170" y="34" width="100" height="42" rx="2" fill="#d8e8ff"/>
+      <path d="M170 34V77M270 34V77" stroke="#5682db" stroke-width="1.5"/>
+      <path d="M220 31V78" stroke="#1d4ed8" stroke-dasharray="4 3"/>
+      <path d="M20 77H420 M70 77v6 M120 77v6 M170 77v6 M220 77v6 M270 77v6 M320 77v6 M370 77v6" stroke="#8394ab"/>
+      <g fill="#475569" text-anchor="middle" font-size="14">
+        <text x="70" y="102">−15</text><text x="120" y="102">−10</text><text x="170" y="102">−5</text>
+        <text x="220" y="102" fill="#1d4ed8" font-weight="600">0</text>
+        <text x="270" y="102">+5</text><text x="320" y="102">+10</text><text x="370" y="102">+15</text>
+        <text x="413" y="102">mm</text>
+      </g>
+      <path id="distance-line" d="M120 55H220" fill="none" stroke="#0f766e" stroke-width="2"/>
+      <g id="pin-mark" transform="translate(120 0)" fill="#0f766e">
+        <text x="0" y="19" font-weight="600" font-size="15" text-anchor="middle">销中心</text>
+        <path d="M0 24V55" stroke="#0f766e" stroke-width="1.5"/>
+        <circle cy="55" r="7" stroke="#fff" stroke-width="2"/>
+      </g>
+    </svg>
+    <div class="time-control">
+      <label for="closing-ms">闭爪用时</label>
+      <input id="closing-ms" type="range" min="0" max="150" value="100" step="10">
+      <output for="closing-ms" id="elapsed">100 毫秒</output>
+    </div>
+    <p class="align-result" aria-live="polite" id="alignment-result">夹爪右移 100 mm/s × 0.10 s = 10 mm。销几乎没向右动，相对夹爪偏左约 10 mm，超出蓝区，可能夹空。</p>
+  </section>
+</div>
+<p class="example-note">教学算例，参数为假设值。只检查接触前的横向偏差，忽略接触力。只跟质心时，偏差为 500 × sin(0.20 × t) mm，t 以秒计。</p>
+<p class="insight">从发出指令到手指合拢需要时间。规划时要预测接触那一刻抓取销的位置和速度，让夹爪跟着销走。对准之后，还要验证接触后能否抓稳。<button class="cite" data-id="B07" title="翻滚卫星的长期运动预测与灵巧捕获分析" aria-label="查看文献 B07 翻滚卫星的长期运动预测与灵巧捕获分析">B07</button><button class="cite" data-id="A05" title="空间机械臂对在轨翻滚目标的最优捕获" aria-label="查看文献 A05 空间机械臂对在轨翻滚目标的最优捕获">A05</button><button class="cite" data-id="C01" title="双臂在轨机器人可靠捕获空间碎片——消旋与包络" aria-label="查看文献 C01 双臂在轨机器人可靠捕获空间碎片——消旋与包络">C01</button></p></article></section></div></div></div>
+<nav id="pager" hidden aria-label="汇报翻页">
+<button id="prev">← 上一页</button><div><b id="counter" aria-live="polite"></b><span>　方向键翻页　Esc 返回正文</span></div>
+<button id="next">下一页 →</button></nav>
+<section id="sources" class="dir-card" hidden><h2>代表论文与任务记录</h2><p class="intro">从图谱的 44 篇文献中选读 12 篇论文，另列 3 份机构资料。文献库含 36 篇空间研究和 8 篇地面方法参考。本文按任务阶段选读，未做穷尽检索或跨论文成功率排名。</p>
+<p class="insight">点击编号查看作者、研究方法与适用范围，点击英文题名打开论文。A10 的中英文标题来自期刊，其余中文题名为本文译名。文献编号与研究图谱一致。年份按所引版本标注，部分研究依据出版方摘要概括。</p>
+<h3>代表论文</h3><ul><li><span class="paper-name"><button class="cite" data-id="A07" title="空间机器人操作与捕获综述" aria-label="查看文献 A07 空间机器人操作与捕获综述">A07</button> 空间机器人操作与捕获综述</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.3389/frobt.2021.686723">Robotic Manipulation and Capture in Space: A Survey</a><small>E. Papadopoulos 等，Front. Robot. AI, 2021　<a class="" target="_blank" rel="noopener noreferrer" href="https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2021.686723/full">捕获任务、速度匹配与接触控制</a>　</small></li><li><span class="paper-name"><button class="cite" data-id="A10" title="面向在轨捕获的空间机器人路径规划与控制综述" aria-label="查看文献 A10 面向在轨捕获的空间机器人路径规划与控制综述">A10</button> 面向在轨捕获的空间机器人路径规划与控制综述</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://cje.ustb.edu.cn/cn/article/Y2025/I4/753">A review on planning and control of space robots for on-orbit capture</a><small>孙倩、郑琳铄、贾英民，工程科学学报, 2025　<a class="" target="_blank" rel="noopener noreferrer" href="https://cje.ustb.edu.cn/cn/article/Y2025/I4/753">摘要及运动学、地面验证部分</a>　</small></li><li><span class="paper-name"><button class="cite" data-id="A01" title="基于广义雅可比矩阵的空间机械臂分解运动速率控制" aria-label="查看文献 A01 基于广义雅可比矩阵的空间机械臂分解运动速率控制">A01</button> 基于广义雅可比矩阵的空间机械臂分解运动速率控制</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/70.34766">Resolved motion rate control of space manipulators with generalized Jacobian matrix</a><small>Y. Umetani 与 K. Yoshida，IEEE Trans. Robot. Autom., 1989　<a class="" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/70.34766">摘要及广义雅可比推导</a>　</small></li><li><span class="paper-name"><button class="cite" data-id="B01" title="SPEED+：新一代航天器跨域位姿估计数据集" aria-label="查看文献 B01 SPEED+：新一代航天器跨域位姿估计数据集">B01</button> SPEED+：新一代航天器跨域位姿估计数据集</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2110.03101">SPEED+: Next-Generation Dataset for Spacecraft Pose Estimation across Domain Gap</a><small>Tae Ha Park 等，arXiv 2110.03101, 2021　<a class="" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2110.03101">论文摘要及数据集发布记录</a>　<a class="evidence" target="_blank" rel="noopener noreferrer" href="https://zenodo.org/records/5588480">数据集作者与划分 ↗</a> <a class="evidence" target="_blank" rel="noopener noreferrer" href="https://kelvins.esa.int/pose-estimation-2021/challenge/">Tango 模型与试验台 ↗</a></small></li><li><span class="paper-name"><button class="cite" data-id="B05" title="面向在轨服务的自适应视觉伺服" aria-label="查看文献 B05 面向在轨服务的自适应视觉伺服">B05</button> 面向在轨服务的自适应视觉伺服</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2409.05295">Adaptive Visual Servoing for On-Orbit Servicing</a><small>F. Aghili，arXiv 2409.05295, 2024　<a class="" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2409.05295#page=15">式 34–36、表 1</a>　</small></li><li><span class="paper-name"><button class="cite" data-id="B07" title="翻滚卫星的长期运动预测与灵巧捕获分析" aria-label="查看文献 B07 翻滚卫星的长期运动预测与灵巧捕获分析">B07</button> 翻滚卫星的长期运动预测与灵巧捕获分析</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.cja.2025.103766">Long-term motion prediction and dexterous capturing analysis for tumbling satellites</a><small>D. Zhang 等，Chin. J. Aeronaut., 2025　<a class="" target="_blank" rel="noopener noreferrer" href="https://www.sciencedirect.com/science/article/pii/S1000936125003723">摘要中的两步估计和能力图</a>　</small></li><li><span class="paper-name"><button class="cite" data-id="A05" title="空间机械臂对在轨翻滚目标的最优捕获" aria-label="查看文献 A05 空间机械臂对在轨翻滚目标的最优捕获">A05</button> 空间机械臂对在轨翻滚目标的最优捕获</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/s10846-016-0417-1">Optimal Capture of a Tumbling Object in Orbit Using a Space Manipulator</a><small>A. Flores-Abad 等，J. Intell. Robot. Syst., 2017　<a class="" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/s10846-016-0417-1">摘要中的两步优化与仿真</a>　</small></li><li><span class="paper-name"><button class="cite" data-id="X01" title="双臂协同捕获翻滚空间目标——接触前的视觉引导非线性模型预测控制" aria-label="查看文献 X01 双臂协同捕获翻滚空间目标——接触前的视觉引导非线性模型预测控制">X01</button> 双臂协同捕获翻滚空间目标——接触前的视觉引导非线性模型预测控制</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://www.mdpi.com/2076-0825/15/10/499">Vision-Guided Nonlinear Model Predictive Control for Coordinated Dual-Manipulator Pre-Contact Capture of Tumbling Space Targets</a><small>D. Zhao 等，Actuators, 2026　<a class="" target="_blank" rel="noopener noreferrer" href="https://www.mdpi.com/2076-0825/15/10/499">表 4、表 6 和表 7</a>　</small></li><li><span class="paper-name"><button class="cite" data-id="A02" title="空间机器人对翻滚卫星的捕获" aria-label="查看文献 A02 空间机器人对翻滚卫星的捕获">A02</button> 空间机器人对翻滚卫星的捕获</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://astro.mech.tohoku.ac.jp/~yoshida/paperlist/IROS06-671.pdf">On the Capture of Tumbling Satellite by a Space Robot</a><small>K. Yoshida 等，IEEE/RSJ IROS, 2006　<a class="" target="_blank" rel="noopener noreferrer" href="https://astro.mech.tohoku.ac.jp/~yoshida/paperlist/IROS06-671.pdf">接近、碰撞和碰撞后三个阶段</a>　</small></li><li><span class="paper-name"><button class="cite" data-id="C01" title="双臂在轨机器人可靠捕获空间碎片——消旋与包络" aria-label="查看文献 C01 双臂在轨机器人可靠捕获空间碎片——消旋与包络">C01</button> 双臂在轨机器人可靠捕获空间碎片——消旋与包络</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2405.00943">Space Debris Reliable Capturing by a Dual-Arm Orbital Robot: Detumbling and Caging</a><small>A. Uchida 等，arXiv 2405.00943, 2024　<a class="" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2405.00943#page=7">地面实验，图 11、12、14</a>　</small></li><li><span class="paper-name"><button class="cite" data-id="C04" title="非合作卫星消旋中机械臂自适应变导纳控制方法的地面验证" aria-label="查看文献 C04 非合作卫星消旋中机械臂自适应变导纳控制方法的地面验证">C04</button> 非合作卫星消旋中机械臂自适应变导纳控制方法的地面验证</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1038/s41598-025-86271-w">Ground validation of manipulator adaptive variable admittance control method for detumbling a space noncooperative satellite</a><small>X. Bai 等，Sci. Rep., 2025　<a class="" target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11733128/">地面实验及角速度曲线</a>　</small></li><li><span class="paper-name"><button class="cite" data-id="C13" title="接触不等于捕获——空间自由漂浮物体稳定抓取的基准评测与学习" aria-label="查看文献 C13 接触不等于捕获——空间自由漂浮物体稳定抓取的基准评测与学习">C13</button> 接触不等于捕获——空间自由漂浮物体稳定抓取的基准评测与学习</span><a class="paper-original" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2611.37278">Contact Is Not Capture: Benchmarking and Learning Stable Acquisition of Free-Floating Objects in Space</a><small>Z. Wang 等，arXiv 2611.37278, 2026　<a class="" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2611.37278#page=6">第 3.2 节、表 2</a>　</small></li></ul><h3>机构资料</h3><ul><li><a class="" target="_blank" rel="noopener noreferrer" href="https://www.esa.int/et/articles/esa-space-environment-report-2026">M1　欧洲航天局，2026 年空间环境报告，数据截至 2025 年底 ↗</a></li><li><a class="" target="_blank" rel="noopener noreferrer" href="https://www.cmse.gov.cn/xwzx/202201/t20220106_49225.html">M2　中国载人航天工程网，空间站机械臂转位货运飞船试验，2022 ↗</a></li><li><a class="" target="_blank" rel="noopener noreferrer" href="https://www.jaxa.jp/press/2024/07/20240730-1_j.html">M3　日本宇宙航空研究开发机构（JAXA），ADRAS-J 绕飞观测的连续图像，2024 年 7 月 30 日 ↗</a></li></ul></section>
+<section id="library" hidden><div class="above"><h2>研究图谱的 44 篇文献</h2><a href="#sources">本次选读及补充资料 ↗</a></div><p class="lead">按编号、题名、作者、研究内容或 DOI 搜索。展开条目可以查看方法、适用条件和原始出处。</p>
+<div class="selects"><input type="search" id="q" aria-label="检索文献" placeholder="例如 遮挡、消旋、RUA、B05"><select id="group" aria-label="研究方向"></select><select id="year" aria-label="年份"></select><select id="type" aria-label="版本"></select><button class="light" id="clear">清空</button></div><div id="count" role="status" class="count"></div><div class="box lib" id="papers"></div>
+<details class="scope"><summary>收录范围与核验方法</summary><p>截至 2026 年 12 月 14 日，按在轨服务、翻滚非合作目标、轨迹规划、遮挡伺服、接触消旋与动态抓取等中英文主题定向检索。先查综述与任务记录，再核对期刊页面、Crossref、作者论文或 arXiv 条目。所列版本对应实际查阅入口，arXiv 年份按首版，可能另有正式刊本。</p><p>44 篇为代表性选读，涵盖 18 篇期刊文献、1 篇会议论文及 25 篇以 arXiv 版本收录的研究。正文解读基于可获得的摘要、正文或题录，部分出版页可能需机构权限。研究边界含编者判断。B11、C03、C05 的出版商页面限制自动访问，已使用 Crossref 题录和摘要核对。任务记录、工具和数据仓库另列，不计入文献数。C12 和 C13 共享评测体系，不能当作两次独立验证。</p></details></section>
+</main><dialog id="paper" aria-label="论文详情"></dialog>
+<dialog id="definition" aria-labelledby="term-title" aria-describedby="term-description">
+<div class="above"><h3 id="term-title"></h3><form method="dialog"><button data-close aria-label="关闭术语解释">关闭 ×</button></form></div>
+<p id="term-description"></p></dialog>
+<script>
+const docs=[{"id":"A01","short":"广义雅可比","group":"基座动力学","proof":"理论方法","year":1989,"type":"期刊","title":"Resolved motion rate control of space manipulators with generalized Jacobian matrix","authors":"Y. Umetani、K. Yoshida","venue":"IEEE Transactions on Robotics and Automation","url":"https://doi.org/10.1109/70.34766","ref":"10.1109/70.34766","method":"把基座随关节运动产生的反作用纳入末端速度映射，建立空间机械臂的速度控制方法。","limit":"若忽略基座运动，这部分耦合在仿真中不会出现。","zh":"基于广义雅可比矩阵的空间机械臂分解运动速率控制"},{"id":"A02","short":"分阶段捕获","group":"接触与消旋","proof":"控制方法","year":2006,"type":"会议","title":"On the Capture of Tumbling Satellite by a Space Robot","authors":"Kazuya Yoshida、Dimitar Dimitrov、Hiroki Nakanishi","venue":"IEEE/RSJ IROS","url":"https://astro.mech.tohoku.ac.jp/~yoshida/paperlist/IROS06-671.pdf","ref":"IROS 2006","method":"在接近时调节动量，碰撞时使用阻抗控制，接触后再分配动量。","limit":"阶段间切换和冲击响应需要各自验证。","zh":"空间机器人对翻滚卫星的捕获"},{"id":"A03","short":"在轨服务综述","group":"任务综述","proof":"综述","year":2014,"type":"期刊","title":"A review of space robotics technologies for on-orbit servicing","authors":"Angel Flores-Abad、Ou Ma、Khanh Pham、Steve Ulrich","venue":"Progress in Aerospace Sciences","url":"https://doi.org/10.1016/j.paerosci.2014.03.002","ref":"10.1016/j.paerosci.2014.03.002","method":"梳理在轨服务任务、机器人关键技术和已有系统，适合建立技术发展脉络。","limit":"对学习控制的新进展需另查近年原始论文。"},{"id":"A04","short":"碎片移除综述","group":"任务综述","proof":"综述","year":2016,"type":"期刊","title":"Review and comparison of active space debris capturing and removal methods","authors":"Minghe Shan、Jian Guo、Eberhard Gill","venue":"Progress in Aerospace Sciences","url":"https://doi.org/10.1016/j.paerosci.2015.11.001","ref":"10.1016/j.paerosci.2015.11.001","method":"比较主动空间碎片捕获与移除方法，帮助判断机械臂方案的适用任务。","limit":"不同捕获机构的成功定义和适用目标不同。"},{"id":"A05","short":"低扰动捕获时机","group":"轨迹与时机","proof":"优化方法","year":2017,"type":"期刊","title":"Optimal Capture of a Tumbling Object in Orbit Using a Space Manipulator","authors":"Angel Flores-Abad、Lin Zhang、Zheng Wei、Ou Ma","venue":"Journal of Intelligent & Robotic Systems","url":"https://doi.org/10.1007/s10846-016-0417-1","ref":"10.1007/s10846-016-0417-1","method":"根据翻滚目标未来状态选择捕获时刻，优化机械臂运动以减小对服务航天器的冲击。","limit":"基座扰动与夹爪能否留住目标是两个评价量。","zh":"空间机械臂对在轨翻滚目标的最优捕获"},{"id":"A06","short":"目标消旋综述","group":"接触与消旋","proof":"综述","year":2018,"type":"期刊","title":"空间翻滚非合作目标消旋技术发展综述","authors":"路勇、刘晓光、周宇、刘崇超","venue":"航空学报","url":"https://hkxb.buaa.edu.cn/CN/10.7527/S1000-6893.2017.021302","ref":"10.7527/S1000-6893.2017.021302","method":"比较接触与非接触消旋，指出运动测量、动力学参数辨识与消旋控制的联系。","limit":"先消旋再捕获只是一种任务顺序。"},{"id":"A07","short":"空间操作与捕获","group":"任务综述","proof":"综述","year":2021,"type":"期刊","title":"Robotic Manipulation and Capture in Space: A Survey","authors":"Evangelos Papadopoulos、Farhad Aghili、Ou Ma、Roberto Lampariello","venue":"Frontiers in Robotics and AI","url":"https://doi.org/10.3389/frobt.2021.686723","ref":"10.3389/frobt.2021.686723","method":"串联基座耦合、感知、接近、接触和捕获后操作，区分各阶段的约束。","limit":"适合确定系统边界，各具体性能需回到单篇实验。","zh":"空间机器人操作与捕获综述"},{"id":"A08","short":"B 样条抓捕规划","group":"轨迹与时机","proof":"规划方法","year":2021,"type":"期刊","title":"基于Clamped B样条的空间非合作目标抓捕策略研","authors":"王明明、罗建军、余敏","venue":"力学学报","url":"https://pubs.cstam.org.cn/article/doi/10.6052/0459-1879-20-114","ref":"10.6052/0459-1879-20-114","method":"用夹持型 B 样条描述机械臂运动，在七自由度冗余机械臂上研究翻滚目标抓捕。","limit":"求得运动轨迹后仍需评估观测误差和接触结果。"},{"id":"A09","short":"双臂构型选择","group":"轨迹与时机","proof":"仿真","year":2021,"type":"期刊","title":"基于能力评估的空间翻滚目标抓捕策略优化","authors":"许若男、罗建军、王明明","venue":"力学学报","url":"https://pubs.cstam.org.cn/article/doi/10.6052/0459-1879-21-436","ref":"10.6052/0459-1879-21-436","method":"将协调工作空间、相机视角和速度跟踪能力用于选择双臂抓捕点与构型。","limit":"闭链双臂的消旋能力指标不能原样套用到单臂。"},{"id":"A10","short":"在轨规划控制综述","group":"任务综述","proof":"综述","year":2025,"type":"期刊","title":"A review on planning and control of space robots for on-orbit capture","authors":"孙倩、郑琳铄、贾英民","venue":"工程科学学报","url":"https://cje.ustb.edu.cn/cn/article/Y2025/I4/753","ref":"10.13374/j.issn2095-9389.2024.05.31.007","method":"从路径规划与控制角度整理在轨捕获问题，可与英文空间操作综述对读。","limit":"实际任务是否包含接触后的稳定化，需要逐项核对。","zh":"面向在轨捕获的空间机器人路径规划与控制综述"},{"id":"B01","short":"SPEED+","group":"视觉与估计","proof":"数据集","year":2021,"type":"arXiv 版本","title":"SPEED+: Next-Generation Dataset for Spacecraft Pose Estimation across Domain Gap","authors":"Tae Ha Park、Marcus Märtens、Gurvan Lecuyer、Dario Izzo、Simone D'Amico","venue":"arXiv","url":"https://arxiv.org/abs/2110.03101","ref":"2110.03101","method":"斯坦福大学的 Tae Ha Park、Simone D’Amico 与欧洲航天局的 Marcus Märtens、Gurvan Lecuyer、Dario Izzo 共同发布了 SPEED+。图像中的目标是 PRISMA 任务的 Tango 卫星。","limit":"发布记录列出 59,960 张合成图，按 8∶2 分为训练集和验证集。另有 9,531 张图由斯坦福大学空间交会实验室在 TRON 试验台拍摄，画面中是半尺寸的 Tango 实体模型。该实验评估位姿估计，未测抓取成功率。","zh":"SPEED+：新一代航天器跨域位姿估计数据集"},{"id":"B02","short":"事件相机跨域估计","group":"视觉与估计","proof":"感知实验","year":2022,"type":"arXiv 版本","title":"Towards Bridging the Space Domain Gap for Satellite Pose Estimation using Event Sensing","authors":"Mohsi Jawaid、Ethan Elms、Yasir Latif、Tat-Jun Chin","venue":"arXiv","url":"https://arxiv.org/abs/2209.11945","ref":"2209.11945","method":"利用事件流估计卫星位姿，考察仅用合成数据训练后跨域泛化的能力。","limit":"采集硬件及事件表示有别于普通 RGB 相机。"},{"id":"B03","short":"捕获与稳定化","group":"视觉与估计","proof":"地面实验","year":2023,"type":"arXiv 版本","title":"Autonomous Robots for Active Removal of Orbital Debris","authors":"Farhad Aghili","venue":"arXiv","url":"https://arxiv.org/abs/2311.06482","ref":"2311.06482","method":"用外部相机反馈衔接捕获前后的最优控制，考虑视线遮挡、力矩与加速度约束。","limit":"验证条件包含特定目标和试验装置，不能直接外推在轨表现。"},{"id":"B04","short":"视觉伺服综述","group":"视觉与估计","proof":"综述","year":2024,"type":"arXiv 版本","title":"Visual Servoing for Robotic On-Orbit Servicing: A Survey","authors":"Lina María Amaya-Mejía、Mohamed Ghita、Jan Dentler、Miguel Olivares-Mendez、Carol Martinez","venue":"arXiv","url":"https://arxiv.org/abs/2409.02324","ref":"2409.02324","method":"整理在轨服务中的视觉反馈闭环，比较不同观测与伺服方法。","limit":"视觉跟踪、交会和机械抓捕的任务终点不同。"},{"id":"B05","short":"遮挡下视觉伺服","group":"视觉与估计","proof":"地面实验","year":2024,"type":"arXiv 版本","title":"Adaptive Visual Servoing for On-Orbit Servicing","authors":"Farhad Aghili","venue":"arXiv","url":"https://arxiv.org/abs/2409.05295","ref":"2409.05295","method":"根据点云配准误差检测观测异常，用自适应卡尔曼滤波预测状态，并结合约束规划。实验覆盖短时完全遮挡。","limit":"短时遮挡的恢复依赖运动预测。需要区分视觉完全中断和仅有图像延迟。","zh":"面向在轨服务的自适应视觉伺服"},{"id":"B06","short":"对接环两阶段伺服","group":"视觉与估计","proof":"控制方法","year":2024,"type":"期刊","title":"Two-phase visual servoing for capturing tumbling non-cooperative satellites with a space manipulator","authors":"Dezhi ZHANG、Guocai YANG、Yongjun SUN、Junhong JI、Minghe JIN、Hong LIU","venue":"Chinese Journal of Aeronautics","url":"https://doi.org/10.1016/j.cja.2024.05.030","ref":"10.1016/j.cja.2024.05.030","method":"分两阶段接近翻滚卫星，在精调阶段跟踪对接环位姿，使其表面进入夹具容差范围。","limit":"依赖可识别的对接环几何，难以直接覆盖未知形状碎片。"},{"id":"B07","short":"长期预测与能力图","group":"轨迹与时机","proof":"仿真与实验","year":2025,"type":"期刊","title":"Long-term motion prediction and dexterous capturing analysis for tumbling satellites","authors":"Dezhi ZHANG、Guocai YANG、Junhong JI、Shaowei FAN、Minghe JIN、Hong LIU","venue":"Chinese Journal of Aeronautics","url":"https://doi.org/10.1016/j.cja.2025.103766","ref":"10.1016/j.cja.2025.103766","method":"预测卫星长期运动，以综合指标选择捕获点和时刻，再利用能力图调整基座位姿。","limit":"基座可调整是重要条件，固定基座需重新评估可达窗口。","zh":"翻滚卫星的长期运动预测与灵巧捕获分析"},{"id":"B08","short":"遥操作遮挡预测","group":"视觉与估计","proof":"轨迹预测","year":2025,"type":"期刊","title":"Occlusion-aware trajectory prediction for time-delayed teleoperation of space manipulators","authors":"Xiaoyi Qu、Jianhua Su、Chuankai Liu、Jialong Hu、Gang Chen、Fang Han","venue":"Acta Astronautica","url":"https://doi.org/10.1016/j.actaastro.2025.08.009","ref":"10.1016/j.actaastro.2025.08.009","method":"在时延遥操作中用时序图传播补偿部分遮挡，估计机械臂轨迹。","limit":"预测对象是遥操作中的机械臂，目标翻滚预测仍需独立验证。"},{"id":"B09","short":"事件与 RGB 融合","group":"视觉与估计","proof":"感知实验","year":2025,"type":"arXiv 版本","title":"Event-RGB Fusion for Spacecraft Pose Estimation Under Harsh Lighting","authors":"Mohsi Jawaid、Marcus Märtens、Tat-Jun Chin","venue":"arXiv","url":"https://arxiv.org/abs/2507.05698","ref":"2507.05698","method":"联合事件与 RGB 信息，研究强光照变化下的航天器位姿估计。","limit":"新增传感器带来同步与标定要求。"},{"id":"B10","short":"几何恢复与直接回归","group":"视觉与估计","proof":"感知实验","year":2026,"type":"arXiv 版本","title":"Direct Regression and Geometric Recovery for Event-based Spacecraft Pose Estimation","authors":"Pruthvi Nandan Janga、Kashyap Hegde Kota、Bharatesh Chakravarthi","venue":"arXiv","url":"https://arxiv.org/abs/2611.09717","ref":"2611.09717","method":"比较事件相机位姿估计中的几何解算与直接回归，两种方法对平移和姿态各有侧重。","limit":"两条处理流程有多处差异，综合分数不解释单一模块的因果贡献。"},{"id":"B11","short":"碎片检测与拦截","group":"轨迹与时机","proof":"模块仿真","year":2025,"type":"期刊","title":"Dynamic Space Debris Removal via Deep Feature Extraction and Trajectory Prediction in Robotic Systems","authors":"Zhuyan Zhang、Deli Zhang、Barmak Honarvar Shakibaei Asli","venue":"Robotics","url":"https://doi.org/10.3390/robotics14090118","ref":"10.3390/robotics14090118","method":"用双目跟踪、碰撞模型和轨迹优化规划拦截，另用时序网络预测机械臂运动。","limit":"分模块验证不能替代包含接触和保持的整段试验。"},{"id":"B12","short":"感知驱动的相对位姿","group":"轨迹与时机","proof":"仿真","year":2026,"type":"期刊","title":"Perception-driven relative pose selection for space robots approaching and capturing non-cooperative targets","authors":"Zhicai Dong、Jianheng Mao、Lu Wang、Liaoxue Liu、Jian Guo、Yu Guo","venue":"Aerospace Science and Technology","url":"https://doi.org/10.1016/j.ast.2026.113516","ref":"10.1016/j.ast.2026.113516","method":"依据抓取可观测性和可达性学习相对位姿选择，再利用对接环结构细化抓取。","limit":"可见性与可达性联合优化已有研究，须区分选基座位姿与决定何时闭爪。"},{"id":"C01","short":"双臂先消旋再包络","group":"接触与消旋","proof":"仿真与实验","year":2024,"type":"arXiv 版本","title":"Space Debris Reliable Capturing by a Dual-Arm Orbital Robot: Detumbling and Caging","authors":"Akiyoshi Uchida、Kentaro Uno、Kazuya Yoshida","venue":"arXiv","url":"https://arxiv.org/abs/2405.00943","ref":"2405.00943","method":"双臂先反复接触，减缓目标旋转，再尝试包围目标。对照组直接包围目标。","limit":"在文中展示的平面气浮实验中，峰值力降低了，但右臂接近奇异位形，未能完成包围。相同参数的仿真则完成了包围。","zh":"双臂在轨机器人可靠捕获空间碎片——消旋与包络"},{"id":"C02","short":"触觉与软捕获","group":"接触与消旋","proof":"仿真","year":2024,"type":"arXiv 版本","title":"Improving Soft-Capture Phase Success in Space Debris Removal Missions: Leveraging Deep Reinforcement Learning and Tactile Feedback","authors":"Bahador Beigomi、Zheng H. Zhu","venue":"arXiv","url":"https://arxiv.org/abs/2409.12273","ref":"2409.12273","method":"在观测带噪的接近与软捕获场景中，比较触觉反馈对深度强化学习策略的作用。","limit":"触觉信号来自仿真，传感器误差和延迟可能改变收益。"},{"id":"C03","short":"姿态协调强化学习","group":"轨迹与时机","proof":"仿真","year":2024,"type":"期刊","title":"Reinforcement Learning-Based Pose Coordination Planning Capture Strategy for Space Non-Cooperative Targets","authors":"Zhaotao Peng、Chen Wang","venue":"Aerospace","url":"https://doi.org/10.3390/aerospace11090706","ref":"10.3390/aerospace11090706","method":"将强化学习与末端捕获姿态规划结合，在 MuJoCo 中验证不同姿态目标的接近与捕获。","limit":"姿态覆盖范围与接触后评价规则需要单独比较。"},{"id":"C04","short":"变导纳消旋","group":"接触与消旋","proof":"仿真与实验","year":2025,"type":"期刊","title":"Ground validation of manipulator adaptive variable admittance control method for detumbling a space noncooperative satellite","authors":"Xinlin Bai、Xiwen Li、Zhen Zhao、Zhigang Xu","venue":"Scientific Reports","url":"https://doi.org/10.1038/s41598-025-86271-w","ref":"10.1038/s41598-025-86271-w","method":"通过自适应变导纳控制调节接触响应，在地面平台比较卫星模拟件的角速度衰减。","limit":"结果描述消旋过程，捕获前能否形成可靠接触另需评价。","zh":"非合作卫星消旋中机械臂自适应变导纳控制方法的地面验证"},{"id":"C05","short":"连续体机器人柔顺捕获","group":"接触与消旋","proof":"仿真","year":2025,"type":"期刊","title":"Virtual-Integrated Admittance Control Method of Continuum Robot for Capturing Non-Cooperative Space Targets","authors":"Lihua Wang、Zezhou Sun、Yaobing Wang、Jie Wang、Chuliang Yan","venue":"Biomimetics","url":"https://doi.org/10.3390/biomimetics10050281","ref":"10.3390/biomimetics10050281","method":"将位置生成的虚拟力与实际接触力引入导纳控制，研究接近速度与接触峰值。","limit":"连续体机构的形变和受力机制与平行夹爪不同。"},{"id":"C06","short":"含液体晃动的控制","group":"基座动力学","proof":"仿真","year":2025,"type":"arXiv 版本","title":"A Hierarchical Control Architecture for Space Robots in On-Orbit Servicing Operations","authors":"Pietro Bruschi","venue":"arXiv","url":"https://arxiv.org/abs/2509.22955","ref":"2509.22955","method":"在服务航天器模型中加入液体晃动，外层求解扩展逆运动学，内层进行鲁棒控制。","limit":"若锁定基座，无法检验抑制液体晃动的效果。"},{"id":"C07","short":"帧间相关性控制","group":"视觉与估计","proof":"地面实验","year":2026,"type":"arXiv 版本","title":"Learning Smooth and Robust Space Robotic Manipulation of Dynamic Target via Inter-frame Correlation","authors":"Siyi Lang、Hongyi Gao、Yingxin Zhang、Zihao Liu、Hanlin Dong、Zhaoke Ning、Zhiqiang Ma、Panfeng Huang","venue":"arXiv","url":"https://arxiv.org/abs/2603.27537","ref":"2603.27537","method":"融合相邻帧的时序信息产生平滑运动，用机械臂和双轴平台模拟平面漂移。","limit":"双轴运动台对接触后自由物体的三维反应存在限制。"},{"id":"C08","short":"学习优化初值","group":"轨迹与时机","proof":"计算实验","year":2026,"type":"arXiv 版本","title":"Transformer-Based Warm-Starting for Feasible and Optimal Terminal Approach to Tumbling Objects with Space Manipulators","authors":"Yuji Takubo、Maximilian Adang、Mac Schwager、Simone D'Amico","venue":"arXiv","url":"https://arxiv.org/abs/2606.17317","ref":"2606.17317","method":"用 Transformer 为终端接近优化器提供初值，在嵌入式硬件上比较迭代次数和耗时，也比较了流匹配解码器。","limit":"加速轨迹求解与提升实际保持率需分开验证。"},{"id":"C09","short":"控制屏障函数","group":"基座动力学","proof":"仿真","year":2026,"type":"arXiv 版本","title":"Control Barrier Functions for Safe Free-Flying Robotic Spacecraft Operations in Tumbling Target Capture","authors":"Alexander Meinert、Peter Stadler、Niklas Baldauf、Alen Turnwald","venue":"arXiv","url":"https://arxiv.org/abs/2609.25905","ref":"2609.25905","method":"以控制屏障函数分别约束平动、姿态和机械臂运动，在 Basilisk 中进行随机试验。","limit":"控制约束满足情况不能替代抓取稳定性的判断。"},{"id":"C10","short":"分阶段约束强化学习","group":"接触与消旋","proof":"仿真","year":2026,"type":"arXiv 版本","title":"Phase-Gated Constrained Reinforcement Learning for End-to-End Capture and Detumbling of Non-Cooperative Targets","authors":"Álvaro Belmonte-Baeza、Celia Redondo-Verdú、José L. Ramón、Miguel Cazorla、Leonard Felicetti、Jorge Pomares","venue":"arXiv","url":"https://arxiv.org/abs/2610.15491","ref":"2610.15491","method":"使用随接近程度变化的门控机制训练双臂策略，衔接接近、摩擦捕获与消旋。","limit":"自由飞行双臂任务的成功定义和惯量分布均不同于舱内夹爪任务。"},{"id":"C11","short":"旋转基座与多臂稳定","group":"基座动力学","proof":"算例","year":2026,"type":"arXiv 版本","title":"Grasping and Stabilizing Tumbling Objects with Rotating-Base Multi-Arm Space Manipulators","authors":"Farhad Aghili","venue":"arXiv","url":"https://arxiv.org/abs/2611.04176","ref":"2611.04176","method":"主动转动基座，使翻滚目标在基座坐标系中的相对运动减小，再协调多臂抓取与稳定。","limit":"依赖主动机动能力，空间站固定基座不具备同等条件。"},{"id":"C12","short":"AstroBench","group":"舱内评测","proof":"仿真基准","year":2026,"type":"arXiv 版本","title":"AstroBench: Benchmarking Free-Floating Capture and Space Robotic Manipulation","authors":"Zizhe Wang、Jia Deng、Xin Lu、Zehao Jia、Yi Huang、Yao Zhu","venue":"arXiv","url":"https://arxiv.org/abs/2610.31064","ref":"2610.31064","method":"为舱内固定基座机械臂提供静止、漂移、翻滚和快速翻滚四档任务，并给出工作单元与评分协议。","limit":"仓库提供协议和资源，接入物理模拟器仍需要环境适配。"},{"id":"C13","short":"Astro 0","group":"舱内评测","proof":"仿真","year":2026,"type":"arXiv 版本","title":"Contact Is Not Capture: Benchmarking and Learning Stable Acquisition of Free-Floating Objects in Space","authors":"Zizhe Wang、Jianing Li、Yao Zhu、Yunjian Zhang、Mengyi Yan、Jingzheng Li、Yi Huang、Jia Deng","venue":"arXiv","url":"https://arxiv.org/abs/2611.37278","ref":"2611.37278","method":"在推理期间连续推进仿真，按接触、最终保持与目标丢失分别统计。表 2 中 Astro 0 的接触率为 97.7%，保持率为 87.8%。","limit":"每个方法 1,800 回合，属于舱内仿真。该文与 AstroBench 共用研究团队和基准。","zh":"接触不等于捕获——空间自由漂浮物体稳定抓取的基准评测与学习"},{"id":"D01","short":"动态抓取元控制","group":"地面迁移","proof":"地面方法","year":2023,"type":"arXiv 版本","title":"Dynamic Grasping with a Learned Meta-Controller","authors":"Yinsen Jia、Jingxi Xu、Dinesh Jayaraman、Shuran Song","venue":"arXiv","url":"https://arxiv.org/abs/2302.08463","ref":"2302.08463","method":"学习同时分配运动预测时域与规划时间，兼顾可达性与抓取效率。","limit":"可借鉴时间预算的选择，需重新评估无支撑物体受到碰撞后的响应。"},{"id":"D02","short":"EARL","group":"地面迁移","proof":"仿真与实机","year":2023,"type":"arXiv 版本","title":"EARL: Eye-on-Hand Reinforcement Learner for Dynamic Grasping with Active Pose Estimation","authors":"Baichuan Huang、Jingjin Yu、Siddarth Jain","venue":"arXiv","url":"https://arxiv.org/abs/2310.06751","ref":"2310.06751","method":"用腕部视觉跟踪运动物体，联合学习让目标留在视场内并实施抓取。","limit":"视觉保持策略可借鉴，舱内漂移和遮挡需单独构造。"},{"id":"D03","short":"GAP-RL","group":"地面迁移","proof":"仿真与实机","year":2024,"type":"arXiv 版本","title":"GAP-RL: Grasps As Points for RL Towards Dynamic Object Grasping","authors":"Pengwei Xie、Siang Chen、Qianrun Chen、Wei Tang、Dingchang Hu、Yixiang Dai、Rui Chen、Guijin Wang","venue":"arXiv","url":"https://arxiv.org/abs/2410.03509","ref":"2410.03509","method":"用点集编码候选抓取姿态，并跟踪一致的可抓区域，测试陌生物体与运动模式。","limit":"要重新构造微重力下的接触反馈和保持判据。"},{"id":"D04","short":"Diffusion Policy","group":"地面迁移","proof":"模仿学习","year":2023,"type":"arXiv 版本","title":"Diffusion Policy: Visuomotor Policy Learning via Action Diffusion","authors":"Cheng Chi、Zhenjia Xu、Siyuan Feng、Eric Cousineau、Yilun Du、Benjamin Burchfiel、Russ Tedrake、Shuran Song","venue":"arXiv","url":"https://arxiv.org/abs/2303.04137","ref":"2303.04137","method":"将动作序列的条件生成用于视觉运动控制，采用滚动时域执行。","limit":"推理耗时和动作分段长度可能使观测过期，需加入真实时钟。"},{"id":"D05","short":"ACT","group":"地面迁移","proof":"模仿学习","year":2023,"type":"arXiv 版本","title":"Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware","authors":"Tony Z. Zhao、Vikash Kumar、Sergey Levine、Chelsea Finn","venue":"arXiv","url":"https://arxiv.org/abs/2304.13705","ref":"2304.13705","method":"从双臂遥操作示范学习动作块，以时间集成平滑执行。","limit":"动作块与反馈周期的关系需在运动目标上重新测试。"},{"id":"D06","short":"OpenRUA","group":"地面迁移","proof":"智能体方法","year":2026,"type":"arXiv 版本","title":"OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies","authors":"Zhaoyang Chu、Earl T. Barr、Claire Le Goues、Peter O'Hearn、Mark Harman、Federica Sarro、He Ye","venue":"arXiv","url":"https://arxiv.org/abs/2610.02459","ref":"2610.02459","method":"让编程智能体经终端和 ROS 2 接口读写感知与操作程序，研究工具调用的作用。","limit":"适合比较任务编排方式，论文未验证空间抓取低延迟控制。"},{"id":"D07","short":"RoboRSI","group":"地面迁移","proof":"仿真与实机","year":2026,"type":"arXiv 版本","title":"RoboRSI: Stable, efficient, and reusable robot self-evolution in complex real-world environments","authors":"Zimo Wen、Yijin Chen、Yuxuan Cao、Wendi Chen、Yanwen Zou、Wenye Yu、Fuhang Kuang、Han Xue、Jun Lv、Chuan Wen、Cewu Lu","venue":"arXiv","url":"https://arxiv.org/abs/2610.12424","ref":"2610.12424","method":"按子技能的输入输出约定定位失败，局部修订后再验证复用，包含家庭清理和仿真任务。","limit":"可借鉴离线失败归因，跨任务复用的结果不能外推到在轨操作。"},{"id":"D08","short":"FlashRUA","group":"地面迁移","proof":"智能体方法","year":2026,"type":"arXiv 版本","title":"FlashRUA: Slow-Early, Fast-Late Robot-Use Agents via Amortized Action Queues, Quick Preemption, and Queue-Level RL","authors":"Lin Yao","venue":"arXiv","url":"https://arxiv.org/abs/2612.13580","ref":"2612.13580","method":"将高层代码规划和快速停止判断分离，研究可中断动作的执行。","limit":"面向地面机器人，视觉终止判据在空间任务中的有效性未知。"},{"id":"X01","short":"双臂接触前规划","year":2026,"authors":"Di Zhao、Zhe Yue、Wensong Zhang、Jianping Yuan、Weihua Ma、Haofei Ban、Sen Li、Weiwei Lei","title":"Vision-Guided Nonlinear Model Predictive Control for Coordinated Dual-Manipulator Pre-Contact Capture of Tumbling Space Targets","type":"期刊","venue":"Actuators 15(10), 499","ref":"10.3390/act15100499","url":"https://www.mdpi.com/2076-0825/15/10/499","proof":"固定基座仿真","group":"轨迹与时机","method":"由单目图像估计位姿和运动，预测两个抓取点的轨迹，以非线性模型预测控制协调双臂接近。","limit":"表 4 检查预测范围能否覆盖真实位置。表 6 的安全接近次数和表 7 的串行计时取自未使用扩散模型的非线性控制方案（Exact-DH NMPC）。仿真未计入计算延迟，也未评估闭爪后的保持。","zh":"双臂协同捕获翻滚空间目标——接触前的视觉引导非线性模型预测控制"}], locs={"A07":"https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2021.686723/full","B05":"https://arxiv.org/pdf/2409.05295#page=15","C01":"https://arxiv.org/pdf/2405.00943#page=7","C13":"https://arxiv.org/pdf/2611.37278#page=6","C04":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11733128/","B07":"https://www.sciencedirect.com/science/article/pii/S1000936125003723"}, reading={"A07":["E. Papadopoulos 等","Front. Robot. AI, 2021","捕获任务、速度匹配与接触控制"],"A10":["孙倩、郑琳铄、贾英民","工程科学学报, 2025","摘要及运动学、地面验证部分"],"A01":["Y. Umetani 与 K. Yoshida","IEEE Trans. Robot. Autom., 1989","摘要及广义雅可比推导"],"B01":["Tae Ha Park 等","arXiv 2110.03101, 2021","论文摘要及数据集发布记录"],"B05":["F. Aghili","arXiv 2409.05295, 2024","式 34–36、表 1"],"B07":["D. Zhang 等","Chin. J. Aeronaut., 2025","摘要中的两步估计和能力图"],"A05":["A. Flores-Abad 等","J. Intell. Robot. Syst., 2017","摘要中的两步优化与仿真"],"X01":["D. Zhao 等","Actuators, 2026","表 4、表 6 和表 7"],"A02":["K. Yoshida 等","IEEE/RSJ IROS, 2006","接近、碰撞和碰撞后三个阶段"],"C01":["A. Uchida 等","arXiv 2405.00943, 2024","地面实验，图 11、12、14"],"C04":["X. Bai 等","Sci. Rep., 2025","地面实验及角速度曲线"],"C13":["Z. Wang 等","arXiv 2611.37278, 2026","第 3.2 节、表 2"]};
+const terms={"绕飞观测":"从目标看过去，观测卫星绕着它移动，依次拍摄不同侧面。两者都在绕地球飞行。这里的目标是火箭完成发射任务后留在轨道上的一段箭体，称为火箭上面级。50 米指观测卫星与这段箭体之间的距离。","位姿":"物体的位置和朝向。即使卫星中心的位置不变，只要它在转，抓取接口的朝向就会改变。","视觉伺服":"相机每次看到目标，控制器就根据新的位置和朝向误差修正动作。比如抓取点向左偏，手爪也随之向左调整。","硬件在环":"实验中有真实硬件参与模拟。SPEED+ 用真实相机拍摄地面实体模型，同时在试验台上模拟航天器间的相对位姿和光照。","点云配准":"把相机测到的一组三维点与参考模型对齐，据此求出物体的位置和朝向。遮挡严重时，可以用对齐误差判断这次观测是否可信。","灵巧工作空间":"机械臂既能到达、又能按任务要求调整手爪朝向的区域。例如手臂伸直时也许够得着抓取点，却难以转动手腕对准接口。","广义雅可比矩阵":"把各关节的运动速度换算成末端速度，并计入机械臂运动带来的基座平移和转动。这里的基本推导假设系统初始总动量为零，且没有外力和外力矩。","模型预测控制":"控制器预测接下来一段时间的运动，选出满足限制的动作序列，先执行第一步。拿到新观测后再重新计算。","消旋":"降低目标相对服务航天器的转速，让机械臂更容易继续操作。达到规定的转速范围后，目标仍可能滑动或脱离。","阻抗控制":"设定末端运动偏差与接触力的关系。可以把手爪想象成连着弹簧和阻尼器，碰到目标时允许适度退让，减小冲击。","六维力传感器":"它测量沿三个轴的力和绕三个轴的力矩。偏离中心的接触既能推动目标，也能让它转动。","变导纳控制":"控制器读取接触力和力矩，计算手爪该如何移动，并在过程中调整响应参数。例如受力相同时，手爪可以随任务阶段改变退让速度。","平面气浮实验":"让装置浮在很薄的气膜上，减小摩擦。平台能近似模拟平面内的漂移和转动，无法再现空间中全部六个运动自由度。","包络":"用两条机械臂形成围挡，限制目标逃出的路径。目标可以在围挡内小幅移动，未必像双指夹持那样被夹紧。","奇异位形":"机械臂处在某种关节组合时，末端丧失某个方向的瞬时运动能力。接近这种姿态时，哪怕手爪只需慢慢移动，关节也可能需要转得很快。"}, extraLinks={"B01":[["数据集作者与划分","https://zenodo.org/records/5588480"],["Tango 模型与试验台","https://kelvins.esa.int/pose-estimation-2021/challenge/"]]};
+const $=s=>document.getElementById(s), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const byId=Object.fromEntries(docs.map(d=>[d.id,d]));
+const link=(url,str)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(str)+' ↗</a>';
+const opt=(i,t)=>'<option value="'+i+'">'+esc(t)+'</option>';
+
+function detail(d){return '<div class="expanded">'+(d.zh?'<strong>'+esc(d.zh)+'</strong>':'')+'<div class="meta">'+esc(d.authors)+'<br>'+esc(d.venue)+'，'+d.year+'　/　'+esc(d.ref)+'</div><p><strong>研究内容　</strong>'+d.method+'</p><p><strong>解读边界　</strong>'+d.limit+'</p><div class="above">'+link(d.url,'查看文献原文')+'<small>'+d.proof+'　/　'+d.group+'</small></div></div>'}
+function showPaper(id){let p=byId[id];$('paper').innerHTML='<div class="above"><span class="no">'+p.id+'　/　'+p.year+'　/　'+p.type+'</span><button aria-label="关闭论文详情" data-close>关闭 ×</button></div><h3>'+p.short+'</h3><p class="english">'+esc(p.title)+'</p>'+detail(p);$('paper').showModal()}
+$('paper').onclick=e=>{if(e.target.hasAttribute('data-close')||e.target===$('paper')&&e.target.getBoundingClientRect().top>e.clientY)$('paper').close()};
+let filtered=[];
+for(let [k,t] of [['group','全部方向'],['year','全部年份'],['type','所有版本']]){let a=[...new Set(docs.map(d=>d[k]))];if(k==='year')a.sort((a,b)=>b-a);$(k).innerHTML=opt('',t)+a.map(x=>opt(x,x)).join('');$(k).onchange=filter}
+function filter(){const tokens=$('q').value.toLowerCase().trim().split(/\s+/);filtered=docs.filter(d=>['year','type','group'].every(k=>!$(k).value||$(k).value===String(d[k]))&&tokens.every(t=>Object.values(d).join(' ').toLowerCase().includes(t))).sort((a,b)=>b.year-a.year||a.id.localeCompare(b.id));$('count').textContent='显示 '+filtered.length+' / '+docs.length+' 篇';$('papers').innerHTML=filtered.map(d=>'<details><summary><span class="id">'+d.id+'</span><span class="years">'+d.year+'</span><div><strong>'+d.short+'</strong><p class="english">'+esc(d.title)+'</p></div><span class="category">'+d.group+'<br>'+d.type+'</span></summary>'+detail(d)+'</details>').join('')||'<p class="inside">没有匹配的文献。请减少关键词或清空筛选条件。</p>';if($('export'))$('export').disabled=!filtered.length}
+$('q').oninput=filter;$('clear').onclick=()=>{for(const k of ['q','year','type','group'])$(k).value='';filter();$('q').focus()};filter();
+
+const articles = [...document.querySelectorAll('article')];
+const groups = [...document.querySelectorAll('#report .dir-list > section')];
+const tabs = [...document.querySelectorAll('.tab-btn')];
+let slide = 0;
+let saved = 0;
+const root = document.documentElement;
+$('q').className='search-input';
+document.querySelectorAll('.selects select').forEach(el=>el.className='filter-select');
+$('clear').className='toggle-btn';
+$('clear').textContent='清空筛选';
+
+function highlight() {
+  if ($('report').hidden || slide) return;
+  const current = groups.filter(g => g.getBoundingClientRect().top < document.querySelector('header').offsetHeight+52).at(-1) || groups[0];
+  for (const link of document.querySelectorAll('.side-link')) {
+    if(link.hash === '#'+current.id) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+function go(n) {
+  if (articles[n-1]) location.hash=articles[n-1].id;
+}
+function refresh() {
+  const id = location.hash.slice(1);
+  const previous = slide;
+  // Page numbers are sequential. Old bookmarks keep their original article IDs.
+  const target = id==='p6' ? 'p7' : id;
+  slide = articles.findIndex(a=>a.id===target)+1;
+  if (slide) saved=slide;
+  const mode = slide ? 'start' : ['library','sources'].includes(id) ? id : 'report';
+  document.body.classList.toggle('deck',!!slide);
+  for(const name of ['report','library','sources']) $(name).hidden=mode!==name && !(slide && name==='report');
+  for (const a of tabs) a.setAttribute('aria-pressed',(a.id || a.hash.slice(1))===mode);
+  $('pager').hidden=!slide;
+  $('start').href='#'+articles[(saved || 1)-1].id;
+  articles.forEach((a,i)=>a.hidden=!!slide && i+1!==slide);
+  groups.forEach(g=>g.hidden=!!slide && !g.querySelector('article:not([hidden])'));
+  if(slide) {
+    $('counter').textContent=slide+' / '+articles.length;
+    $('prev').disabled=slide===1;
+    $('next').textContent=slide===articles.length ? '查看来源 ↗' : '下一页 →';
+  }
+  const jump = /^s[1-3]$/.test(id) ? $(id) : (previous && id==='report' ? articles[previous-1] : null);
+  if (jump) jump.scrollIntoView();
+  else window.scrollTo(0,0);
+  highlight();
+}
+$('prev').onclick=()=>go(slide-1);
+$('next').onclick=()=>slide===articles.length ? location.hash='sources' : go(slide+1);
+document.addEventListener('click',e=>{
+  const term=e.target.closest('button[data-term]')?.dataset.term;
+  if(term) {
+    $('term-title').textContent=term;
+    $('term-description').textContent=terms[term];
+    $('definition').showModal();
+    return;
+  }
+  const b=e.target.closest('button[data-id]');
+  if(!b) return;
+  const k=b.dataset.id;
+  showPaper(k);
+  const locator=document.createElement('p');
+  locator.className='insight';
+  const a=document.createElement('a');
+  a.textContent='核对原文　'+reading[k][2]+' ↗';
+  a.href=locs[k]||byId[k].url;
+  a.target='_blank'; a.rel='noopener noreferrer';
+  locator.append(a);
+  for(const [label,url] of extraLinks[k]||[]){
+    const more=document.createElement('a');
+    more.textContent=label+' ↗';
+    more.href=url;
+    more.target='_blank'; more.rel='noopener noreferrer';
+    locator.append(document.createElement('br'),more);
+  }
+  $('paper').append(locator);
+});
+$('definition').addEventListener('click',e=>{
+  if (e.target!==$('definition')) return;
+  const rect=e.target.getBoundingClientRect();
+  if(e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom) e.target.close();
+});
+document.addEventListener('keydown',e=>{
+  if (!slide || document.querySelector('dialog[open]') || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.key!=='Escape' && e.target.closest('input,select,textarea')) return;
+  const key=e.key;
+  if (key==='Escape') location.hash='report';
+  else if (key==='Home') go(1);
+  else if (key==='End') go(articles.length);
+  else if (key==='ArrowRight'||key==='PageDown') go(slide+1);
+  else if (key==='ArrowLeft'||key==='PageUp') go(slide-1);
+  else return;
+  e.preventDefault();
+});
+new ResizeObserver(()=>root.style.setProperty('--top',document.querySelector('header').offsetHeight+13+'px')).observe(document.querySelector('header'));
+// In the translating gripper frame the common linear displacement cancels.
+const closingTime=$('closing-ms');
+function updateAlignment() {
+  const ms=Number(closingTime.value);
+  const pinTracking=$('track-pin').getAttribute('aria-pressed')==='true';
+  const seconds=ms/1000;
+  const error=pinTracking ? 0 : 500*Math.sin(0.20*seconds);
+  const x=220-error*10; // 10 drawing units per millimetre
+  const mm=Number(error.toFixed(1))+' mm';
+  $('elapsed').textContent=ms+' 毫秒';
+  closingTime.setAttribute('aria-valuetext',ms+' 毫秒');
+  $('pin-mark').setAttribute('transform','translate('+x+' 0)');
+  $('distance-line').setAttribute('d','M'+x+' 55H220');
+  $('offset-desc').textContent=error ? '销中心在夹爪中心左侧约 '+mm : '销中心与夹爪中心对齐';
+  const result=$('alignment-result');
+  if(ms===0) result.textContent='刚发出指令，销和夹爪中心重合。拖动滑块，观察闭爪期间的变化。';
+  else if(pinTracking) result.textContent='理想跟随时，夹爪随销一起移动，横向偏差为 0 mm。位置对准后，仍要检查能否抓稳。';
+  else {
+    const outcome=error>5 ? '超出蓝区，可能夹空。' : '仍在蓝区内，横向偏差符合要求。';
+    result.textContent='夹爪右移 100 mm/s × '+seconds.toFixed(2)+' s = '+(100*seconds).toFixed(0)+' mm。销几乎没向右动，相对夹爪偏左约 '+mm+'，'+outcome;
+  }
+}
+for (const button of [$('track-center'),$('track-pin')]) {
+  button.addEventListener('click',()=>{
+    for (const b of button.parentElement.querySelectorAll('button')) b.setAttribute('aria-pressed',b===button);
+    updateAlignment();
+  });
+}
+closingTime.addEventListener('input',updateAlignment);
+updateAlignment();
+window.addEventListener('scroll',highlight,{passive:true});
+window.addEventListener('hashchange',refresh);
+refresh();
+
+</script></body></html>

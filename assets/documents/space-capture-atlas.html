@@ -532,6 +532,17 @@ button, input, select { color:inherit; font:inherit }
 button { border:0; background:transparent; cursor:pointer }
 a { color:var(--accent); text-decoration:none }
 a:hover { text-decoration:underline }
+.survey-link { color:var(--accent); text-align:center; white-space:nowrap }
+.survey-link:hover { text-decoration:none; background:var(--accent-soft); color:var(--accent) }
+@media(max-width:860px) {
+  .updated { display:none }
+}
+@media(min-width:581px) and (max-width:860px) {
+  .tabs:has(.survey-link) .tab-btn { padding-inline:7px }
+}
+@media(max-width:400px) {
+  .tabs:has(.survey-link) .tab-btn span { display:none }
+}
 :focus-visible { outline:2px solid var(--accent); outline-offset:3px }
 h2 { font-size:18px; font-weight:600 }
 h3 { font-size:15px; font-weight:600; color:var(--text) }
@@ -681,7 +692,6 @@ dialog .expanded { padding:14px 0 0; margin-top:14px; border-top:1px solid var(-
   .topbar-inner { padding:10px 12px }
   .brand h1 { font-size:15px }
   .brand p { font-size:10.5px }
-  .updated { display:none }
   .tabs { width:100% }
   .tab-btn { padding:6px 0; flex:auto; font-size:12px; white-space:nowrap }
   .metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
@@ -753,6 +763,7 @@ dialog .expanded { padding:14px 0 0; margin-top:14px; border-top:1px solid var(-
     </div>
     <nav class="tabs" aria-label="图谱视图">
       <button class="tab-btn" data-view="panorama" aria-pressed="true">研究全景<span>（4）</span></button>
+      <a class="tab-btn survey-link" href="space-capture-survey.html" target="_blank" rel="noopener">调研报告 ↗</a>
       <button class="tab-btn" data-view="resources" aria-pressed="false">任务与资源</button>
       <button class="tab-btn" data-view="library" aria-pressed="false"><span>44 篇</span>文献总库</button>
     </nav>

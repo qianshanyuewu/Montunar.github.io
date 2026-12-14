@@ -8,6 +8,10 @@ description: '为什么夹爪跟上了卫星，合拢时还是会夹空？用一
 
 想象一颗向右漂移的卫星。它一边向右走，一边逆时针自转。此刻，顶部那根供机械臂夹住的短柱，可能恰好静止。夹爪如果跟着卫星的质心往右走，手指合拢时，短柱还在指间吗？
 
+<a href="assets/documents/space-capture-survey.html" target="_blank" rel="noopener">阅读完整调研报告 ↗</a>　<a href="assets/documents/space-capture-survey.html#p1" target="_blank" rel="noopener">逐页汇报（7 页）↗</a>
+
+报告选读了 12 篇论文，围绕三个问题展开。为什么要抓取非合作目标？现有研究做到了哪一步？从发现目标到稳定抓住它，还有哪些难点？
+
 在<a href="assets/documents/space-capture-atlas.html#metrics" target="_blank" rel="noopener">「抓捕难点」</a>里，试着把闭爪时间从 50 毫秒拖到 100 毫秒，再切换到「跟随抓取销」，看短柱有没有落在蓝色区域内。
 
 再去「技术演进」里读<a href="assets/documents/space-capture-atlas.html#planning" target="_blank" rel="noopener">双臂规划论文 X01</a>。作者报告的 94.5% 衡量什么？把预测、接近和接触后的保持分开看，才能判断一项研究究竟验证了哪一步。
