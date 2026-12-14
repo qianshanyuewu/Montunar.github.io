@@ -3,12 +3,14 @@ title: '空间机械臂如何捕获非合作目标？'
 date: '2026-12-12'
 category: 'thinking'
 slug: 'space-capture-exploration'
-description: '沿四条技术路线梳理 43 篇文献，看看机械臂如何追上翻滚的目标，又如何在接触后抓稳它。'
+description: '为什么夹爪跟上了卫星，合拢时还是会夹空？用一个可交互的算例和 44 篇文献，拆解从感知到稳定保持的五个环节。'
 ---
 
-指尖刚碰到漂浮物，物体就被推远了。这次算抓住了吗？读一篇捕获研究，先要看作者把哪一步算作成功。
+想象一颗向右漂移的卫星。它一边向右走，一边逆时针自转。此刻，顶部那根供机械臂夹住的短柱，可能恰好静止。夹爪如果跟着卫星的质心往右走，手指合拢时，短柱还在指间吗？
 
-图谱把空间站转位、舱外翻滚目标和舱内漂浮物放在一起比较。在「技术演进」里点开论文节点，可以查看方法和适用条件。在「抓捕难点」里切换图像延迟，可以看到同一策略的稳定保持率如何变化。
+在<a href="assets/documents/space-capture-atlas.html#metrics" target="_blank" rel="noopener">「抓捕难点」</a>里，试着把闭爪时间从 50 毫秒拖到 100 毫秒，再切换到「跟随抓取销」，看短柱有没有落在蓝色区域内。
+
+再去「技术演进」里读<a href="assets/documents/space-capture-atlas.html#planning" target="_blank" rel="noopener">双臂规划论文 X01</a>。作者报告的 94.5% 衡量什么？把预测、接近和接触后的保持分开看，才能判断一项研究究竟验证了哪一步。
 
 <a href="assets/documents/space-capture-atlas.html" target="_blank" rel="noopener">在新窗口打开完整图谱 ↗</a>
 
