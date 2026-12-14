@@ -473,7 +473,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #2563eb;outline-offset:3p
 .topbar-inner,.container{max-width:1120px}
 .brand p{font-size:13px}
 .tabs{align-items:stretch}
-.tab-btn{text-align:center;white-space:nowrap}
+.tab-btn{text-align:center;white-space:nowrap;transition-property:background-color,color,box-shadow}
 .tab-btn:hover{text-decoration:none}
 .tab-btn[aria-current]{box-shadow:0 1px 3px #1725541a;background:white;color:var(--accent)}
 section{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:clamp(18px,3vw,32px);scroll-margin-top:var(--offset,108px)}
@@ -496,6 +496,7 @@ figcaption{background:#eff5fd;padding:10px 14px;font-size:13px;color:#384f70;lin
 .videos h3 a{font-size:16px}
 .videos p,.checks p{font-size:14px;margin:5px 0}
 .videos small,.refs{font-size:13px;color:var(--text-secondary)}
+.videos small a{white-space:nowrap}
 .refs{margin-top:15px;display:flex;gap:5px 18px;flex-wrap:wrap}
 .refs a{color:#385886;text-decoration:underline;text-decoration-color:#b1c2db}
 .flow{display:flex;flex-direction:column;gap:5px}
@@ -533,7 +534,7 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-si
  .brand p{display:none}
  .brand h1{font-size:16px}
  .tabs{width:100%}
- .tab-btn{flex:1;padding:4px 3px;font-size:13px}
+ .tab-btn{flex:1;padding:4px 3px;font-size:clamp(12px,3.6vw,13px)}
  .topbar-inner{gap:7px}
  .play{width:30px;height:30px}
  .split{margin:16px 0}
